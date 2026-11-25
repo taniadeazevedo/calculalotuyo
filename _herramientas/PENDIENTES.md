@@ -164,5 +164,5 @@
   (617 en 90 días) y no ha vuelto a sueldo-neto desde el 12/11. Sin problemas de servidor.
 - HECHO 25/11: temas de diciembre. Portada: atajos SMI 2027 / festivos 2027 / Semana Santa 2027 (fuera los que iban
   a páginas podadas). smi-2026 cubre el SMI 2027 (1.286 €, RD 1013/2026). Títulos nuevos en lotería y paga extra.
-  Tras publicar: pedir indexación de smi-2026, loteria-navidad-hacienda, paga-extra-navidad-2026, calendario-laboral-2027,
-  festivos-2027, puentes-2027 y la portada.
+  HECHO 25/11 (publicado e indexación pedida): smi-2026, loteria-navidad-hacienda, paga-extra-navidad-2026, calendario-laboral-2027,
+  festivos-2027, puentes-2027 y la portada. paga-extra: Google ni la conocía. Revisar ~2/12.
