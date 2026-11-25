@@ -7,7 +7,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..'))
 from plantilla import pagina, e, REVISADO, AD
 
-REV = REVISADO.format(fecha='20 de octubre de 2026')
+REV = REVISADO.format(fecha='25 de noviembre de 2026')
 LEY = '<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#datrigesimatercera" target="_blank" rel="noopener">Ley 35/2006 del IRPF, disposición adicional 33.ª</a>'
 
 # ================================================================ 1) LOTERÍA
@@ -127,7 +127,7 @@ faqs = [
     ('¿Los 40.000 € libres son por persona o por décimo?', 'Por décimo (o por apuesta). Si el décimo es compartido, los 40.000 € se reparten entre los que lo compartís.'),
     ('¿Cuánto me llega si juego 5 € en una participación y toca el Gordo?', 'Cobras 100.000 € (la cuarta parte del premio de un décimo), Hacienda se queda 18.000 € y te llegan <strong>82.000 €</strong>.'),
 ]
-pagina('loteria-navidad-hacienda', 'Lotería de Navidad 2026: cuánto se queda Hacienda de tu premio',
+pagina('loteria-navidad-hacienda', 'Lotería de Navidad 2026: cuánto se queda Hacienda del Gordo (calculadora)',
     'Calcula cuánto te llega si te toca la Lotería de Navidad: del Gordo (400.000 € por décimo) te quedan 328.000 €. Décimos compartidos, participaciones y otros sorteos.',
     'lotería de navidad hacienda, cuánto se queda hacienda del gordo, premio lotería impuestos, gordo navidad neto, lotería navidad 2026 premios',
     [('Lotería de Navidad: cuánto se queda Hacienda', None)], cuerpo, faqs,
@@ -178,7 +178,7 @@ faqs_p = [
     ('¿Cuánto es la paga extra con el salario mínimo?', f'<strong>{e(paga(17094))} € brutos</strong> (el SMI de 2026 en 14 pagas). Con el salario mínimo la retención de IRPF es muy baja.'),
     ('¿Si cobro en 12 pagas tengo paga de Navidad?', 'No aparte: las pagas extra ya van repartidas en tus 12 nóminas.'),
 ]
-pagina('paga-extra-navidad-2026', 'Paga extra de Navidad 2026: cuánto cobras y cuándo',
+pagina('paga-extra-navidad-2026', 'Paga extra de Navidad 2026: qué día se cobra y cuánto te queda neto',
     f'Paga extra de Navidad 2026: con 30.000 € brutos son unos {e(p30)} € netos. Tabla para cada sueldo, cuándo se cobra y cómo se calcula.',
     'paga extra navidad 2026, cuánto es la paga extra de navidad, cuándo se cobra la paga extra, paga extra neta, paga extra diciembre',
     [('Pagas extra', 'pagas-extra'), ('Paga extra de Navidad 2026', None)], cuerpo_p, faqs_p,

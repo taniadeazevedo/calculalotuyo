@@ -104,7 +104,7 @@ ARTICULOS = [
   resumen=['La subida de las <strong>pensiones</strong> está garantizada por ley (la media del IPC), pero necesita un decreto; con las elecciones del <strong>29 de noviembre</strong>, puede aprobarse más tarde de lo habitual.',
            'En 2020 pasó lo mismo: la subida se aprobó el <strong>14 de enero</strong> con efectos desde el <strong>1 de enero</strong>, y la diferencia se cobró después.',
            f'El <strong>salario mínimo</strong> lo fija el Gobierno cada año; mientras no haya uno nuevo, sigue el de 2026 ({e(1221)} € al mes en 14 pagas).'],
-  calculadoras=[('subida-pensiones-2027', '👵 Cuánto subirán las pensiones'), ('smi-2026', '💶 El salario mínimo de 2026'), ('jubilacion', '🌅 Calcula tu jubilación')],
+  calculadoras=[('subida-pensiones-2027', '👵 Cuánto subirán las pensiones'), ('smi-2026', '💶 El salario mínimo de 2027'), ('jubilacion', '🌅 Calcula tu jubilación')],
   cuerpo=lambda: f"""
 <h2>📌 Qué ha pasado</h2>
 <p>El {boe("BOE-A-2026-20742", "Real Decreto 806/2026")} (BOE del 6 de octubre) disolvió el Congreso y el Senado y convocó <strong>elecciones generales para el 29 de noviembre de 2026</strong>. Las nuevas Cortes se constituirán el <strong>23 de diciembre</strong>. Justo en esas semanas se suelen aprobar la subida de las pensiones y el salario mínimo del año siguiente.</p>
@@ -118,7 +118,7 @@ ARTICULOS = [
 <h2>🗓️ El precedente: lo que pasó en 2020</h2>
 <p>Tras las elecciones del 10 de noviembre de 2019, la subida de las pensiones de 2020 (un 0,9 %) se aprobó con el {boe("BOE-A-2020-501", "Real Decreto-ley 1/2020, de 14 de enero")}, con efectos desde el <strong>1 de enero</strong>. El propio decreto explica que, por las limitaciones del Gobierno en funciones, «resultó inevitable posponer» la medida hasta que se formó el nuevo Gobierno. El salario mínimo de 2020 se aprobó el 4 de febrero ({boe("BOE-A-2020-1652", "Real Decreto 231/2020", True)}), también con efectos desde el 1 de enero.</p>
 <h2>💶 El salario mínimo de 2027</h2>
-<p>El SMI lo fija el Gobierno <strong>cada año por real decreto</strong>, después de consultar a sindicatos y empresarios ({boe("BOE-A-2015-11430", "artículo 27 del Estatuto de los Trabajadores", True)}). Mientras no se apruebe el de 2027, se sigue aplicando el de 2026: <strong>{e(1221)} € al mes en 14 pagas</strong> ({e(17094)} € al año). Lo tienes todo en <a href="smi-2026">el salario mínimo de 2026</a>.</p>
+<p>El SMI lo fija el Gobierno <strong>cada año por real decreto</strong>, después de consultar a sindicatos y empresarios ({boe("BOE-A-2015-11430", "artículo 27 del Estatuto de los Trabajadores", True)}). El de 2027 ya está aprobado: <strong>{e(1286)} € al mes en 14 pagas</strong> ({e(18004)} € al año), un 5,3 % más que los {e(1221)} € de 2026 (Real Decreto 1013/2026, de 18 de noviembre). Lo tienes todo en <a href="smi-2026">el salario mínimo de 2026 y 2027</a>.</p>
 <h2>🧾 Qué significa para ti</h2>
 <ul>
 <li><strong>Si cobras una pensión:</strong> la subida no se pierde, porque la marca la ley. Si el decreto llega tarde, puede que la pensión de enero llegue sin subir y que la diferencia se pague después, como en 2020.</li>
