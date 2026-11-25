@@ -160,3 +160,5 @@
 - HECHO 17/11: poda publicada (_herramientas/noindex-poda.py): 40 páginas fuera del índice, sitemap 96 URLs.
   Revisar Search Console hacia el 1/12. Cuando las principales estén indexadas, quitar la poda por grupos
   (primero los calendarios de comunidades, que tienen búsquedas en diciembre-enero).
+- 25/11: sigue en 17 indexadas. «site:calculalotuyo.es» en Google solo muestra la portada. Google rastrea ~7 URLs al día
+  (617 en 90 días) y no ha vuelto a sueldo-neto desde el 12/11. Sin problemas de servidor.
