@@ -166,3 +166,10 @@
   a páginas podadas). smi-2026 cubre el SMI 2027 (1.286 €, RD 1013/2026). Títulos nuevos en lotería y paga extra.
   HECHO 25/11 (publicado e indexación pedida): smi-2026, loteria-navidad-hacienda, paga-extra-navidad-2026, calendario-laboral-2027,
   festivos-2027, puentes-2027 y la portada. paga-extra: Google ni la conocía. Revisar ~2/12.
+
+## Bing Webmaster (26/11/2026) — Bing sí trae visitas
+- 20/10–24/11: 30 clics y 1.100 impresiones (Google: 3 clics). Sitemap reenviado el 26/11 (no lo leía desde el 19/10).
+- Páginas que más funcionan: modelo-carta-baja-voluntaria (146 impr., 9 clics), subida-pensiones-2027 (105/4),
+  calendarios de CIUDADES (Valencia 83, Gijón 78, A Coruña 56, Oviedo 46/4 clics, Vigo 34…) y modelo-plantilla-nomina (43/5).
+- Ojo: los calendarios de ciudades y comunidades están en noindex (noindex-ciudades.py y noindex-poda.py), así que
+  Bing también los irá quitando. Son ~40 % de las impresiones de Bing.
