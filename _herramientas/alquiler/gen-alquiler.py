@@ -17,12 +17,12 @@ from plantilla import pagina, e, AD, REVISADO, RAIZ
 IRAV = {'2025-01': 2.19, '2025-02': 2.08, '2025-03': 1.98, '2025-04': 2.09, '2025-05': 1.99, '2025-06': 2.10, '2025-07': 2.15,
         '2025-08': 2.19, '2025-09': 2.22, '2025-10': 2.25, '2025-11': 2.29, '2025-12': 2.32,
         '2026-01': 2.14, '2026-02': 2.16, '2026-03': 2.47, '2026-04': 2.40, '2026-05': 2.48, '2026-06': 2.44, '2026-07': 2.49,
-        '2026-08': 2.47, '2026-09': 2.54}
+        '2026-08': 2.47, '2026-09': 2.54, '2026-10': 2.57}
 # IPC general: variación anual (%), INE (octubre de 2026: dato adelantado)
 IPC = {'2025-10': 3.1, '2025-11': 3.0, '2025-12': 2.9, '2026-01': 2.3, '2026-02': 2.3, '2026-03': 3.4, '2026-04': 3.2, '2026-05': 3.2,
-       '2026-06': 3.2, '2026-07': 3.6, '2026-08': 4.3, '2026-09': 4.9, '2026-10': 4.9}
-PUBLICADO_IRAV = '14 de octubre de 2026'          # fecha en que el INE publicó el último IRAV
-SIGUIENTE_IRAV = 'mediados de noviembre de 2026'  # cuándo sale el siguiente
+       '2026-06': 3.2, '2026-07': 3.6, '2026-08': 4.3, '2026-09': 4.9, '2026-10': 4.9, '2026-11': 4.1}
+PUBLICADO_IRAV = 'noviembre de 2026'          # fecha en que el INE publicó el último IRAV
+SIGUIENTE_IRAV = 'mediados de diciembre de 2026'  # cuándo sale el siguiente
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 nombre_mes = lambda k: f'{MESES[int(k[5:]) - 1]} de {k[:4]}'               # «2026-09» → «septiembre de 2026»
 pc = lambda x: f'{x:.2f}'.replace('.', ',') + ' %'
@@ -74,9 +74,9 @@ cuerpo = f'''    <section class="hero-mini"><div class="container">{{{{MIGAS}}}}
 <tr><td>En 2025 y 2026 (hasta el 7 de octubre)</td><td>Lo que diga tu contrato (IPC, IRAV o un %), con el <strong>IRAV</strong> como límite si lo firmaste desde el 26 de mayo de 2023.</td></tr>
 <tr><td>Si el contrato no dice nada</td><td><strong>Nada</strong>: sin cláusula de actualización, la renta no sube.</td></tr>
 </tbody></table></div>
-<p>El tope del 2 % lo puso el <strong>Real Decreto-ley 29/2026</strong> (BOE del 7 de octubre de 2026). Está en vigor, pero el Congreso tiene que convalidarlo; si no lo hiciera, volvería a valer el IRAV como límite. Actualizaremos la calculadora en cuanto se vote.</p>
+<p>El tope del 2 % lo puso el <strong>Real Decreto-ley 29/2026</strong> (BOE del 7 de octubre de 2026). Está en vigor y el Congreso lo <strong>convalidó el 12 de noviembre</strong> (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23755" target="_blank" rel="noopener">BOE del 13 de noviembre</a>).</p>
 <h2>📊 El IRAV mes a mes</h2>
-<p>El <strong>IRAV</strong> (Índice de Referencia para la Actualización de Arrendamientos de Vivienda) lo publica el INE cada mes desde 2025. El último es el de <strong>{nombre_mes(ULTIMO)}: {pc(U)}</strong> (publicado el {PUBLICADO_IRAV}); el siguiente sale a {SIGUIENTE_IRAV}. Con un alquiler de {EJ} € al mes:</p>
+<p>El <strong>IRAV</strong> (Índice de Referencia para la Actualización de Arrendamientos de Vivienda) lo publica el INE cada mes desde 2025. El último es el de <strong>{nombre_mes(ULTIMO)}: {pc(U)}</strong> (publicado en {PUBLICADO_IRAV}); el siguiente sale a {SIGUIENTE_IRAV}. Con un alquiler de {EJ} € al mes:</p>
 <div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Mes</th><th>IRAV</th><th>Subida con {EJ} € al mes</th></tr></thead><tbody>{filas_irav}</tbody></table></div>
 <p class="nota-corta">Fuente: INE, serie IRAV (variación anual). Se aplica el último dato publicado en la fecha en que toca actualizar.</p>
 <h2>🧮 Cómo se calcula</h2>
@@ -141,8 +141,8 @@ document.getElementById('reset').onclick=function(){{document.getElementById('ca
 
 faqs = [
     ('¿Cuánto me pueden subir el alquiler en 2026?', f'Si el año de contrato se cumple <strong>desde el 8 de octubre de 2026</strong>, como mucho un <strong>2 %</strong>, salvo que pactéis otra cosa (Real Decreto-ley 29/2026). Antes de esa fecha, lo que diga tu contrato, con el IRAV como límite en los firmados desde el 26/05/2023.'),
-    ('¿Cuál es el último IRAV?', f'El de <strong>{nombre_mes(ULTIMO)}: {pc(U)}</strong>, publicado por el INE el {PUBLICADO_IRAV}. El siguiente sale a {SIGUIENTE_IRAV}.'),
-    ('¿Me pueden subir el alquiler con el IPC?', f'Solo si lo dice tu contrato, y con límites: hasta el 31/12/2027, como mucho un 2 % (si no pactáis otra cosa). El IPC de octubre de 2026 es del 4,9 %, así que se aplicaría el 2 %.'),
+    ('¿Cuál es el último IRAV?', f'El de <strong>{nombre_mes(ULTIMO)}: {pc(U)}</strong>, publicado por el INE en {PUBLICADO_IRAV}. El siguiente sale a {SIGUIENTE_IRAV}.'),
+    ('¿Me pueden subir el alquiler con el IPC?', f'Solo si lo dice tu contrato, y con límites: hasta el 31/12/2027, como mucho un 2 % (si no pactáis otra cosa). El IPC de noviembre de 2026 es del 4,1 %, así que se aplicaría el 2 %.'),
     ('¿Qué pasa si mi contrato no dice nada de la subida?', 'Que <strong>no te pueden subir la renta</strong> durante el contrato: la actualización solo se aplica si está pactada (art. 18 de la Ley de Arrendamientos Urbanos).'),
     ('¿Qué es el IRAV?', 'El <strong>Índice de Referencia para la Actualización de Arrendamientos de Vivienda</strong>. Lo calcula el INE desde 2025 para que las subidas del alquiler no sigan al IPC cuando la inflación se dispara.'),
 ]

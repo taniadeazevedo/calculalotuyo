@@ -58,10 +58,13 @@ cuerpo = f'''    <section class="hero-mini"><div class="container">{{{{MIGAS}}}}
 
 <h2>📈 Subida de 2026</h2>
 <p>En 2026 los sueldos públicos suben un <strong>1,5 %</strong> desde enero. Habrá otro <strong>0,5 %</strong> más si el IPC de 2026 llega al 1,5 %, que se cobraría en el primer trimestre de 2027 ({RDL}).</p>
+<h2>📈 Subida de 2027: hasta un 4,5 %</h2>
+<p>Para 2027 los sueldos públicos pueden subir <strong>hasta un 4,5 %</strong> desde el 1 de enero, sobre lo que se cobre a 31 de diciembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24119" target="_blank" rel="noopener">Real Decreto-ley 37/2026</a>, convalidado el 26 de noviembre). Vale para el Estado, las comunidades y los ayuntamientos.</p>
 <p class="nota-corta">Estas son las cuantías de la Administración General del Estado. Las comunidades autónomas y los ayuntamientos aplican el mismo sueldo base y trienios, pero sus complementos pueden ser distintos.</p>
 </article></div></section>
 '''
 faqs = [
+    ('¿Cuánto subirán los sueldos de los funcionarios en 2027?', 'Hasta un <strong>4,5 %</strong> desde el 1 de enero de 2027 (Real Decreto-ley 37/2026, convalidado el 26 de noviembre de 2026).'),
     ('¿Cuánto cobra un funcionario A1 en 2026?', f'El sueldo base es de <strong>{e(GRUPOS["A1"][0], 2)} € al mes</strong> ({e(anual("A1"), 2)} € al año con las pagas extra). Con el complemento de destino de nivel 30, {e(anual("A1") + cd[30] * 14, 2)} € al año, sin contar el complemento específico ni los trienios.'),
     ('¿Cuánto cobra un funcionario C1 en 2026?', f'El sueldo base es de <strong>{e(GRUPOS["C1"][0], 2)} € al mes</strong> ({e(anual("C1"), 2)} € al año). En un puesto de nivel 18, con el complemento de destino, {e(ej, 2)} € al año, más el complemento específico y los trienios.'),
     ('¿Cuánto es un trienio en 2026?', f'Al mes: A1 {e(GRUPOS["A1"][1], 2)} €, A2 {e(GRUPOS["A2"][1], 2)} €, B {e(GRUPOS["B"][1], 2)} €, C1 {e(GRUPOS["C1"][1], 2)} €, C2 {e(GRUPOS["C2"][1], 2)} € y E {e(GRUPOS["E"][1], 2)} €.'),

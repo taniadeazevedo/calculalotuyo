@@ -18,7 +18,7 @@ PENSIONES = re.search(r'Subida de las pensiones 2027[^<]*?un ([\d,]+ %)', _pen).
 # Página → enlaces del bloque «También te puede interesar» (dirección, texto)
 TAMBIEN = {
     'jubilacion': [('edad-jubilacion-2027', 'Edad de jubilación 2027: 67 o 65 años'), ('pension-minima-maxima-2026', 'Pensión mínima y máxima 2026'), ('jubilacion-flexible', 'Jubilación flexible: trabaja y cobra'), ('subida-pensiones-2027', f'Cuánto subirán las pensiones en 2027 (≈ {PENSIONES})'), ('obligado-a-declarar-renta', 'Con pensión, ¿tengo que hacer la renta?')],
-    'subida-ipc': [('subida-alquiler', 'Cuánto te pueden subir el alquiler'), ('subida-pensiones-2027', f'Pensiones 2027: ≈ {PENSIONES} con el IPC'), ('ipc-actual', 'IPC actual: 4,9 % en octubre de 2026'), ('sueldo-funcionario-2026', 'Sueldo de un funcionario 2026')],
+    'subida-ipc': [('subida-alquiler', 'Cuánto te pueden subir el alquiler'), ('subida-pensiones-2027', f'Pensiones 2027: ≈ {PENSIONES} con el IPC'), ('ipc-actual', 'IPC actual: 4,1 % en noviembre de 2026'), ('sueldo-funcionario-2026', 'Sueldo de un funcionario 2026')],
     'subida-pensiones-2027': [('pension-minima-maxima-2026', 'Pensión mínima y máxima 2026 y 2027'), ('edad-jubilacion-2027', 'Edad de jubilación 2027'), ('jubilacion-flexible', 'Jubilación flexible'), ('jubilacion', 'Calcula tu jubilación')],
     'tramos-irpf-2026': [('tramos-irpf-madrid-2026', 'Tramos del IRPF en Madrid'), ('tramos-irpf-bizkaia-2026', 'Tramos del IRPF en Bizkaia'), ('irpf', 'Calcula tu retención de IRPF')],
     'irpf': [('tramos-irpf-2026', 'Tramos del IRPF 2026'), ('tramos-irpf-madrid-2026', 'Tramos del IRPF en Madrid'), ('tramos-irpf-bizkaia-2026', 'IRPF en Bizkaia (foral)')],

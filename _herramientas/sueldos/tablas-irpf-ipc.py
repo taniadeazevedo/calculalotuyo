@@ -100,7 +100,7 @@ ipc_txt = f'{IPC:g}'.replace('.', ',') + ' %'                       # «2,9 %»
 factor = f'{1 + IPC / 100:.3f}'.replace('.', ',')                   # «1,029»
 # Último IPC mensual publicado por el INE: es lo que busca la gente ahora («IPC actual»). Cambiarlo cada mes
 # (el adelantado sale a final de mes y el definitivo a mediados del siguiente). Ojo: también en novedades/gen-novedades.py (IPC).
-MES_ULTIMO, IPC_ULTIMO, NOTA_ULTIMO = 'octubre de 2026', 4.9, 'dato adelantado del INE del 30 de octubre de 2026'
+MES_ULTIMO, IPC_ULTIMO, NOTA_ULTIMO = 'noviembre de 2026', 4.1, 'dato adelantado del INE del 27 de noviembre de 2026'
 ya = lambda b: b * (1 + IPC_ULTIMO / 100)                            # sueldo si sube lo que el último IPC
 ult_txt = f'{IPC_ULTIMO:g}'.replace('.', ',') + ' %'                # «4,9 %»
 s = cabecera(s, f'Subida salarial IPC: calcula tu nómina (IPC actual {ult_txt})',

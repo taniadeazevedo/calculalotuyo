@@ -1,19 +1,19 @@
 [
  {
+  "slug": "elecciones-29n-pensiones-smi-2027",
+  "titulo": "Cambio de Gobierno: qué pasa con pensiones, SMI e IRPF 2027",
+  "desc": "Tras las elecciones del 29 de noviembre, qué está aprobado y qué no para 2027: pensiones, salario mínimo, IRPF, funcionarios, permisos y autónomos, con el BOE.",
+  "fecha": "2026-10-28",
+  "actualizado": "2026-11-30",
+  "tema": "Pensiones"
+ },
+ {
   "slug": "puente-diciembre-2026",
   "titulo": "Puente de diciembre 2026: el 7 es festivo en 10 comunidades",
   "desc": "Puente de la Constitución 2026: el lunes 7 de diciembre es festivo en 10 comunidades y el 8 en toda España. Dónde tienes 4 días libres sin pedir vacaciones.",
   "fecha": "2026-11-04",
   "actualizado": "2026-11-04",
   "tema": "Calendario"
- },
- {
-  "slug": "elecciones-29n-pensiones-smi-2027",
-  "titulo": "Elecciones 29-N: qué pasa con las pensiones y el SMI 2027",
-  "desc": "Con las elecciones del 29 de noviembre, ¿subirán las pensiones y el salario mínimo en enero de 2027? Qué dice la ley, qué pasó en 2020 y qué te afecta.",
-  "fecha": "2026-10-28",
-  "actualizado": "2026-11-02",
-  "tema": "Pensiones"
  },
  {
   "slug": "festivos-2027",
@@ -25,26 +25,26 @@
  },
  {
   "slug": "subida-pensiones-2027",
-  "titulo": "Subida de las pensiones 2027 con el IPC: un 3,6 % y tabla",
-  "desc": "Las pensiones subirían en enero de 2027 un 3,6 % con el IPC hasta octubre: con 1.200 € al mes, unos 43 € más. Tabla de pensiones 2027 y escenarios.",
+  "titulo": "Subida de las pensiones 2027 con el IPC: un 3,5 % y tabla",
+  "desc": "Las pensiones contributivas subirán un 3,5 % en enero de 2027, según lo anunciado: con 1.200 € al mes, 42 € más. Tabla de pensiones 2027, mínimas y máxima.",
   "fecha": "2026-10-22",
-  "actualizado": "2026-11-05",
+  "actualizado": "2026-11-30",
   "tema": "Pensiones"
  },
  {
   "slug": "deduccion-alquiler-renta",
   "titulo": "Nueva deducción del 10 % por alquiler en la renta",
-  "desc": "Quien vive de alquiler y tiene una base imponible de menos de 33.007 € puede deducirse el 10 % de lo que paga. Requisitos, ejemplos y qué falta por aprobar.",
+  "desc": "Quien vive de alquiler y tiene una base imponible de menos de 33.007 € puede deducirse el 10 % de lo que paga. Ya convalidada. Requisitos y ejemplos.",
   "fecha": "2026-10-22",
-  "actualizado": "2026-11-02",
+  "actualizado": "2026-11-30",
   "tema": "Impuestos"
  },
  {
   "slug": "ipc-actual",
-  "titulo": "IPC de octubre 2026: 4,9 % (dato del INE)",
-  "desc": "El IPC de octubre de 2026 es del 4,9 % (adelantado del INE), el más alto desde 2023. Qué significa para tu sueldo, los convenios y las pensiones.",
+  "titulo": "IPC de noviembre 2026: 4,1 % (dato del INE)",
+  "desc": "El IPC de noviembre de 2026 es del 4,1 % (adelantado del INE). Qué significa para tu sueldo, los convenios y las pensiones.",
   "fecha": "2026-10-22",
-  "actualizado": "2026-11-05",
+  "actualizado": "2026-11-30",
   "tema": "Sueldo"
  }
 ]

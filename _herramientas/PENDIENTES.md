@@ -187,3 +187,12 @@
   y la Seguridad Social; 28 cambios. Sin fuente legal directa (consejos o jurisprudencia): antigüedad con contratos encadenados,
   comisiones de los últimos 12 meses y lo del finiquito firmado.
 - HECHO 30/11: modelo-carta-baja-voluntaria con 3 versiones más (sencilla, sin preaviso, fijo discontinuo) en Word y PDF (modelos/gen-variantes.py). Mirar en Bing hacia el 15/12: partía de 240 impresiones y 18 clics.
+
+## Cambio de Gobierno (30/11/2026)
+- Artículo elecciones-29n-pensiones-smi-2027 → «Cambio de Gobierno»; IPC de noviembre 4,1 %; pensiones 3,5 % (anunciado); IRAV de octubre 2,57 %;
+  RDL 29, 37 y 38/2026 convalidados; permisos (RDL 42/2026) y Verifactu (RDL 43/2026) PENDIENTES DE CONVALIDAR: revisar el BOE cada semana y,
+  si se rechazan, deshacer guia-permisos, modelo-permiso-retribuido, guia-nacimiento, que-hacer-si-voy-a-tener-un-hijo, facturas y guia-autonomos.
+- ~15/12: IPC definitivo. 23/12: se constituyen las Cortes. Enero: pensiones en el BOE.
+- 1/1/2027: cambiar el motor de retenciones (art. 85.3 RIRPF, minoración de hasta 1.033,58 €, RDL 38/2026) y el SMI.
+- RDL 39/2026 (cambia el Estatuto: información, igualdad retributiva…) está leído solo en parte; mirar guia-contratos y periodo de prueba.
+- Falta mejorar modelo-plantilla-nomina.

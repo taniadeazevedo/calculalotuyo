@@ -15,13 +15,13 @@ ine = lambda mes, txt: f'<a href="https://www.ine.es/dyngs/Prensa/IPC{mes}26.htm
 
 # ================================================================ DATOS (todos comprobados en fuente oficial el 22/10/2026)
 # IPC general, tasa anual (INE, notas de prensa de cada mes). La revalorización de las pensiones usa la media de diciembre a noviembre.
-IPC = [('dic 2025', 2.9), ('ene', 2.3), ('feb', 2.3), ('mar', 3.4), ('abr', 3.2), ('may', 3.2), ('jun', 3.2), ('jul', 3.6), ('ago', 4.3), ('sep', 4.9), ('oct', 4.9)]   # octubre: dato adelantado del INE (30/10/2026)
+IPC = [('dic 2025', 2.9), ('ene', 2.3), ('feb', 2.3), ('mar', 3.4), ('abr', 3.2), ('may', 3.2), ('jun', 3.2), ('jul', 3.6), ('ago', 4.3), ('sep', 4.9), ('oct', 4.9), ('nov', 4.1)]   # noviembre: dato adelantado del INE (27/11/2026)
 suma = sum(v for _, v in IPC)
-escenario = lambda nov: (suma + nov) / 12                              # media de los 12 meses según el IPC de noviembre (el único que falta)
-ESC = [(4.5, escenario(4.5)), (4.9, escenario(4.9)), (5.3, escenario(5.3))]
-CENTRAL = ESC[1][1]
+MEDIA = suma / 12 + 1e-9                                                       # media de los 12 meses: 3,525 %
+CENTRAL = 3.5                                                           # la subida anunciada por el Ministerio (27/11/2026), con un decimal
+MAX27 = CENTRAL + 0.115                                                 # la pensión máxima sube 0,115 puntos más (disp. transitoria 39.ª LGSS)
 # Último IPC publicado (para el artículo «IPC actual»): cambiar cada mes junto con la lista IPC
-MES_LARGO, ESTADO_IPC, FECHA_IPC = 'octubre', 'adelantado', '30 de octubre de 2026'
+MES_LARGO, ESTADO_IPC, FECHA_IPC = 'noviembre', 'adelantado', '27 de noviembre de 2026'
 PENSION_MAX = 3359.60                                                   # 2026, RDL 3/2026
 
 # Deducción por alquiler (LIRPF art. 68.6, añadido por el RDL 29/2026)
@@ -63,6 +63,50 @@ quien = lambda d: [k for k, v in FEST.items() if d in v]
 NOMBRE = lambda d: next(v[d] for v in FEST.values() if d in v)
 
 ARTICULOS = [
+ dict(slug='elecciones-29n-pensiones-smi-2027', fecha='2026-10-28', actualizado='2026-11-30', tema='Pensiones',
+  titulo='Cambio de Gobierno: qué pasa con pensiones, SMI e IRPF 2027',
+  desc='Tras las elecciones del 29 de noviembre, qué está aprobado y qué no para 2027: pensiones, salario mínimo, IRPF, funcionarios, permisos y autónomos, con el BOE.',
+  h1='Cambio de Gobierno: ¿qué pasa con tu sueldo, tu pensión y tu IRPF en 2027?', sub='Lo aprobado y lo que falta, con el BOE en la mano',
+  img=['Cambio de Gobierno', 'pensiones, SMI e IRPF en 2027'],
+  resumen=['<strong>De momento no cambia nada en tu nómina ni en tu pensión.</strong> Las normas aprobadas siguen en vigor hasta que otra norma las cambie, y todavía no hay nuevo Gobierno.',
+           f'<strong>Salario mínimo 2027: {e(1286)} € al mes</strong> en 14 pagas, aprobado y publicado en el BOE. Quien lo cobre no tendrá retención de IRPF desde enero.',
+           f'<strong>Pensiones 2027: un {pc(CENTRAL)}</strong> más las contributivas. Está anunciado y lo marca la ley, pero falta la norma que lo aplique.'],
+  calculadoras=[('subida-pensiones-2027', '👵 Cuánto subirán las pensiones'), ('smi-2026', '💶 El salario mínimo de 2027'), ('sueldo-neto', '🏦 Calcula tu sueldo neto')],
+  cuerpo=lambda: f"""
+<h2>📌 En qué punto estamos</h2>
+<p>Las elecciones generales se celebraron el <strong>29 de noviembre de 2026</strong>. Según el escrutinio provisional, el Partido Popular ha sido el más votado. A 30 de noviembre <strong>no hay investidura ni nuevo Gobierno</strong>: el actual sigue en funciones. Las nuevas Cortes se constituyen el <strong>23 de diciembre</strong> ({boe("BOE-A-2026-20742", "Real Decreto 806/2026")}).</p>
+<h2>📋 Qué está aprobado para 2027 y qué no</h2>
+<div class="tabla-wrap"><table class="tabla-festivos tabla-texto"><thead><tr><th>Medida</th><th>Cómo está a 30 de noviembre</th></tr></thead><tbody>
+<tr><td><strong>Salario mínimo: {e(1286)} € al mes</strong></td><td><strong>Aprobado.</strong> {boe("BOE-A-2026-24189", "Real Decreto 1013/2026")}. Desde el 1 de enero. <a href="smi-2026">Ver el SMI 2027</a></td></tr>
+<tr><td><strong>El SMI no paga IRPF</strong></td><td><strong>Aprobado y convalidado.</strong> {boe("BOE-A-2026-24120", "Real Decreto-ley 38/2026")}: deducción de 1.033,58 € y sin retención en la nómina</td></tr>
+<tr><td><strong>Funcionarios: hasta un 4,5 %</strong></td><td><strong>Aprobado y convalidado.</strong> {boe("BOE-A-2026-24119", "Real Decreto-ley 37/2026")}. Desde el 1 de enero. <a href="sueldo-funcionario-2026">Ver las tablas</a></td></tr>
+<tr><td><strong>Alquiler: tope del 2 %</strong></td><td><strong>En vigor y convalidado.</strong> {boe("BOE-A-2026-20823", "Real Decreto-ley 29/2026")}. Hasta el 31/12/2027. <a href="subida-alquiler">Calcula la subida</a></td></tr>
+<tr><td><strong>Pensiones: un {pc(CENTRAL)}</strong></td><td><strong>Anunciado.</strong> Falta la norma que lo aplique. <a href="subida-pensiones-2027">Ver la tabla</a></td></tr>
+<tr><td><strong>Permiso por fallecimiento: 10 días</strong></td><td><strong>En vigor, falta convalidar.</strong> {boe("BOE-A-2026-24700", "Real Decreto-ley 42/2026")}. <a href="guia-permisos">Ver los permisos</a></td></tr>
+<tr><td><strong>Permiso por nacimiento: 20 semanas</strong></td><td><strong>En vigor, falta convalidar.</strong> Mismo decreto. <a href="guia-nacimiento">Ver el permiso</a></td></tr>
+<tr><td><strong>Autónomos: más gastos deducibles en 2026 y Verifactu aplazado</strong></td><td><strong>En vigor, falta convalidar.</strong> {boe("BOE-A-2026-24701", "Real Decreto-ley 43/2026")}. <a href="facturas">Ver Verifactu</a></td></tr>
+</tbody></table></div>
+<p class="nota-corta">«Falta convalidar» quiere decir que ya se aplica, pero el Congreso tiene que votarlo. Si lo rechaza, deja de estar en vigor.</p>
+<h2>👵 Las pensiones</h2>
+<p>Suben cada enero con la <strong>media del IPC de diciembre a noviembre</strong> ({boe("BOE-A-2015-11724", "artículo 58 de la Ley General de la Seguridad Social", True)}). Con el IPC adelantado de noviembre ({pc(IPC[-1][1])}), la media es del {pc(MEDIA, 2)}, y el Ministerio ha anunciado un <strong>{pc(CENTRAL)}</strong>. El INE publica el dato definitivo a mediados de diciembre.</p>
+<p>El porcentaje sale de la ley, pero hace falta una norma para aplicarlo, y un Gobierno en funciones se limita al «despacho ordinario de los asuntos públicos» salvo urgencia o interés general ({boe("BOE-A-1997-25336", "artículo 21 de la Ley del Gobierno", True)}). <strong>Ya pasó en 2020</strong>: la subida se aprobó el 14 de enero ({boe("BOE-A-2020-501", "Real Decreto-ley 1/2020")}) con efectos desde el día 1.</p>
+<h2>💶 El salario mínimo y el IRPF</h2>
+<p>El SMI de 2027 es de <strong>{e(1286)} € al mes en 14 pagas</strong> ({e(18004)} € al año), un 5,3 % más que los {e(1221)} € de 2026. Además, desde el 1 de enero la empresa <strong>restará hasta 1.033,58 € de la retención</strong> a quien gane hasta {e(18004)} €. Entre esa cifra y 23.171,89 € la rebaja va bajando.</p>
+<h2>🧾 Qué significa para ti</h2>
+<ul>
+<li><strong>Si trabajas:</strong> tu contrato, tu convenio, tu despido y tu paro siguen con las mismas reglas.</li>
+<li><strong>Si cobras el salario mínimo:</strong> en enero tu nómina tiene que subir.</li>
+<li><strong>Si cobras una pensión:</strong> la subida no se pierde. Si la norma llega tarde, lo normal es que se pague después con efectos desde enero, como en 2020.</li>
+<li><strong>Si tienes el paro reconocido:</strong> lo sigues cobrando igual.</li>
+</ul>
+<h2>⏳ Qué falta por saber</h2>
+<ul><li>Cuándo y cómo se aprueba la subida de las pensiones.</li><li>Si el Congreso convalida los decretos de permisos y autónomos.</li><li>Qué medidas toma el próximo Gobierno. Aquí no contamos promesas: <strong>solo lo que se publica en el BOE</strong>.</li></ul>""",
+  faqs=[('¿Qué cambia en mi nómina con el nuevo Gobierno?', 'De momento, <strong>nada</strong>. Todavía no hay nuevo Gobierno y las normas aprobadas siguen en vigor hasta que otra norma las cambie. En enero de 2027 entran el nuevo salario mínimo y la rebaja de la retención del IRPF para los sueldos más bajos.'),
+        ('¿Subirán las pensiones en 2027 aunque cambie el Gobierno?', f'La ley fija la subida con la media del IPC: un <strong>{pc(CENTRAL)}</strong>, según lo anunciado. Falta la norma que la aplique. En 2020, tras unas elecciones, se aprobó el 14 de enero con efectos desde el día 1.'),
+        ('¿El nuevo Gobierno puede quitar la subida del salario mínimo?', f'El SMI de 2027 ({e(1286)} € al mes) está publicado en el BOE y se aplica desde el 1 de enero. Solo dejaría de aplicarse si otra norma lo cambiara.'),
+        ('¿Cuándo habrá nuevo Gobierno?', 'Las nuevas Cortes se constituyen el <strong>23 de diciembre de 2026</strong>. Después tiene que haber una votación de investidura en el Congreso, que todavía no tiene fecha.')],
+  fuentes=f'{boe("BOE-A-2026-20742", "Real Decreto 806/2026")}; {boe("BOE-A-2026-24189", "Real Decreto 1013/2026")}; Reales Decretos-ley {boe("BOE-A-2026-20823", "29/2026")} ({boe("BOE-A-2026-23755", "convalidado el 12/11")}), {boe("BOE-A-2026-24119", "37/2026")} ({boe("BOE-A-2026-25020", "convalidado el 26/11")}), {boe("BOE-A-2026-24120", "38/2026")} ({boe("BOE-A-2026-25021", "convalidado el 26/11")}), {boe("BOE-A-2026-24700", "42/2026")} y {boe("BOE-A-2026-24701", "43/2026")}; {boe("BOE-A-1997-25336", "Ley 50/1997 del Gobierno", True)}; <a href="https://www.ine.es/dyngs/Prensa/adIPC1126.htm" target="_blank" rel="noopener">INE: IPC adelantado de noviembre de 2026</a>.',
+  kw='cambio de gobierno 2026, nuevo gobierno pensiones, nuevo gobierno salario mínimo, pensiones 2027 nuevo gobierno, irpf 2027 nuevo gobierno, smi 2027'),
  dict(slug='puente-diciembre-2026', fecha='2026-11-04', actualizado='2026-11-04', tema='Calendario',
   titulo='Puente de diciembre 2026: el 7 es festivo en 10 comunidades',
   desc='Puente de la Constitución 2026: el lunes 7 de diciembre es festivo en 10 comunidades y el 8 en toda España. Dónde tienes 4 días libres sin pedir vacaciones.',
@@ -96,41 +140,6 @@ ARTICULOS = [
         ('¿Cuántos días dura el puente de diciembre de 2026?', '<strong>4 días</strong> (del sábado 5 al martes 8) donde el lunes 7 es festivo. En las demás comunidades, también 4 si pides el lunes 7 de vacaciones.')],
   fuentes=f'{boe("BOE-A-2025-21667", "Resolución de 17 de octubre de 2025, de la Dirección General de Trabajo, por la que se publica la relación de fiestas laborales para el año 2026")}.',
   kw='puente diciembre 2026, puente constitución 2026, 7 diciembre 2026 festivo, festivos diciembre 2026, puente inmaculada 2026'),
- dict(slug='elecciones-29n-pensiones-smi-2027', fecha='2026-10-28', actualizado='2026-11-02', tema='Pensiones',
-  titulo='Elecciones 29-N: qué pasa con las pensiones y el SMI 2027',
-  desc=f'Con las elecciones del 29 de noviembre, ¿subirán las pensiones y el salario mínimo en enero de 2027? Qué dice la ley, qué pasó en 2020 y qué te afecta.',
-  h1='Elecciones del 29-N: ¿subirán las pensiones y el SMI en 2027?', sub='Qué dice la ley y qué pasó la última vez',
-  img=['Pensiones y SMI 2027', 'qué pasa con las elecciones'],
-  resumen=['La subida de las <strong>pensiones</strong> está garantizada por ley (la media del IPC), pero necesita un decreto; con las elecciones del <strong>29 de noviembre</strong>, puede aprobarse más tarde de lo habitual.',
-           'En 2020 pasó lo mismo: la subida se aprobó el <strong>14 de enero</strong> con efectos desde el <strong>1 de enero</strong>, y la diferencia se cobró después.',
-           f'El <strong>salario mínimo</strong> lo fija el Gobierno cada año; mientras no haya uno nuevo, sigue el de 2026 ({e(1221)} € al mes en 14 pagas).'],
-  calculadoras=[('subida-pensiones-2027', '👵 Cuánto subirán las pensiones'), ('smi-2026', '💶 El salario mínimo de 2027'), ('jubilacion', '🌅 Calcula tu jubilación')],
-  cuerpo=lambda: f"""
-<h2>📌 Qué ha pasado</h2>
-<p>El {boe("BOE-A-2026-20742", "Real Decreto 806/2026")} (BOE del 6 de octubre) disolvió el Congreso y el Senado y convocó <strong>elecciones generales para el 29 de noviembre de 2026</strong>. Las nuevas Cortes se constituirán el <strong>23 de diciembre</strong>. Justo en esas semanas se suelen aprobar la subida de las pensiones y el salario mínimo del año siguiente.</p>
-<h2>👵 Las pensiones: la subida la marca la ley</h2>
-<p>Las pensiones contributivas suben cada enero según la <strong>media del IPC de diciembre a noviembre</strong> ({boe("BOE-A-2015-11724", "artículo 58 de la Ley General de la Seguridad Social", True)}). Con los datos de 2026, rondaría el <strong>{pc(CENTRAL)}</strong> (lo explicamos en <a href="subida-pensiones-2027">cuánto subirán las pensiones en 2027</a>). Pero para aplicarla hace falta aprobar un decreto, y el dato de noviembre del INE se conoce a finales de mes, alrededor de las elecciones.</p>
-<h2>⚖️ Qué puede hacer el Gobierno</h2>
-<ul>
-<li><strong>Hasta las elecciones</strong>, el Gobierno puede aprobar decretos-leyes. Como las Cortes están disueltas, los convalida la <strong>Diputación Permanente</strong> del Congreso ({boe("BOE-A-1978-31229", "artículos 78 y 86 de la Constitución", True)}).</li>
-<li><strong>Después del 29-N</strong>, el Gobierno queda <strong>en funciones</strong> y debe limitarse al «despacho ordinario de los asuntos públicos», salvo casos de <strong>urgencia</strong> o <strong>interés general</strong> que lo justifiquen expresamente ({boe("BOE-A-1997-25336", "artículo 21 de la Ley del Gobierno", True)}).</li>
-</ul>
-<h2>🗓️ El precedente: lo que pasó en 2020</h2>
-<p>Tras las elecciones del 10 de noviembre de 2019, la subida de las pensiones de 2020 (un 0,9 %) se aprobó con el {boe("BOE-A-2020-501", "Real Decreto-ley 1/2020, de 14 de enero")}, con efectos desde el <strong>1 de enero</strong>. El propio decreto explica que, por las limitaciones del Gobierno en funciones, «resultó inevitable posponer» la medida hasta que se formó el nuevo Gobierno. El salario mínimo de 2020 se aprobó el 4 de febrero ({boe("BOE-A-2020-1652", "Real Decreto 231/2020", True)}), también con efectos desde el 1 de enero.</p>
-<h2>💶 El salario mínimo de 2027</h2>
-<p>El SMI lo fija el Gobierno <strong>cada año por real decreto</strong>, después de consultar a sindicatos y empresarios ({boe("BOE-A-2015-11430", "artículo 27 del Estatuto de los Trabajadores", True)}). El de 2027 ya está aprobado: <strong>{e(1286)} € al mes en 14 pagas</strong> ({e(18004)} € al año), un 5,3 % más que los {e(1221)} € de 2026 (Real Decreto 1013/2026, de 18 de noviembre). Lo tienes todo en <a href="smi-2026">el salario mínimo de 2026 y 2027</a>.</p>
-<h2>🧾 Qué significa para ti</h2>
-<ul>
-<li><strong>Si cobras una pensión:</strong> la subida no se pierde, porque la marca la ley. Si el decreto llega tarde, puede que la pensión de enero llegue sin subir y que la diferencia se pague después, como en 2020.</li>
-<li><strong>Si cobras el salario mínimo:</strong> hasta que haya uno nuevo, tu nómina seguirá con el de 2026. Si luego se aprueba con efectos desde el 1 de enero, la empresa tendrá que pagarte la diferencia.</li>
-</ul>
-<h2>⏳ Qué falta por saber</h2>
-<p>El IPC de octubre ya se conoce: un 4,9 %, igual que en septiembre (dato adelantado del INE). Falta el de noviembre (finales de noviembre), que cierra el porcentaje exacto de las pensiones, y cuándo y cómo se aprueban los dos decretos. Actualizaremos este artículo con cada novedad publicada en el BOE.</p>""",
-  faqs=[('¿Subirán las pensiones en enero de 2027 si hay elecciones?', f'La subida está fijada por ley: la media del IPC de diciembre de 2025 a noviembre de 2026, en torno al {pc(CENTRAL)}. Lo que puede cambiar es la fecha del decreto: en 2020, tras unas elecciones, se aprobó el 14 de enero con efectos desde el 1 de enero.'),
-        ('¿Puede un Gobierno en funciones subir las pensiones?', 'La Ley del Gobierno le limita al despacho ordinario, salvo urgencia o interés general debidamente justificados (artículo 21). En 2019, el Gobierno en funciones no la aprobó y se hizo en enero de 2020, ya con el nuevo Gobierno.'),
-        ('¿Qué salario mínimo se cobra en enero de 2027 si no hay uno nuevo?', f'Se sigue aplicando el de 2026: {e(1221)} € al mes en 14 pagas. Si el nuevo se aprueba después con efectos desde el 1 de enero, la empresa paga la diferencia, como pasó en 2020.')],
-  fuentes=f'{boe("BOE-A-2026-20742", "Real Decreto 806/2026")}, {boe("BOE-A-2015-11724", "Ley General de la Seguridad Social (art. 58)", True)}, {boe("BOE-A-1997-25336", "Ley 50/1997 del Gobierno (art. 21)", True)}, {boe("BOE-A-1978-31229", "Constitución (arts. 78 y 86)", True)}, {boe("BOE-A-2020-501", "Real Decreto-ley 1/2020")} y {boe("BOE-A-2020-1652", "Real Decreto 231/2020", True)}.',
-  kw='elecciones 29n pensiones, subida pensiones 2027 elecciones, smi 2027 elecciones, gobierno en funciones pensiones'),
  dict(slug='festivos-2027', fecha='2026-10-23', actualizado='2026-10-23', tema='Calendario',
   titulo='Festivos 2027 en España: el calendario oficial del BOE',
   desc=f'Los festivos de 2027 ya son oficiales: {len(COMUNES)} comunes en toda España y los de cada comunidad. Qué días caen en fin de semana y los mejores puentes.',
@@ -169,49 +178,47 @@ ARTICULOS = [
         ('¿Cuándo es Semana Santa en 2027?', 'El <strong>Jueves Santo es el 25 de marzo</strong> y el <strong>Viernes Santo el 26</strong>. El Lunes de Pascua (29 de marzo) es festivo solo en algunas comunidades.')],
   fuentes=f'{boe("BOE-A-2026-21254", "Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo")} (BOE núm. 254, de 13 de octubre de 2026).',
   kw='festivos 2027, calendario laboral 2027, festivos nacionales 2027, puentes 2027, semana santa 2027'),
- dict(slug='subida-pensiones-2027', fecha='2026-10-22', actualizado='2026-11-05',   # «Última hora»: cambiar fecha y texto con cada dato nuevo del INE
+ dict(slug='subida-pensiones-2027', fecha='2026-10-22', actualizado='2026-11-30',   # «Última hora»: cambiar fecha y texto con cada dato nuevo del INE
   tema='Pensiones',
   titulo=f'Subida de las pensiones 2027 con el IPC: un {pc(CENTRAL)} y tabla',   # con la cifra y «tabla»: así se busca (Search Console, 05/11/2026)
-  desc=f'Las pensiones subirían en enero de 2027 un {pc(CENTRAL)} con el IPC hasta octubre: con 1.200 € al mes, unos {e(1200 * CENTRAL / 100, 0)} € más. Tabla de pensiones 2027 y escenarios.',
-  h1='¿Cuánto subirán las pensiones en 2027?', sub=f'En torno a un {pc(CENTRAL)}, según el IPC de 2026',
-  img=['Pensiones 2027', f'subirían en torno a un {pc(CENTRAL)}'],
-  resumen=[f'<strong>Última hora (5 de noviembre):</strong> con el IPC adelantado de octubre (4,9 %), la subida de 2027 rondaría el <strong>{pc(CENTRAL, 2)}</strong>. El IPC definitivo de octubre sale a mediados de noviembre y el de noviembre, a mediados de diciembre.',
-           f'Las pensiones contributivas suben cada enero lo mismo que la <strong>media del IPC de diciembre a noviembre</strong> (art. 58 de la Ley General de la Seguridad Social).',
-           f'Con los datos del INE hasta octubre (4,9 %, igual que septiembre), la subida de 2027 rondaría el <strong>{pc(ESC[0][1], 2)}–{pc(ESC[2][1], 2)}</strong>.',
-           'El dato exacto se sabrá a <strong>mediados de diciembre</strong>, cuando el INE publique el IPC de noviembre.'],
+  desc=f'Las pensiones contributivas subirán un {pc(CENTRAL)} en enero de 2027, según lo anunciado: con 1.200 € al mes, {e(1200 * CENTRAL / 100, 0)} € más. Tabla de pensiones 2027, mínimas y máxima.',
+  h1='¿Cuánto subirán las pensiones en 2027?', sub=f'Un {pc(CENTRAL)}, con el IPC de noviembre',
+  img=['Pensiones 2027', f'subirán un {pc(CENTRAL)}'],
+  resumen=[f'<strong>Última hora (30 de noviembre):</strong> el Ministerio anunció el día 27 una subida del <strong>{pc(CENTRAL)}</strong> para las pensiones contributivas en 2027, tras el IPC adelantado de noviembre ({pc(IPC[-1][1])}).',
+           'Las <strong>mínimas y no contributivas</strong> subirían entre un 8,8 % y un 14,2 %, según el mismo anuncio.',
+           'Falta el IPC definitivo de noviembre (mediados de diciembre) y la <strong>norma que aplique la subida</strong>. El Gobierno está en funciones tras las <a href="elecciones-29n-pensiones-smi-2027">elecciones del 29 de noviembre</a>.'],
   calculadoras=[('jubilacion', '🌅 Calcula tu jubilación'), ('obligado-a-declarar-renta', '🧾 Con pensión, ¿tienes que hacer la renta?')],
   cuerpo=lambda: f'''
 <h2>📌 Qué dice la ley</h2>
-<p>Desde 2024, las pensiones contributivas de la Seguridad Social se revalorizan al empezar cada año en el porcentaje del <strong>valor medio de las tasas anuales del IPC de los doce meses anteriores a diciembre</strong>: de diciembre del año anterior a noviembre. Si esa media fuera negativa, las pensiones no bajarían. La pensión máxima y las mínimas se actualizan en ese mismo porcentaje en los Presupuestos.</p>
+<p>Desde 2024, las pensiones contributivas de la Seguridad Social se revalorizan al empezar cada año en el porcentaje del <strong>valor medio de las tasas anuales del IPC de los doce meses anteriores a diciembre</strong>: de diciembre del año anterior a noviembre. Si esa media fuera negativa, las pensiones no bajarían.</p>
 <h2>📊 El IPC de 2026 mes a mes</h2>
-<div class="tabla-wrap"><table class="tabla-festivos tabla-corta"><thead><tr><th>Mes</th><th>IPC anual</th></tr></thead><tbody>{''.join(f'<tr><td>{m}</td><td><span class="barra-celda" style="--v:{v / 5.5 * 100:.0f}%"></span>{pc(v)}</td></tr>' for m, v in IPC)}<tr><td>nov</td><td>pendiente</td></tr></tbody></table></div>
-<p>La media de los {len(IPC)} meses conocidos es del <strong>{pc(suma / len(IPC), 2)}</strong>. Solo falta noviembre, y como la inflación lleva dos meses en el 4,9 %, la media final será algo mayor. El dato de octubre es el adelantado del INE (30 de octubre); el definitivo sale a mediados de noviembre.</p>
-<h2>🔮 Tres escenarios para 2027</h2>
-<div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Si el IPC de noviembre es del…</th><th>Las pensiones subirían</th><th>Pensión máxima en 2027</th></tr></thead><tbody>{''.join(f'<tr><td>{pc(o)}</td><td><strong>{pc(r, 2)}</strong></td><td>{e(PENSION_MAX * (1 + r / 100), 2)} € al mes</td></tr>' for o, r in ESC)}</tbody></table></div>
-<p class="nota-corta">Cálculo propio con los datos oficiales del INE. Es una estimación: el porcentaje definitivo lo fija el Gobierno con el IPC de noviembre.</p>
+<div class="tabla-wrap"><table class="tabla-festivos tabla-corta"><thead><tr><th>Mes</th><th>IPC anual</th></tr></thead><tbody>{''.join(f'<tr><td>{m}</td><td><span class="barra-celda" style="--v:{v / 5.5 * 100:.0f}%"></span>{pc(v)}</td></tr>' for m, v in IPC)}</tbody></table></div>
+<p>La media de los 12 meses es del <strong>{pc(MEDIA, 2)}</strong>, que con un decimal da el <strong>{pc(CENTRAL)}</strong>. El dato de noviembre es el adelantado del INE (27 de noviembre); el definitivo sale a mediados de diciembre.</p>
+<h2>📈 La pensión máxima en 2027</h2>
+<p>La pensión máxima de las nuevas pensiones sube el mismo porcentaje <strong>más 0,115 puntos</strong> cada año ({boe("BOE-A-2015-11724", "disposición transitoria 39.ª de la Ley General de la Seguridad Social", True)}). Con un {pc(CENTRAL)}, pasaría de {e(PENSION_MAX, 2)} € a unos <strong>{e(PENSION_MAX * (1 + MAX27 / 100), 2)} € al mes</strong> (14 pagas).</p>
 <h2>📋 Tabla de pensiones 2027: cuánto cobrarás</h2>
 <p>Busca tu pensión de 2026 (bruta, al mes) y mira cuánto cobrarías desde enero de 2027 con una subida del {pc(CENTRAL)}:</p>
-<div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Pensión en 2026</th><th>Pensión en 2027</th><th>Al mes</th><th>Al año (14 pagas)</th></tr></thead><tbody>{''.join(f'<tr><td>{e(p, 2 if p % 1 else 0)} €{" (máxima)" if p == PENSION_MAX else ""}</td><td><strong>{e(p * (1 + CENTRAL / 100), 2)} €</strong></td><td>+{e(p * CENTRAL / 100, 2)} €</td><td>+{e(p * CENTRAL / 100 * 14)} €</td></tr>' for p in (600, 700, 800, 900, 1000, 1100, 1200, 1300, 1500, 1800, 2000, 2500, 3000, PENSION_MAX))}</tbody></table></div>
+<div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Pensión en 2026</th><th>Pensión en 2027</th><th>Al mes</th><th>Al año (14 pagas)</th></tr></thead><tbody>{''.join(f'<tr><td>{e(p, 2 if p % 1 else 0)} €{" (máxima)" if p == PENSION_MAX else ""}</td><td><strong>{e(p * (1 + CENTRAL / 100), 2)} €</strong></td><td>+{e(p * CENTRAL / 100, 2)} €</td><td>+{e(p * CENTRAL / 100 * 14)} €</td></tr>' for p in (600, 700, 800, 900, 1000, 1100, 1200, 1300, 1500, 1800, 2000, 2500, 3000))}</tbody></table></div>
 <p class="nota-corta">Pensiones contributivas (jubilación, viudedad, incapacidad…), en bruto. Si te retienen IRPF, la subida neta es algo menor. Las no contributivas y las mínimas se fijan aparte.</p>
 <h2>⏳ Qué falta por saber</h2>
-<ul><li>El <strong>IPC de noviembre</strong>: el adelantado a finales de noviembre y el definitivo a mediados de diciembre.</li><li>El porcentaje lo aprueba el Gobierno y se aplica en la nómina de <strong>enero de 2027</strong>.</li><li>Las pensiones <strong>no contributivas</strong> y las mínimas pueden tener subidas distintas: se fijan aparte.</li></ul>
+<ul><li>El <strong>IPC definitivo de noviembre</strong>, a mediados de diciembre.</li><li>La <strong>norma</strong> que aplique la subida en la nómina de <strong>enero de 2027</strong>. Si llega tarde, podría pagarse después, como en 2020.</li><li>Las pensiones <strong>no contributivas</strong> y las mínimas pueden tener subidas distintas: se fijan aparte.</li></ul>
 <p>Actualizaremos este artículo con cada dato nuevo del INE.</p>''',
-  faqs=[('¿Cuánto subirán las pensiones en 2027?', f'Con los datos del IPC hasta octubre, en torno a un <strong>{pc(CENTRAL)}</strong> (entre un {pc(ESC[0][1], 2)} y un {pc(ESC[2][1], 2)} según el IPC de noviembre). El dato exacto se sabrá a mediados de diciembre.'),
-        ('¿Qué IPC se usa para subir las pensiones en 2027?', f'La <strong>media del IPC de diciembre de 2025 a noviembre de 2026</strong>. Con los datos hasta octubre (último, 4,9 %), sale un {pc(CENTRAL)}; falta el de noviembre.'),
-        ('¿Cuánto será la pensión máxima en 2027?', f'Unos <strong>{e(PENSION_MAX * (1 + CENTRAL / 100), 2)} € al mes</strong> (14 pagas) si sube un {pc(CENTRAL)}, desde los {e(PENSION_MAX, 2)} € de 2026. Lo confirmarán los Presupuestos o un real decreto.'),
-        ('¿Cómo se calcula la subida de las pensiones?', 'Es la media de las tasas anuales del IPC de diciembre del año anterior a noviembre del año en curso (art. 58 de la Ley General de la Seguridad Social).'),
-        ('¿Cuándo se cobra la subida de las pensiones de 2027?', 'En la nómina de enero de 2027, una vez el Gobierno apruebe el porcentaje con el IPC de noviembre.')],
-  fuentes=f'{boe("BOE-A-2015-11724", "Ley General de la Seguridad Social, art. 58", True)}; <a href="https://www.ine.es/dyngs/Prensa/adIPC1026.htm" target="_blank" rel="noopener">INE: IPC adelantado de octubre de 2026</a>, {ine("09", "IPC de septiembre")} y notas de enero a agosto; pensión máxima de 2026: {boe("BOE-A-2026-2548", "Real Decreto-ley 3/2026")}.',
+  faqs=[('¿Cuánto subirán las pensiones en 2027?', f'Un <strong>{pc(CENTRAL)}</strong> las contributivas, según lo anunciado el 27 de noviembre. Falta el IPC definitivo y la norma que lo aplique.'),
+        ('¿Qué IPC se usa para subir las pensiones en 2027?', f'La <strong>media del IPC de diciembre de 2025 a noviembre de 2026</strong>: un {pc(MEDIA, 2)} con el dato adelantado de noviembre ({pc(IPC[-1][1])}).'),
+        ('¿Cuánto será la pensión máxima en 2027?', f'Unos <strong>{e(PENSION_MAX * (1 + MAX27 / 100), 2)} € al mes</strong> (14 pagas) para las nuevas pensiones, desde los {e(PENSION_MAX, 2)} € de 2026. Falta confirmarlo en el BOE.'),
+        ('¿Cuánto subirán las pensiones mínimas y no contributivas en 2027?', 'Entre un <strong>8,8 % y un 14,2 %</strong>, según el tipo, de acuerdo con el anuncio del Ministerio. Las cuantías exactas saldrán en el BOE.'),
+        ('¿Cuándo se cobra la subida de las pensiones de 2027?', 'Corresponde desde el 1 de enero de 2027. Si la norma se aprueba más tarde, la diferencia se pagaría después, como pasó en 2020.')],
+  fuentes=f'{boe("BOE-A-2015-11724", "Ley General de la Seguridad Social, art. 58", True)}; <a href="https://www.ine.es/dyngs/Prensa/adIPC1126.htm" target="_blank" rel="noopener">INE: IPC adelantado de noviembre de 2026</a> y notas de enero a octubre; anuncio del Ministerio de Inclusión del 27/11/2026, recogido por <a href="https://www.ultimahora.es/noticias/nacional/2026/11/27/2758755/pensiones-contributivas-subiran-2027-minimas-contributivas-entre.html" target="_blank" rel="noopener">Última Hora</a>; pensión máxima de 2026: {boe("BOE-A-2026-2548", "Real Decreto-ley 3/2026")}.',
   kw='subida pensiones 2027, subida pensiones 2027 última hora, tabla pensiones 2027, ipc pensiones 2027, cuánto suben las pensiones 2027, revalorización pensiones 2027, pensión máxima 2027'),
 
- dict(slug='deduccion-alquiler-renta', fecha='2026-10-22', actualizado='2026-11-02', tema='Impuestos',
+ dict(slug='deduccion-alquiler-renta', fecha='2026-10-22', actualizado='2026-11-30', tema='Impuestos',
   titulo='Nueva deducción del 10 % por alquiler en la renta',
-  desc='Quien vive de alquiler y tiene una base imponible de menos de 33.007 € puede deducirse el 10 % de lo que paga. Requisitos, ejemplos y qué falta por aprobar.',
+  desc='Quien vive de alquiler y tiene una base imponible de menos de 33.007 € puede deducirse el 10 % de lo que paga. Ya convalidada. Requisitos y ejemplos.',
   h1='Nueva deducción del 10 % por el alquiler en la renta', sub='Quién puede aplicarla y cuánto ahorras',
   img=['Deducción por alquiler', 'el 10 % de lo que pagas'],
   resumen=['El <strong>Real Decreto-ley 29/2026</strong> (BOE del 7 de octubre) crea una deducción estatal del <strong>10 % del alquiler de tu vivienda habitual</strong>.',
            'Es para quien tiene una <strong>base imponible de menos de 33.007,20 €</strong>, con un máximo de 11.630 € de alquiler al año (1.163 € de deducción).',
-           'Está en vigor desde el 8 de octubre de 2026, pero <strong>el Congreso tiene que convalidarlo</strong>: un decreto parecido de septiembre fue derogado.'],
+           'Está en vigor desde el 8 de octubre de 2026 y el Congreso lo <strong>convalidó el 12 de noviembre</strong>.'],
   calculadoras=[('obligado-a-declarar-renta', '🧾 ¿Tienes que hacer la renta?'), ('irpf', '📑 Calcula tu retención de IRPF'), ('sueldo-neto', '🏦 Tu sueldo neto')],
   cuerpo=lambda: f'''
 <h2>📌 Qué ha pasado</h2>
@@ -230,29 +237,29 @@ ARTICULOS = [
 <p class="nota-corta">Persona sola, sin hijos ni otros ingresos, contrato indefinido. Cálculo propio y aproximado: la deducción no puede ser mayor que la parte estatal del impuesto, así que con sueldos bajos el ahorro real puede ser menor.</p>
 <h2>⏳ Qué falta por saber</h2>
 <ul>
-<li><strong>La convalidación:</strong> un real decreto-ley tiene que ser convalidado por el Congreso en unos 30 días; como las Cortes están disueltas por las elecciones del 29 de noviembre, lo vota la <strong>Diputación Permanente</strong>, como tarde a mediados de noviembre (a 2 de noviembre aún no se había votado). El anterior (Real Decreto-ley 26/2026, de 29 de septiembre) <strong>fue derogado</strong>, así que hasta entonces esta deducción no es segura.</li>
+<li><strong>La convalidación ya está:</strong> la Diputación Permanente del Congreso lo convalidó el 12 de noviembre ({boe("BOE-A-2026-23755", "BOE del 13 de noviembre")}).</li>
 <li><strong>Desde cuándo cuenta el alquiler:</strong> está en vigor desde el 8 de octubre de 2026. Falta que Hacienda aclare si en la renta de 2026 cuentan todos los alquileres del año o solo los pagados desde esa fecha.</li>
 <li>Es una deducción <strong>estatal</strong>: muchas comunidades autónomas tienen además las suyas propias.</li>
 </ul>
-<p>Guarda los recibos o transferencias del alquiler y el contrato. Actualizaremos este artículo cuando el Congreso vote y cuando Hacienda publique los modelos de la renta.</p>''',
-  faqs=[('¿Quién puede deducirse el alquiler en la renta de 2026?', 'Quien paga el alquiler de su vivienda habitual y tiene una <strong>base imponible de menos de 33.007,20 €</strong>, siempre que no tenga otra vivienda a menos de 50 km. Depende de que el Congreso convalide el Real Decreto-ley 29/2026.'),
+<p>Guarda los recibos o transferencias del alquiler y el contrato. Actualizaremos este artículo cuando Hacienda publique los modelos de la renta.</p>''',
+  faqs=[('¿Quién puede deducirse el alquiler en la renta de 2026?', 'Quien paga el alquiler de su vivienda habitual y tiene una <strong>base imponible de menos de 33.007,20 €</strong>, siempre que no tenga otra vivienda a menos de 50 km. El Congreso convalidó el Real Decreto-ley 29/2026 el 12 de noviembre.'),
         ('¿Cuánto se puede deducir por el alquiler?', 'El <strong>10 %</strong> de lo pagado, con un máximo de 11.630 € de alquiler al año (1.163 € de deducción) si la base imponible es de hasta 23.007,20 €. Por encima, el límite baja hasta desaparecer en 33.007,20 €.'),
-        ('¿Está ya aprobada la deducción por alquiler?', 'Está en vigor desde el 8 de octubre de 2026 por el Real Decreto-ley 29/2026, pero el Congreso tiene que convalidarlo. El decreto anterior, de septiembre, fue derogado.')],
+        ('¿Está ya aprobada la deducción por alquiler?', 'Sí. Está en vigor desde el 8 de octubre de 2026 por el Real Decreto-ley 29/2026, convalidado el 12 de noviembre.')],
   fuentes=f'{boe("BOE-A-2026-20823", "Real Decreto-ley 29/2026, de 6 de octubre")} (art. 6, apartado segundo, cuatro: nuevo artículo 68.6 de la Ley 35/2006 del IRPF); {boe("BOE-A-2006-20764", "Ley 35/2006 del IRPF", True)}.',
   kw='deducción alquiler renta 2026, deducción alquiler vivienda habitual, real decreto ley 29/2026, desgravar alquiler renta'),
 
- dict(slug='ipc-actual', fecha='2026-10-22', actualizado='2026-11-05', tema='Sueldo',   # dirección fija: cada mes se cambia el dato, no la URL (antes ipc-septiembre-2026-sueldo)
+ dict(slug='ipc-actual', fecha='2026-10-22', actualizado='2026-11-30', tema='Sueldo',   # dirección fija: cada mes se cambia el dato, no la URL (antes ipc-septiembre-2026-sueldo)
   titulo=f'IPC de {MES_LARGO} 2026: {pc(IPC[-1][1])} (dato del INE)',
-  desc=f'El IPC de {MES_LARGO} de 2026 es del {pc(IPC[-1][1])} ({ESTADO_IPC} del INE), el más alto desde 2023. Qué significa para tu sueldo, los convenios y las pensiones.',
+  desc=f'El IPC de {MES_LARGO} de 2026 es del {pc(IPC[-1][1])} ({ESTADO_IPC} del INE). Qué significa para tu sueldo, los convenios y las pensiones.',
   h1=f'IPC hoy: {pc(IPC[-1][1])} en {MES_LARGO} de 2026', sub=f'Dato {ESTADO_IPC} del INE ({FECHA_IPC})',
   img=[f'IPC: {pc(IPC[-1][1])}', f'{MES_LARGO} de 2026'],
-  resumen=[f'El IPC de <strong>{MES_LARGO} de 2026 es del {pc(IPC[-1][1])}</strong> (tasa anual, dato {ESTADO_IPC} del INE), igual que en septiembre y el más alto desde febrero de 2023.',
+  resumen=[f'El IPC de <strong>{MES_LARGO} de 2026 es del {pc(IPC[-1][1])}</strong> (tasa anual, dato {ESTADO_IPC} del INE), ocho décimas menos que en octubre (4,9 %).',
            'Para no perder poder de compra, un sueldo tendría que subir más o menos lo mismo. <strong>Nadie está obligado por ley a subirlo</strong>: depende de tu convenio o tu contrato.',
            'Las <strong>pensiones</strong> subirán en enero según la media del IPC del año, y los <strong>funcionarios</strong> tienen asegurado un 0,5 % extra.'],
   calculadoras=[('subida-ipc', '📈 Calcula cuánto debería subir tu sueldo'), ('subida-alquiler', '🏠 Cuánto te pueden subir el alquiler'), ('subida-pensiones-2027', '👵 Cuánto subirán las pensiones')],
   cuerpo=lambda: f"""
 <h2>📌 ¿Cuál es el IPC actual?</h2>
-<p>Según el INE, la tasa anual del IPC en <strong>{MES_LARGO} de 2026 es del {pc(IPC[-1][1])}</strong> ({ESTADO_IPC}, publicado el {FECHA_IPC}). Es la misma que en septiembre y la más alta desde febrero de 2023. La subyacente (sin alimentos frescos ni energía) está en el 3,1 %. Lo que más empuja son los carburantes.</p>
+<p>Según el INE, la tasa anual del IPC en <strong>{MES_LARGO} de 2026 es del {pc(IPC[-1][1])}</strong> ({ESTADO_IPC}, publicado el {FECHA_IPC}). Baja ocho décimas respecto a octubre (4,9 %), sobre todo por los carburantes. La subyacente (sin alimentos frescos ni energía) baja al 2,6 %.</p>
 <div class="tabla-wrap"><table class="tabla-festivos tabla-corta"><thead><tr><th>Mes de 2026</th><th>IPC anual</th></tr></thead><tbody>{''.join(f'<tr><td>{m}</td><td><span class="barra-celda" style="--v:{v / 5.5 * 100:.0f}%"></span>{pc(v)}</td></tr>' for m, v in IPC[1:])}</tbody></table></div>
 <p class="nota-corta">El IPC de diciembre de 2025 fue del 2,9 %: es el que usan la mayoría de convenios para revisar los sueldos de 2026.</p>
 <h2>💼 Qué significa para tu sueldo</h2>
@@ -264,16 +271,16 @@ ARTICULOS = [
 <h2>🏛️ Funcionarios: el 0,5 % extra</h2>
 <p>El Real Decreto-ley 14/2025 subió los sueldos públicos un 1,5 % en 2026 y prevé <strong>un 0,5 % más si el IPC de 2026 llega al 1,5 %</strong>. Con la inflación actual se cumplirá: se aprobaría con el dato del INE de 2026 y se cobraría en el primer trimestre de 2027. Mira las tablas en <a href="sueldo-funcionario-2026">sueldo de un funcionario en 2026</a>.</p>
 <h2>👵 Pensiones</h2>
-<p>Las pensiones subirán en enero de 2027 según la media del IPC de diciembre de 2025 a noviembre de 2026. Con estos datos, rondaría el {pc(CENTRAL)}: lo explicamos en <a href="subida-pensiones-2027">cuánto subirán las pensiones en 2027</a>.</p>
+<p>Las pensiones subirán en enero de 2027 según la media del IPC de diciembre de 2025 a noviembre de 2026. La subida anunciada es del {pc(CENTRAL)}: lo explicamos en <a href="subida-pensiones-2027">cuánto subirán las pensiones en 2027</a>.</p>
 <h2>⏳ Próximos datos</h2>
-<ul><li><strong>IPC definitivo de octubre:</strong> a mediados de noviembre.</li><li><strong>IPC adelantado de noviembre:</strong> a finales de noviembre. Es el último que falta para saber la subida de las pensiones.</li><li><strong>IPC de diciembre</strong> (el de los convenios): adelantado a finales de diciembre y definitivo a mediados de enero de 2027.</li></ul>
+<ul><li><strong>IPC definitivo de noviembre:</strong> a mediados de diciembre. Cierra la subida de las pensiones.</li><li><strong>IPC de diciembre</strong> (el de los convenios): adelantado a finales de diciembre y definitivo a mediados de enero de 2027.</li></ul>
 <p>Actualizamos este artículo con cada dato nuevo del INE.</p>""",
   faqs=[('¿Cuál es el IPC actual en España?', f'El de <strong>{MES_LARGO} de 2026: {pc(IPC[-1][1])}</strong> de tasa anual (dato {ESTADO_IPC} del INE, {FECHA_IPC}).'),
-        ('¿Cuánto es el IPC de septiembre de 2026?', 'Un <strong>4,9 %</strong> de tasa anual, según el INE: seis décimas más que en agosto y el más alto desde febrero de 2023.'),
+        ('¿Cuánto es el IPC de octubre de 2026?', 'Un <strong>4,9 %</strong> de tasa anual, según el INE, igual que en septiembre.'),
         ('¿Me tienen que subir el sueldo con el IPC?', 'No por ley. Solo si lo dice tu convenio colectivo o tu contrato; muchos convenios tienen una cláusula de revisión según el IPC de diciembre.'),
         ('¿Cobrarán los funcionarios el 0,5 % extra de 2026?', 'Lo prevé el Real Decreto-ley 14/2025 si el IPC de 2026 llega al 1,5 %. Con la inflación actual, sí; se aprobaría con el dato de 2026 y se cobraría a principios de 2027.')],
-  fuentes=f'<a href="https://www.ine.es/dyngs/Prensa/adIPC1026.htm" target="_blank" rel="noopener">INE: IPC adelantado de octubre de 2026</a> (30 de octubre de 2026), {ine("09", "IPC de septiembre de 2026")} y notas de enero a agosto; {boe("BOE-A-2025-24445", "Real Decreto-ley 14/2025")} (art. 2.2).',
-  kw='ipc actual, ipc hoy, ipc octubre 2026, ipc adelantado octubre 2026, ipc 2026 españa, inflación octubre 2026'),
+  fuentes=f'<a href="https://www.ine.es/dyngs/Prensa/adIPC1126.htm" target="_blank" rel="noopener">INE: IPC adelantado de noviembre de 2026</a> y notas de enero a octubre; {boe("BOE-A-2025-24445", "Real Decreto-ley 14/2025")} (art. 2.2).',
+  kw='ipc actual, ipc hoy, ipc noviembre 2026, ipc adelantado noviembre 2026, ipc 2026 españa, inflación noviembre 2026'),
 ]
 
 # ================================================================ PÁGINAS
@@ -284,11 +291,11 @@ FLECHA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="cu
 # Portada de cada artículo: cifra o idea clave grande, icono y color por tema (también es su imagen para compartir y Discover)
 PORTADAS = {
     'puente-diciembre-2026': dict(cifra='7 y 8 dic.', texto='Puente de diciembre: dónde es festivo el lunes 7', icono='calendar-days', color=('#0F766E', '#115E59'), alt='La Plaza de España de Sevilla reflejada en el agua del canal'),
-    'subida-pensiones-2027': dict(cifra='≈ 3,6 %', texto='Lo que subirían las pensiones en enero de 2027', icono='piggy-bank', color=('#312E81', '#6D28D9'), alt='Dos mujeres mayores sentadas de espaldas en un banco, delante de una puerta antigua'),
+    'subida-pensiones-2027': dict(cifra='3,5 %', texto='Lo que subirán las pensiones en enero de 2027', icono='piggy-bank', color=('#312E81', '#6D28D9'), alt='Dos mujeres mayores sentadas de espaldas en un banco, delante de una puerta antigua'),
     'deduccion-alquiler-renta': dict(cifra='10 %', texto='Del alquiler de tu casa, deducible en la renta', icono='house', color=('#0F766E', '#4F46E5'), alt='Edificios de viviendas con miradores junto a la ría de Bilbao'),
-    'elecciones-29n-pensiones-smi-2027': dict(cifra='29-N', texto='Pensiones y SMI 2027: qué pasa con las elecciones', icono='landmark', color=('#4C1D95', '#6D28D9'), alt='Ilustración de un colegio electoral: personas votando en las urnas de unas elecciones generales'),
+    'elecciones-29n-pensiones-smi-2027': dict(cifra='2027', texto='Cambio de Gobierno: qué pasa con pensiones, SMI e IRPF', icono='landmark', color=('#4C1D95', '#6D28D9'), alt='Ilustración de un colegio electoral: personas votando en las urnas de unas elecciones generales'),
     'festivos-2027': dict(cifra='12 festivos', texto='El calendario laboral de 2027, ya oficial', icono='calendar-days', color=('#0F766E', '#115E59'), alt='Fuegos artificiales sobre la bahía de La Concha, en San Sebastián, con gente mirando desde la playa'),
-    'ipc-actual': dict(cifra='4,9 %', texto='IPC de octubre de 2026 (adelantado)', icono='trending-up', color=('#9A3412', '#BE185D'), alt='Una mano sujeta un billete de 100 euros'),
+    'ipc-actual': dict(cifra='4,1 %', texto='IPC de noviembre de 2026 (adelantado)', icono='trending-up', color=('#9A3412', '#BE185D'), alt='Una mano sujeta un billete de 100 euros'),
 }
 def svg_icono(nombre):
     ruta = os.path.join(RAIZ, '_herramientas', 'iconos', nombre + '.svg')
