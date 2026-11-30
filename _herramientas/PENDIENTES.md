@@ -200,3 +200,5 @@
   guia-permisos, guia-nacimiento, ipc-actual, sueldo-funcionario-2026, modelo-carta-baja-voluntaria, smi-2026, subida-alquiler y portada.
   Ojo: smi-2026 se rastreó el 25/11 (con el SMI 2027 ya puesto) y Google siguió sin indexarla. Google no conocía guia-permisos ni guia-nacimiento.
 - Bing Webmaster: sitemap reenviado y enviadas las URL del cupo diario (100): 60 calendarios y las 40 principales. Mirar hacia el 7/12.
+- Indexadas a 30/11: Google 17 en el informe (datos del 27/11; 5 de ellas ya las quitamos nosotros: 3 redirigen/tienen noindex…), y solo la portada en «site:».
+  Bing: 102 indexadas (Site Explorer). Lo dicho el 26/11 de que Bing no tenía ninguna era falso.
