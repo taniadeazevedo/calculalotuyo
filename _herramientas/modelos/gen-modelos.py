@@ -297,8 +297,14 @@ for m in MODELOS:
     errores = ''.join(f'<li>{e}</li>' for e in m['errores'])
     extra_kw, lista_casos = CASOS.get(m['slug'], ('', []))
     casos = ('<h2>💡 Casos frecuentes</h2>' + ''.join(f'<h3>{t}</h3><p>{x}</p>' for t, x in lista_casos)) if lista_casos else ''
+    # Otras versiones del mismo modelo, con su Word y su PDF (los crea gen-variantes.py)
+    versiones = ''
+    if m.get('variantes'):
+        fv = ''.join(f'<tr><td><strong>{n}</strong><br><small>{q}</small></td><td><a href="descargas/{v}.docx" download>Word</a> · <a href="descargas/{v}.pdf" download>PDF</a></td></tr>' for v, n, q, _ in m['variantes'])
+        versiones = f'<h2>📄 Otras versiones para descargar</h2><p>La carta de arriba es la completa. Si te encaja mejor otra, son también gratis y sin registro:</p><div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Versión</th><th>Descargar</th></tr></thead><tbody>{fv}</tbody></table></div>\n'
+    rev = REVISADO.format(fecha=m['rev']) if m.get('rev') else REV
     cuerpo = f'''    <section class="hero-mini"><div class="container">{{{{MIGAS}}}}<div class="hero-badge">📄 Modelo gratis</div><h1>{m["h1"]}<br><span class="highlight">{m["sub"]}</span></h1><p>{m["intro"]}</p>
-            {REV}</div></section>
+            {rev}</div></section>
 
     <section class="calc-section"><div class="container"><div class="card">
         <div class="descargas">{botones}</div>
@@ -309,7 +315,7 @@ for m in MODELOS:
     </div></div></section>
 ''' + AD + f'''
     <section class="section"><div class="container"><article class="seo-section">
-<h2>✍️ Cómo rellenarlo</h2>
+{versiones}<h2>✍️ Cómo rellenarlo</h2>
 <div class="calc-steps">{pasos}</div>
 {casos}
 <h2>⚠️ Errores frecuentes</h2>

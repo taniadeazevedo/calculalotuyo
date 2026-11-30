@@ -186,3 +186,4 @@
 - HECHO 30/11: los 9 textos de ampliar-guias.py contrastados con el BOE (ET, LGSS, LRJS, LISOS, RIRPF, RD 625/2014, RD 1430/2009, LETA…)
   y la Seguridad Social; 28 cambios. Sin fuente legal directa (consejos o jurisprudencia): antigüedad con contratos encadenados,
   comisiones de los últimos 12 meses y lo del finiquito firmado.
+- HECHO 30/11: modelo-carta-baja-voluntaria con 3 versiones más (sencilla, sin preaviso, fijo discontinuo) en Word y PDF (modelos/gen-variantes.py). Mirar en Bing hacia el 15/12: partía de 240 impresiones y 18 clics.
