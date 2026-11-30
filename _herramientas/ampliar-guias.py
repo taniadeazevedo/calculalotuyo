@@ -34,13 +34,13 @@ DESPIDO_IMPROCEDENTE = f'''<h2>{ico('users')} Tres casos con cifras</h2>
 <li><strong>Decide la empresa</strong>, no tú. Tiene <strong>5 días</strong> desde que le notifican la sentencia; si no dice nada, se entiende que te readmite (art. 56 del Estatuto).</li>
 <li><strong>Si te readmite</strong>, además te paga los <strong>salarios de tramitación</strong>: el sueldo de los días que pasaron entre el despido y la sentencia.</li>
 <li><strong>Si te indemniza</strong>, no hay salarios de tramitación. Esto es lo más habitual, y casi siempre se cierra antes, en la conciliación.</li>
-<li><strong>Si eres representante de los trabajadores</strong> (delegado o comité), eliges tú.</li>
+<li><strong>Si eres representante de los trabajadores o delegado sindical</strong>, eliges tú, y cobras los salarios de tramitación en los dos casos.</li>
 <li><strong>Ojo, no es lo mismo que un despido nulo.</strong> Si te despiden estando embarazada, de baja por nacimiento, con reducción de jornada por cuidado de hijos o por reclamar tus derechos, el despido puede ser <strong>nulo</strong>: la readmisión es obligatoria y te pagan los salarios de tramitación.</li>
 </ul>
 
 <h2>{ico('triangle-alert')} Errores frecuentes</h2>
 <ul>
-<li><strong>Dejar pasar los 20 días hábiles.</strong> Es un plazo de caducidad: si se pasa, ya no se puede reclamar. Presentar la papeleta de conciliación lo detiene.</li>
+<li><strong>Dejar pasar los 20 días hábiles.</strong> Es un plazo de caducidad: si se pasa, ya no se puede reclamar. Presentar la papeleta de conciliación lo interrumpe.</li>
 <li><strong>Calcular con el sueldo neto</strong> o sin las pagas extra. Se usa el <strong>bruto anual</strong> con las pagas y los complementos fijos.</li>
 <li><strong>Olvidar lo variable:</strong> comisiones, pluses o incentivos que cobras con regularidad entran en el cálculo (con la media de los últimos 12 meses).</li>
 <li><strong>Contar la antigüedad desde el último contrato.</strong> Si encadenaste contratos temporales con la misma empresa casi sin interrupción, la antigüedad puede contar desde el primero.</li>
@@ -67,34 +67,36 @@ DESPIDO_IMPROCEDENTE = f'''<h2>{ico('users')} Tres casos con cifras</h2>
 
 # ---------------------------------------------------------------- DESPIDO OBJETIVO
 # Casos: (nombre, situación, sueldo bruto anual, días por 20/año sin tope)
-CASOS_DO = [
-    ('Laura', 'dependienta · 1.400 €/mes × 14 · 2 años y 4 meses', 1400 * 14, 20 * 28 / 12),
-    ('Javier', 'técnico · 2.200 €/mes × 14 · 11 años', 2200 * 14, 20 * 11),
-    ('Pedro', 'administrativo · 2.000 €/mes × 14 · 20 años', 2000 * 14, 20 * 20),
+CASOS_DO = [   # (nombre, situación, sueldo bruto anual, meses, días si fuera improcedente)
+    ('Laura', 'dependienta · 1.400 €/mes × 14 · 2 años y 4 meses', 1400 * 14, 28, 33 * 28 / 12),
+    ('Javier', 'técnico · 2.200 €/mes × 14 · 11 años', 2200 * 14, 132, 33 * 11),
+    # Pedro: alta 1/11/2006, despido 31/10/2026 → 64 meses a 45 días/año (hasta el 11/02/2012) + 177 a 33; tope de 720 días
+    ('Pedro', 'administrativo · 2.000 €/mes × 14 · 20 años (desde 2006)', 2000 * 14, 240, min(64 * 45 / 12 + 177 * 33 / 12, 720)),
 ]
+obj = lambda a, m: min(dia(a) * 20 * m / 12, a)                     # 20 días por año, con tope de 12 mensualidades (= el sueldo de un año)
 filas_do = ''.join(
-    f'<tr><td><strong>{n}</strong><br><small>{t}</small></td><td><strong>{eur(dia(a) * min(d, 360))}</strong></td>'
-    f'<td>{eur(dia(a) * min(d * 33 / 20, 720))}</td><td>{min(d, 360):g}{" (tope)" if d > 360 else ""}</td></tr>'
-    for n, t, a, d in CASOS_DO)
+    f'<tr><td><strong>{n}</strong><br><small>{t}</small></td><td><strong>{eur(obj(a, m))}</strong>{" (tope)" if dia(a) * 20 * m / 12 > a else ""}</td>'
+    f'<td>{eur(dia(a) * di)}</td></tr>'
+    for n, t, a, m, di in CASOS_DO)
 
 DESPIDO_OBJETIVO = f'''<h2>{ico('users')} Tres casos con cifras</h2>
-<p>La indemnización del despido objetivo es de <strong>20 días por año</strong> con un tope de <strong>12 mensualidades</strong> (360 días). El tope se alcanza a los 18 años de antigüedad, como le pasa a Pedro:</p>
-<div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Caso</th><th>Objetivo</th><th>Si fuera improcedente</th><th>Días</th></tr></thead><tbody>{filas_do}</tbody></table></div>
+<p>La indemnización del despido objetivo es de <strong>20 días por año</strong> con un tope de <strong>12 mensualidades</strong> (el sueldo de un año). Se alcanza pasados los 18 años de antigüedad, como le pasa a Pedro. Como él empezó antes del 12 de febrero de 2012, en el improcedente se le cuentan 45 días por año hasta esa fecha y 33 después, con un máximo de 720 días:</p>
+<div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Caso</th><th>Objetivo</th><th>Si fuera improcedente</th></tr></thead><tbody>{filas_do}</tbody></table></div>
 <p>La diferencia entre las dos columnas es lo que está en juego si reclamas y el juez dice que el despido no estaba justificado.</p>
 
 <h2>{ico('clipboard-list')} Lo que la empresa tiene que cumplir</h2>
-<p>El despido objetivo tiene requisitos de forma (art. 53 del Estatuto). Si la empresa se salta alguno, el despido puede declararse <strong>improcedente</strong> y pasar a 33 días por año:</p>
+<p>El despido objetivo tiene requisitos de forma (art. 53 del Estatuto). Si fallan la carta o la indemnización, el despido puede declararse <strong>improcedente</strong>, salvo que sea un error excusable en el cálculo. No dar el preaviso solo obliga a pagarlo:</p>
 <ul>
 <li><strong>Carta por escrito</strong> que explique la causa concreta: no basta con «causas económicas», tiene que decir cuáles.</li>
 <li><strong>La indemnización, al mismo tiempo que la carta</strong> (normalmente por transferencia ese día). Solo puede retrasarla si la causa es económica y lo explica en la carta.</li>
 <li><strong>15 días de preaviso.</strong> Si no lo da, te tiene que pagar esos días, pero el despido sigue siendo válido.</li>
 <li><strong>Durante el preaviso</strong> tienes <strong>6 horas a la semana</strong> de permiso pagado para buscar trabajo.</li>
-<li>Si hay representantes de los trabajadores, la empresa les tiene que dar una copia de la carta.</li>
+<li>Si la causa es económica, técnica, organizativa o de producción, la empresa tiene que dar copia del preaviso a los <strong>representantes de los trabajadores</strong>.</li>
 </ul>
 
 <h2>{ico('triangle-alert')} Errores frecuentes</h2>
 <ul>
-<li><strong>Pensar que cobrar la indemnización es aceptar el despido.</strong> Puedes cobrar los 20 días y reclamar a la vez: si ganas, te pagan la diferencia hasta los 33.</li>
+<li><strong>Pensar que cobrar la indemnización es aceptar el despido.</strong> Puedes cobrar los 20 días y reclamar a la vez: si se declara improcedente y la empresa te indemniza, te paga la diferencia; si te readmite, devuelves lo cobrado.</li>
 <li><strong>Dejar pasar los 20 días hábiles</strong> para presentar la papeleta de conciliación. Es el mismo plazo que en cualquier despido.</li>
 <li><strong>No comprobar el salario que usan.</strong> Tiene que ser el bruto anual con pagas extra y pluses fijos; si falta algo, la indemnización es menor de lo debido.</li>
 <li><strong>Firmar «conforme».</strong> Firma con «no conforme» y la fecha: solo acreditas que la has recibido.</li>
@@ -132,7 +134,7 @@ FINIQUITO = f'''<h2>{ico('clipboard-list')} Qué tiene que llevar tu finiquito</
 
 <h2>{ico('alarm-clock')} Plazos y derechos</h2>
 <ul>
-<li><strong>Un año</strong> para reclamar cantidades que te deban (art. 59 del Estatuto), contado desde el día en que terminó el contrato.</li>
+<li><strong>Un año</strong> para reclamar cantidades que te deban (art. 59 del Estatuto), contado desde el día en que pudiste reclamar cada cantidad.</li>
 <li>Puedes pedir que un <strong>representante de los trabajadores</strong> esté presente cuando firmes (art. 49 del Estatuto).</li>
 <li>La empresa tiene que darte el <strong>certificado de empresa</strong> (lo envía al SEPE) para que puedas pedir el paro, si te corresponde.</li>
 </ul>
@@ -169,6 +171,7 @@ BAJA_MEDICA = f'''<h2>{ico('users')} El mismo mes de baja, dos casos</h2>
 <ul>
 <li><strong>Si ya habías agotado los 365 días</strong> y el INSS te da el alta, tienes <strong>4 días naturales</strong> para presentar tu disconformidad ante la inspección médica de tu servicio público de salud. Hasta que el alta tenga plenos efectos (como mucho, 11 días naturales si no hay respuesta), la baja <strong>se considera prorrogada</strong> (art. 170 de la Ley General de la Seguridad Social).</li>
 <li><strong>Si el alta es de la mutua</strong> (baja por accidente de trabajo o enfermedad profesional), puedes pedir a la Seguridad Social que la revise en los <strong>10 días hábiles</strong> siguientes (art. 4 del Real Decreto 1430/2009).</li>
+<li><strong>Si el alta es del médico público o del INSS antes de los 365 días</strong>, la reclamación previa se presenta en <strong>11 días</strong> (art. 71 de la Ley 36/2011). Consulta cuanto antes si te tienes que incorporar.</li>
 <li>Si en una <strong>enfermedad común</strong> la mutua solo propone el alta, decide el médico del servicio público de salud o la inspección.</li>
 <li>Una baja dura como máximo <strong>365 días</strong>, prorrogables otros 180 si se prevé que te vas a curar.</li>
 </ul>
@@ -196,7 +199,7 @@ JUBILACION = f'''<h2>{ico('clipboard-list')} Antes de pedirla: revisa tu vida la
 <h2>{ico('triangle-alert')} Errores frecuentes</h2>
 <ul>
 <li><strong>Jubilarse un mes antes de tiempo.</strong> En la anticipada, la reducción se aplica por cada mes que adelantas: a veces esperar uno o dos meses cambia mucho la pensión.</li>
-<li><strong>No contar las lagunas.</strong> Los meses sin cotizar dentro del periodo de cálculo se rellenan con la base mínima (o la mitad), y bajan la base reguladora.</li>
+<li><strong>No contar las lagunas.</strong> Si cotizaste por cuenta ajena, los primeros 48 meses sin cotizar dentro del periodo de cálculo se rellenan con la base mínima y el resto con la mitad, así que bajan la base reguladora.</li>
 <li><strong>Olvidar que la pensión tributa.</strong> Paga IRPF como un sueldo, y con otro ingreso puede obligarte a hacer la renta.</li>
 <li><strong>Pensar que jubilarse es dejar de trabajar del todo.</strong> Con la jubilación activa o la <a href="jubilacion-flexible">jubilación flexible</a> puedes compaginar pensión y trabajo.</li>
 </ul>
@@ -210,9 +213,9 @@ PARO = f'''<h2>{ico('triangle-alert')} Errores que cuestan días de paro</h2>
 <li><strong>Pedirlo tarde.</strong> Tienes <strong>15 días hábiles</strong> desde el día siguiente al despido o al fin del contrato. Si lo pides después, no lo pierdes, pero pierdes los días de retraso.</li>
 <li><strong>Esperar a la conciliación o al juicio.</strong> Puedes pedir el paro y reclamar el despido a la vez.</li>
 <li><strong>Irte de vacaciones sin avisar.</strong> Puedes salir al extranjero <strong>hasta 30 días naturales, una sola vez al año</strong>, sin dejar de cumplir tus obligaciones con el SEPE. Para estancias más largas (hasta 90 días al año) hay que comunicarlo y tener autorización antes, y la prestación se suspende (art. 271 de la Ley General de la Seguridad Social).</li>
-<li><strong>No renovar la demanda de empleo</strong> en la fecha que te dan o no ir a una cita: pueden quitarte un mes de paro.</li>
-<li><strong>Rechazar una oferta de empleo adecuada</strong> o un curso: también tiene sanción.</li>
-<li><strong>Trabajar unas horas sin avisar.</strong> Un trabajo a tiempo parcial es compatible con el paro, pero hay que comunicarlo y se cobra la parte proporcional.</li>
+<li><strong>No ir a una cita</strong> del servicio de empleo sin justificarlo: la primera vez te quitan un mes de paro; la segunda, tres. Y si dejas de estar <strong>inscrito como demandante</strong>, te suspenden el pago.</li>
+<li><strong>Rechazar una oferta de empleo adecuada</strong> o un curso sin causa justificada: es una infracción grave.</li>
+<li><strong>Trabajar unas horas sin avisar.</strong> Un trabajo a tiempo parcial es compatible si <strong>pides la compatibilidad</strong> (mejor en los 15 días hábiles desde que empiezas), y te descuentan la parte proporcional a lo que trabajas.</li>
 </ul>
 
 <h2>{ico('folder-open')} Qué documentos necesitas</h2>
@@ -234,7 +237,7 @@ PARO = f'''<h2>{ico('triangle-alert')} Errores que cuestan días de paro</h2>
 <ul>
 <li>El paro <strong>tributa en el IRPF</strong>. Si en el año has tenido dos pagadores (tu empresa y el SEPE), puede que tengas que hacer la renta: míralo en <a href="obligado-a-declarar-renta">¿tengo que hacer la renta?</a></li>
 <li>Mientras cobras el paro, el SEPE <strong>cotiza por ti para la jubilación</strong>.</li>
-<li>Si encuentras trabajo y lo vuelves a perder antes de agotar el paro, puedes <strong>reanudar</strong> el que te quedaba.</li>
+<li>Si encuentras trabajo y lo vuelves a perder antes de agotar el paro, puedes <strong>reanudar</strong> el que te quedaba: pídelo en los 15 días siguientes. Si trabajaste 12 meses o más, puedes elegir entre el paro antiguo y el nuevo.</li>
 </ul>'''
 
 # ---------------------------------------------------------------- IRPF
@@ -242,41 +245,41 @@ IRPF = f'''<h2>{ico('triangle-alert')} Errores frecuentes con la retención</h2>
 <ul>
 <li><strong>Confundir tu retención con tu tramo.</strong> Que ganes 30.000 € no significa que te quiten un 30 %: los tramos se aplican por partes y, con el mínimo personal, la retención se queda en torno al 16 %.</li>
 <li><strong>No avisar a la empresa cuando cambia tu situación.</strong> Si tienes un hijo, te separas o te reconocen una discapacidad, rellena de nuevo el <strong>modelo 145</strong>. Si no, te retienen de más (o de menos) todo el año.</li>
-<li><strong>Tener dos pagadores y no hacer cuentas.</strong> Si has cambiado de trabajo o has cobrado el paro, cada pagador retiene como si fuera el único. Lo normal es que en la renta te salga a pagar.</li>
+<li><strong>Tener dos pagadores y no hacer cuentas.</strong> Si has cambiado de trabajo o has cobrado el paro, cada pagador retiene como si fuera el único. Es fácil que en la renta te salga a pagar.</li>
 <li><strong>Pensar que una subida de sueldo te deja con menos dinero.</strong> No pasa: solo tributa más la parte que supera cada tramo. Lo explicamos en la <a href="sueldo-neto">calculadora de sueldo neto</a>.</li>
-<li><strong>Olvidar los contratos cortos.</strong> Con un contrato temporal de menos de un año, la retención mínima es del <strong>2 %</strong> aunque ganes poco.</li>
+<li><strong>Olvidar los contratos cortos.</strong> Con un contrato de menos de un año, la retención no puede bajar del <strong>2 %</strong> (0,8 % si tienes la deducción de Ceuta o Melilla).</li>
 </ul>
 
 <h2>{ico('pen-line')} Cómo cambiar tu retención</h2>
 <ul>
-<li><strong>Para que te retengan más</strong> (y no te toque pagar en la renta): pídelo por escrito a tu empresa indicando el porcentaje. La ley lo permite siempre.</li>
+<li><strong>Para que te retengan más</strong> (y no te toque pagar en la renta): pídelo por escrito a tu empresa indicando el porcentaje. Tu empresa está obligada a aplicarlo si lo pides al menos cinco días antes de preparar la nómina, y dura como mínimo hasta fin de año.</li>
 <li><strong>Para que te retengan menos</strong>: no se puede pedir un porcentaje a la carta. Lo que sí puedes es actualizar el modelo 145 con tus datos reales (hijos, ascendientes, discapacidad, hipoteca anterior a 2013) para que la empresa lo recalcule.</li>
-<li>Los cambios se aplican a partir de la siguiente nómina, y la empresa <strong>regulariza</strong> el resto del año: por eso a veces el porcentaje cambia a mitad de año.</li>
+<li>Los cambios se aplican en la siguiente nómina si faltan al menos cinco días para prepararla, y la empresa <strong>regulariza</strong> el resto del año: por eso a veces el porcentaje cambia a mitad de año.</li>
 </ul>
 
 <h2>{ico('folder-open')} Dónde mirar tus datos</h2>
 <ul>
 <li><strong>En la nómina:</strong> el porcentaje aparece en la línea «Retención IRPF» y la base sobre la que se aplica.</li>
 <li><strong>En el certificado de retenciones</strong> que te da la empresa a principios de año: lo que cobraste y lo que te retuvieron en total.</li>
-<li><strong>En los datos fiscales</strong> de la Agencia Tributaria (con Cl@ve) desde marzo: ahí ves todos tus pagadores antes de hacer la renta.</li>
+<li><strong>En los datos fiscales</strong> de la Agencia Tributaria (con Cl@ve), antes de la campaña de la renta: ahí ves todos tus pagadores antes de hacer la renta.</li>
 </ul>'''
 
 # ---------------------------------------------------------------- SUELDO NETO
 SUELDO_NETO = f'''<h2>{ico('triangle-alert')} Errores frecuentes al comparar sueldos</h2>
 <ul>
 <li><strong>Comparar ofertas por el sueldo al mes.</strong> 2.000 € en 14 pagas y 2.333 € en 12 pagas son el mismo sueldo: <strong>28.000 € al año</strong>. Compara siempre el bruto anual.</li>
-<li><strong>Olvidar lo que no es dinero.</strong> El seguro médico, los tickets restaurante o el coche de empresa son retribución en especie: pueden subir tu IRPF aunque no cobres más en la cuenta.</li>
+<li><strong>Olvidar lo que no es dinero.</strong> El seguro médico, los tickets restaurante o el coche de empresa son retribución en especie. Algunas están exentas hasta un límite; lo que lo supera puede subir tu IRPF aunque no cobres más en la cuenta.</li>
 <li><strong>Esperar el mismo neto todos los meses.</strong> Si te suben el sueldo a mitad de año o cobras un bonus, la empresa recalcula la retención y el neto de los meses siguientes puede bajar un poco.</li>
-<li><strong>Pensar que las pagas extra tributan más.</strong> Llevan el mismo porcentaje de IRPF que el resto; parecen menores porque en muchas nóminas no llevan pluses.</li>
+<li><strong>Pensar que las pagas extra tributan más.</strong> Llevan el mismo porcentaje de IRPF que el resto, y la Seguridad Social de las pagas ya se descuenta repartida en las 12 nóminas.</li>
 </ul>
 
 <h2>{ico('search')} Si tu nómina no cuadra con la calculadora</h2>
 <ol>
 <li><strong>Compara el bruto.</strong> En la nómina pueden sumar horas extra, pluses o especie que aquí no has puesto.</li>
 <li><strong>Mira el porcentaje de IRPF.</strong> Si es muy distinto, puede que la empresa no tenga tus datos actualizados (modelo 145).</li>
-<li><strong>Revisa la Seguridad Social.</strong> Debe ser el 6,50 % (6,55 % con contrato temporal) de tu base de cotización, que incluye la parte proporcional de las pagas extra.</li>
+<li><strong>Revisa la Seguridad Social.</strong> En 2026 es el 6,50 % (6,55 % con contrato temporal) de tu base de cotización, que incluye la parte proporcional de las pagas extra.</li>
 <li><strong>Consulta tu convenio</strong> para ver si cobras lo que te corresponde por tu categoría.</li>
-<li><strong>Pregunta a tu empresa</strong> por escrito. Si te deben dinero, tienes <strong>un año</strong> para reclamarlo (art. 59 del Estatuto).</li>
+<li><strong>Pregunta a tu empresa</strong> por escrito. Si te deben dinero, tienes <strong>un año</strong> para reclamarlo, contado desde que debieron pagártelo (art. 59 del Estatuto).</li>
 </ol>'''
 
 # ---------------------------------------------------------------- CUOTA DE AUTÓNOMOS
@@ -286,19 +289,19 @@ CUOTA_AUTONOMOS = f'''<h2>{ico('triangle-alert')} Errores frecuentes</h2>
 <li><strong>No cambiar el tramo cuando cambian tus ingresos.</strong> Puedes cambiarlo <strong>hasta 6 veces al año</strong> desde Import@ss. Hacerlo a tiempo evita sustos en la regularización.</li>
 <li><strong>Confundir la cuota con los impuestos.</strong> La cuota es la Seguridad Social. El IRPF (modelo 130) y el IVA (modelo 303) se pagan aparte, cada trimestre, a Hacienda.</li>
 <li><strong>No contar la cuota como gasto.</strong> Lo que pagas de autónomos se resta de tus ingresos en el IRPF.</li>
-<li><strong>Dejar un recibo sin pagar.</strong> Tiene un recargo del 10 % si lo pagas el mes siguiente y del 20 % después. Además, con deudas puedes perder la tarifa plana y las ayudas.</li>
+<li><strong>Dejar un recibo sin pagar.</strong> Tiene un recargo del 10 % si lo pagas el mes siguiente y del 20 % después.</li>
 </ul>
 
 <h2>{ico('alarm-clock')} Plazos que conviene tener claros</h2>
 <ul>
-<li><strong>Alta:</strong> en Hacienda (modelo 036; el 037 desapareció en febrero de 2025) y en la Seguridad Social <strong>antes de empezar</strong> a trabajar. La tarifa plana hay que pedirla en el momento del alta.</li>
+<li><strong>Alta:</strong> en Hacienda (modelo 036; el 037 desapareció en febrero de 2025) y en la Seguridad Social <strong>antes de empezar</strong> a trabajar. La tarifa plana hay que pedirla <strong>en el momento del alta</strong> y, si te corresponde el segundo periodo, volver a pedirla antes de que empiece.</li>
 <li><strong>La cuota</strong> se cobra por domiciliación el último día hábil de cada mes.</li>
 <li><strong>Los impuestos trimestrales</strong> se presentan del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero.</li>
-<li><strong>La regularización</strong> llega cuando Hacienda pasa tus ingresos reales a la Seguridad Social, normalmente en la segunda mitad del año siguiente.</li>
+<li><strong>La regularización</strong> se hace de oficio cuando Hacienda pasa tus ingresos reales a la Seguridad Social. El aviso llega por Import@ss y la sede electrónica, y la fecha cambia de un año a otro.</li>
 </ul>
 
 <h2>{ico('handshake')} Dónde pedir ayuda</h2>
-<p>Las <strong>cámaras de comercio</strong> y los puntos PAE (Punto de Atención al Emprendedor) te ayudan a darte de alta gratis. Muchos ayuntamientos y comunidades tienen servicios de asesoramiento para nuevos autónomos. Para la contabilidad y los impuestos de cada trimestre, puedes contar con una gestoría.</p>'''
+<p>Los puntos PAE (Punto de Atención al Emprendedor) ayudan con el alta. Muchos ayuntamientos y comunidades tienen servicios de asesoramiento para nuevos autónomos. Para la contabilidad y los impuestos de cada trimestre, puedes contar con una gestoría.</p>'''
 
 # Página → contenido nuevo
 PAGINAS = {

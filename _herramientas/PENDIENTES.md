@@ -183,3 +183,6 @@
 - Errores publicados el 5/11 y corregidos: modelo 037 (suprimido), 15 días fuera de España (son 30), alta del INSS (la baja se
   prorroga, no hay que reincorporarse). El resto de ampliar-guias.py está SIN contrastar del todo con el BOE: revisarlo.
 - Bing 20/10–28/11: 40 clics y 1.300 impresiones. modelo-carta-baja-voluntaria: 18 clics de 40.
+- HECHO 30/11: los 9 textos de ampliar-guias.py contrastados con el BOE (ET, LGSS, LRJS, LISOS, RIRPF, RD 625/2014, RD 1430/2009, LETA…)
+  y la Seguridad Social; 28 cambios. Sin fuente legal directa (consejos o jurisprudencia): antigüedad con contratos encadenados,
+  comisiones de los últimos 12 meses y lo del finiquito firmado.
