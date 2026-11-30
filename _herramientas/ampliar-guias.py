@@ -127,7 +127,7 @@ FINIQUITO = f'''<h2>{ico('clipboard-list')} Qué tiene que llevar tu finiquito</
 <li><strong>Olvidar las vacaciones del año en curso.</strong> Es la partida que más se «pierde».</li>
 <li><strong>Contar dos veces las pagas extra</strong> cuando ya las cobras prorrateadas en la nómina.</li>
 <li><strong>No dar el preaviso en una baja voluntaria.</strong> Si tu convenio lo exige (lo normal es 15 días), la empresa puede descontarte los días que falten.</li>
-<li><strong>Pensar que firmar el finiquito te impide reclamar.</strong> Si hay un error en las cifras, se puede reclamar igualmente.</li>
+<li><strong>Firmar un texto que dice que ya no te deben nada.</strong> Un finiquito firmado sin reservas puede usarse en tu contra si luego reclamas. Si no estás segura o seguro, escribe «no conforme» y consulta antes de que pase el plazo.</li>
 </ul>
 
 <h2>{ico('alarm-clock')} Plazos y derechos</h2>
@@ -167,8 +167,9 @@ BAJA_MEDICA = f'''<h2>{ico('users')} El mismo mes de baja, dos casos</h2>
 
 <h2>{ico('scale')} Si no estás de acuerdo con el alta</h2>
 <ul>
-<li>Si el <strong>INSS</strong> te da el alta y crees que no puedes trabajar, puedes presentar una <strong>disconformidad en 4 días naturales</strong> ante la inspección médica de tu comunidad. Mientras se resuelve, tienes que reincorporarte.</li>
-<li>Si la <strong>mutua</strong> propone el alta, la decisión final es de tu médico de cabecera o de la inspección médica.</li>
+<li><strong>Si ya habías agotado los 365 días</strong> y el INSS te da el alta, tienes <strong>4 días naturales</strong> para presentar tu disconformidad ante la inspección médica de tu servicio público de salud. Hasta que el alta tenga plenos efectos (como mucho, 11 días naturales si no hay respuesta), la baja <strong>se considera prorrogada</strong> (art. 170 de la Ley General de la Seguridad Social).</li>
+<li><strong>Si el alta es de la mutua</strong> (baja por accidente de trabajo o enfermedad profesional), puedes pedir a la Seguridad Social que la revise en los <strong>10 días hábiles</strong> siguientes (art. 4 del Real Decreto 1430/2009).</li>
+<li>Si en una <strong>enfermedad común</strong> la mutua solo propone el alta, decide el médico del servicio público de salud o la inspección.</li>
 <li>Una baja dura como máximo <strong>365 días</strong>, prorrogables otros 180 si se prevé que te vas a curar.</li>
 </ul>
 
@@ -208,7 +209,7 @@ PARO = f'''<h2>{ico('triangle-alert')} Errores que cuestan días de paro</h2>
 <ul>
 <li><strong>Pedirlo tarde.</strong> Tienes <strong>15 días hábiles</strong> desde el día siguiente al despido o al fin del contrato. Si lo pides después, no lo pierdes, pero pierdes los días de retraso.</li>
 <li><strong>Esperar a la conciliación o al juicio.</strong> Puedes pedir el paro y reclamar el despido a la vez.</li>
-<li><strong>Irte de vacaciones sin avisar.</strong> Si sales de España tienes que comunicarlo. Hasta 15 días al año no afecta a tu prestación; más tiempo, la suspende.</li>
+<li><strong>Irte de vacaciones sin avisar.</strong> Puedes salir al extranjero <strong>hasta 30 días naturales, una sola vez al año</strong>, sin dejar de cumplir tus obligaciones con el SEPE. Para estancias más largas (hasta 90 días al año) hay que comunicarlo y tener autorización antes, y la prestación se suspende (art. 271 de la Ley General de la Seguridad Social).</li>
 <li><strong>No renovar la demanda de empleo</strong> en la fecha que te dan o no ir a una cita: pueden quitarte un mes de paro.</li>
 <li><strong>Rechazar una oferta de empleo adecuada</strong> o un curso: también tiene sanción.</li>
 <li><strong>Trabajar unas horas sin avisar.</strong> Un trabajo a tiempo parcial es compatible con el paro, pero hay que comunicarlo y se cobra la parte proporcional.</li>
@@ -290,14 +291,14 @@ CUOTA_AUTONOMOS = f'''<h2>{ico('triangle-alert')} Errores frecuentes</h2>
 
 <h2>{ico('alarm-clock')} Plazos que conviene tener claros</h2>
 <ul>
-<li><strong>Alta:</strong> en Hacienda (modelo 036 o 037) y en la Seguridad Social <strong>antes de empezar</strong> a trabajar. La tarifa plana hay que pedirla en el momento del alta.</li>
+<li><strong>Alta:</strong> en Hacienda (modelo 036; el 037 desapareció en febrero de 2025) y en la Seguridad Social <strong>antes de empezar</strong> a trabajar. La tarifa plana hay que pedirla en el momento del alta.</li>
 <li><strong>La cuota</strong> se cobra por domiciliación el último día hábil de cada mes.</li>
 <li><strong>Los impuestos trimestrales</strong> se presentan del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero.</li>
 <li><strong>La regularización</strong> llega cuando Hacienda pasa tus ingresos reales a la Seguridad Social, normalmente en la segunda mitad del año siguiente.</li>
 </ul>
 
 <h2>{ico('handshake')} Dónde pedir ayuda</h2>
-<p>Las <strong>cámaras de comercio</strong> y los puntos PAE (Punto de Atención al Emprendedor) te ayudan a darte de alta gratis. Muchos ayuntamientos y comunidades tienen servicios de asesoramiento para nuevos autónomos. Para la contabilidad y los impuestos de cada trimestre, una gestoría suele costar entre 40 y 80 € al mes.</p>'''
+<p>Las <strong>cámaras de comercio</strong> y los puntos PAE (Punto de Atención al Emprendedor) te ayudan a darte de alta gratis. Muchos ayuntamientos y comunidades tienen servicios de asesoramiento para nuevos autónomos. Para la contabilidad y los impuestos de cada trimestre, puedes contar con una gestoría.</p>'''
 
 # Página → contenido nuevo
 PAGINAS = {

@@ -173,3 +173,13 @@
   calendarios de CIUDADES (Valencia 83, Gijón 78, A Coruña 56, Oviedo 46/4 clics, Vigo 34…) y modelo-plantilla-nomina (43/5).
 - Ojo: los calendarios de ciudades y comunidades están en noindex (noindex-ciudades.py y noindex-poda.py), así que
   Bing también los irá quitando. Son ~40 % de las impresiones de Bing.
+
+## 30/11/2026: calendarios de vuelta al índice y datos corregidos
+- Los 60 calendarios (ciudades y comunidades) vuelven a ser indexables y al sitemap (calendario/sitemap-calendarios.py).
+  Siguen en noindex: 12 de brutos, 13 de despido por años y 8 cortas.
+- Coste del noindex en Bing: las cifras de los calendarios se quedaron clavadas entre el 26 y el 30/11. Eran el 29 % de
+  las impresiones y el 25 % de los clics (la nota del 26/11 decía ~40 %: estaba mal).
+- Corrección: el 5/11 NO había 115 páginas indexadas; el gráfico de Google cae a 17 hacia el 25/10 y no se mueve desde entonces.
+- Errores publicados el 5/11 y corregidos: modelo 037 (suprimido), 15 días fuera de España (son 30), alta del INSS (la baja se
+  prorroga, no hay que reincorporarse). El resto de ampliar-guias.py está SIN contrastar del todo con el BOE: revisarlo.
+- Bing 20/10–28/11: 40 clics y 1.300 impresiones. modelo-carta-baja-voluntaria: 18 clics de 40.

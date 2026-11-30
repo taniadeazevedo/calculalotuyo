@@ -13,8 +13,7 @@ META = '<meta name="robots" content="noindex, follow">'
 GRUPOS = {
     # «Despido con X años»: la misma plantilla con otras cifras (90-100 % iguales)
     'despido por años': glob.glob(os.path.join(RAIZ, 'indemnizacion-despido-*-anos.html')),
-    # Calendario de cada comunidad: 70-85 % iguales entre sí (solo cambian unos festivos). Queda el general.
-    'calendarios de comunidades': glob.glob(os.path.join(RAIZ, 'calendario-laboral-2027-*.html')),
+    # Los calendarios de ciudades y comunidades volvieron al índice el 30/11/2026: en Bing son parte importante de las visitas.
     # Cortas y repiten lo que ya cuenta una página más completa (entre paréntesis)
     'cortas o repetidas': [os.path.join(RAIZ, f'{s}.html') for s in [
         'paro-maximo-minimo-2026',      # (paro, tabla-paro-2026)
