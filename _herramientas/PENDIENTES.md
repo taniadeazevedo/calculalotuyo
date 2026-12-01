@@ -205,3 +205,4 @@
   Bing: 102 indexadas (Site Explorer). Lo dicho el 26/11 de que Bing no tenía ninguna era falso.
 - 01/12: plantilla-nomina con el modelo oficial (modelos/gen-nomina-oficial.py: Excel con fórmulas y PDF) y tope de base en el Excel antiguo.
   Partía de 47 impresiones y 5 clics en Bing. En enero: cambiar TIPOS y BASE_MAX, y el tope del Excel sencillo (gen-modelos.py).
+- 01/12: factura (3 versiones), registro de jornada (2027 y tiempo parcial; corregido el turno de noche) y vacaciones (3 cartas). Excel con modelos/gen-plantillas-extra.py (cada año: ANO). Sin datos previos en Bing.

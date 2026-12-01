@@ -107,12 +107,12 @@ def excel_factura(ruta):
     for r in range(f0 + 1, f0 + 9):                     # 8 líneas de conceptos
         for j in range(4): ws.cell(row=r, column=j + 1).border = BORDE
         for j in range(3): ws.cell(row=r, column=j + 1).fill = AMARILLO
-        ws.cell(row=r, column=4, value=f'=IF(OR(B{r}="",C{r}=""),"",B{r}*C{r})').number_format = '#,##0.00 €'
+        ws.cell(row=r, column=4, value=f'=IF(OR(B{r}="",C{r}=""),"",ROUND(B{r}*C{r},2))').number_format = '#,##0.00 €'
         ws.cell(row=r, column=3).number_format = '#,##0.00 €'
     ws[f'A{f0 + 1}'] = 'Descripción del servicio'; ws[f'B{f0 + 1}'] = 1; ws[f'C{f0 + 1}'] = 500
     t = f0 + 10
-    filas = [('Base imponible', f'=SUM(D{f0 + 1}:D{f0 + 8})'), ('Tipo de IVA', 0.21), ('IVA', f'=D{t}*D{t + 1}'),
-             ('Retención de IRPF (0 % si el cliente es un particular)', 0.15), ('Retención', f'=-D{t}*D{t + 3}'), ('TOTAL A PAGAR', f'=D{t}+D{t + 2}+D{t + 4}')]
+    filas = [('Base imponible', f'=SUM(D{f0 + 1}:D{f0 + 8})'), ('Tipo de IVA', 0.21), ('IVA', f'=ROUND(D{t}*D{t + 1},2)'),
+             ('Retención de IRPF (0 % si el cliente es un particular)', 0.15), ('Retención', f'=-ROUND(D{t}*D{t + 3},2)'), ('TOTAL A PAGAR', f'=D{t}+D{t + 2}+D{t + 4}')]
     for i, (k, v) in enumerate(filas):
         ws[f'A{t + i}'] = k; ws[f'D{t + i}'] = v
         ws[f'D{t + i}'].number_format = '0%' if isinstance(v, float) else '#,##0.00 €'
@@ -139,7 +139,7 @@ def excel_registro(ruta):
         for j in range(2, 6):
             c = ws.cell(row=r, column=j); c.number_format = 'hh:mm'; c.fill = AMARILLO
         # horas del día = (salida − entrada) − (fin pausa − inicio pausa); vacío si falta la entrada o la salida
-        ws.cell(row=r, column=6, value=f'=IF(OR(B{r}="",E{r}=""),"",(E{r}-B{r})-(D{r}-C{r}))').number_format = '[h]:mm'
+        ws.cell(row=r, column=6, value=f'=IF(OR(B{r}="",E{r}=""),"",MOD(E{r}-B{r},1)-IF(OR(C{r}="",D{r}=""),0,MOD(D{r}-C{r},1)))').number_format = '[h]:mm'
         for j in range(1, 8): ws.cell(row=r, column=j).border = BORDE
     from datetime import time
     ws.cell(row=f0 + 1, column=2, value=time(9)); ws.cell(row=f0 + 1, column=3, value=time(14))
@@ -300,7 +300,7 @@ for m in MODELOS:
     # Otras versiones del mismo modelo, con su Word y su PDF (los crea gen-variantes.py)
     versiones = ''
     if m.get('variantes'):
-        enlaces = lambda v: ' · '.join(f'<a href="descargas/{v}.{x}" download>{NOMBRE_FORMATO[x][1]}</a>' for x in m.get('formatos_var', ['docx', 'pdf']))
+        enlaces = lambda v: ' · '.join(f'<a href="descargas/{v}.{x}" download>{NOMBRE_FORMATO[x][1]}</a>' for x in m.get('formatos_var', ['docx', 'xlsx', 'pdf']) if os.path.exists(os.path.join(DESC, f'{v}.{x}')))
         fv = ''.join(f'<tr><td><strong>{n}</strong><br><small>{q}</small></td><td>{enlaces(v)}</td></tr>' for v, n, q, _ in m['variantes'])
         texto = m.get('texto_var', 'La carta de arriba es la completa. Si te encaja mejor otra, son también gratis y sin registro:')
         versiones = f'<h2>📄 Otras versiones para descargar</h2><p>{texto}</p><div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Versión</th><th>Descargar</th></tr></thead><tbody>{fv}</tbody></table></div>\n'
