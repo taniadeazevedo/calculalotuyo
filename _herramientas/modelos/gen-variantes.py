@@ -39,6 +39,7 @@ if __name__ == '__main__':
     g = {'__file__': os.path.join(AQUI, 'gen-modelos.py')}; exec(compile(src, 'gen-modelos', 'exec'), g)
     for m in MODELOS:
         for slug, nombre, _, doc in m.get('variantes', []):
+            if doc is None: continue                                         # la crea otro script (gen-nomina-oficial.py)
             t = f'{m["corto"]}: {nombre.lower()}'
             word(os.path.join(DESC, m['slug'] + '.docx'), doc, t, os.path.join(DESC, slug + '.docx'))
             g['crear_pdf']({'slug': slug, 'corto': t, 'doc': doc}, os.path.abspath(os.path.join(DESC, slug + '.pdf')))

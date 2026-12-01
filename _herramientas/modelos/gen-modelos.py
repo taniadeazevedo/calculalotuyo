@@ -233,8 +233,8 @@ def excel_nomina(ruta):
     fila(14, '¿Pagas extra prorrateadas en la nómina? (escribe SI o NO)', 'NO', formato='@', amarilla=True)
     fila(15, 'Número de pagas extra al año', 2, formato='0', amarilla=True)
     fila(16, 'Parte de las pagas extra (si no van prorrateadas)', '=IF(UPPER(C14)="SI",0,(C8+C9)*C15/12)')
-    fila(17, 'Base de contingencias comunes (sin horas extra)', '=C8+C9+C16', negrita=True)
-    fila(18, 'Base de desempleo y formación (con horas extra)', '=C17+C10')
+    fila(17, 'Base de contingencias comunes (sin horas extra)', '=MIN(C8+C9+C16,5101.2)', negrita=True)
+    fila(18, 'Base de desempleo y formación (con horas extra)', '=MIN(C8+C9+C16+C10,5101.2)')
     ws['A19'] = 'DEDUCCIONES (tipos de 2026)'; ws['A19'].font = Font(bold=True); ws['A19'].fill = CABEZA
     # [concepto, tipo, base sobre la que se aplica]
     tipos = [('Contingencias comunes', 0.047, 'C17'), ('Desempleo (1,60 % si el contrato es temporal)', 0.0155, 'C18'),
@@ -300,8 +300,10 @@ for m in MODELOS:
     # Otras versiones del mismo modelo, con su Word y su PDF (los crea gen-variantes.py)
     versiones = ''
     if m.get('variantes'):
-        fv = ''.join(f'<tr><td><strong>{n}</strong><br><small>{q}</small></td><td><a href="descargas/{v}.docx" download>Word</a> · <a href="descargas/{v}.pdf" download>PDF</a></td></tr>' for v, n, q, _ in m['variantes'])
-        versiones = f'<h2>📄 Otras versiones para descargar</h2><p>La carta de arriba es la completa. Si te encaja mejor otra, son también gratis y sin registro:</p><div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Versión</th><th>Descargar</th></tr></thead><tbody>{fv}</tbody></table></div>\n'
+        enlaces = lambda v: ' · '.join(f'<a href="descargas/{v}.{x}" download>{NOMBRE_FORMATO[x][1]}</a>' for x in m.get('formatos_var', ['docx', 'pdf']))
+        fv = ''.join(f'<tr><td><strong>{n}</strong><br><small>{q}</small></td><td>{enlaces(v)}</td></tr>' for v, n, q, _ in m['variantes'])
+        texto = m.get('texto_var', 'La carta de arriba es la completa. Si te encaja mejor otra, son también gratis y sin registro:')
+        versiones = f'<h2>📄 Otras versiones para descargar</h2><p>{texto}</p><div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Versión</th><th>Descargar</th></tr></thead><tbody>{fv}</tbody></table></div>\n'
     rev = REVISADO.format(fecha=m['rev']) if m.get('rev') else REV
     cuerpo = f'''    <section class="hero-mini"><div class="container">{{{{MIGAS}}}}<div class="hero-badge">📄 Modelo gratis</div><h1>{m["h1"]}<br><span class="highlight">{m["sub"]}</span></h1><p>{m["intro"]}</p>
             {rev}</div></section>
