@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-15",
+ "actualizado": "2026-12-01",
  "ciudades": [
   {
    "ciudad": "Almería",
@@ -185,28 +185,55 @@
    "ciudad": "Huesca",
    "provincia": "Huesca",
    "ccaa": "aragon",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-01-22",
+     "San Vicente"
+    ],
+    [
+     "2027-08-10",
+     "San Lorenzo"
+    ]
+   ],
+   "fuente": "BOA n.º 230 de 27/11/2026 (Resolución de 13 de noviembre de 2026, del Director General de Trabajo)",
+   "url": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808"
   },
   {
    "ciudad": "Teruel",
    "provincia": "Teruel",
    "ccaa": "aragon",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-03-30",
+     "Fiesta local"
+    ],
+    [
+     "2027-07-12",
+     "Fiesta local"
+    ]
+   ],
+   "fuente": "BOA n.º 230 de 27/11/2026 (Resolución de 13 de noviembre de 2026, del Director General de Trabajo)",
+   "url": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808"
   },
   {
    "ciudad": "Zaragoza",
    "provincia": "Zaragoza",
    "ccaa": "aragon",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-01-29",
+     "San Valero"
+    ],
+    [
+     "2027-03-05",
+     "Cincomarzada"
+    ]
+   ],
+   "fuente": "BOA n.º 230 de 27/11/2026 (Resolución de 13 de noviembre de 2026, del Director General de Trabajo)",
+   "url": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808"
   },
   {
    "ciudad": "Oviedo",
@@ -302,55 +329,109 @@
    "ciudad": "Santander",
    "provincia": "Cantabria",
    "ccaa": "cantabria",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-05-17",
+     "Virgen del Mar"
+    ],
+    [
+     "2027-08-30",
+     "Santos Mártires Emeterio y Celedonio"
+    ]
+   ],
+   "fuente": "BOC n.º 224 de 20/11/2026 (Resolución de 16 de noviembre de 2026, de la Dirección General de Trabajo, Economía Social y Empleo Autónomo, CVE-2026-9104)",
+   "url": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=443286"
   },
   {
    "ciudad": "Albacete",
    "provincia": "Albacete",
    "ccaa": "castilla-la-mancha",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-06-24",
+     "Fiesta local"
+    ],
+    [
+     "2027-09-08",
+     "Fiesta local"
+    ]
+   ],
+   "fuente": "BOP de Albacete n.º 137 de 25/11/2026 (Resolución de la Delegación Provincial de Economía, Empresas y Empleo)",
+   "url": "https://bop.dipualba.es/servicesajax/descargararchivopaginaBOP/300008"
   },
   {
    "ciudad": "Ciudad Real",
    "provincia": "Ciudad Real",
    "ccaa": "castilla-la-mancha",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-05-17",
+     "Fiesta local"
+    ],
+    [
+     "2027-07-31",
+     "Fiesta local"
+    ]
+   ],
+   "fuente": "BOP de Ciudad Real n.º 202 de 20/10/2026 (Resolución de 19 de octubre de 2026, de la Delegación Provincial de Economía, Empresas y Empleo, anuncio 3389)",
+   "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7828286"
   },
   {
    "ciudad": "Cuenca",
    "provincia": "Cuenca",
    "ccaa": "castilla-la-mancha",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-06-01",
+     "Fiesta local"
+    ],
+    [
+     "2027-09-21",
+     "Fiesta local"
+    ]
+   ],
+   "fuente": "BOP de Cuenca n.º 130 de 13/11/2026 (Resolución de 12 de noviembre de 2026, de la Delegación Provincial de Economía, Empresas y Empleo, anuncio 2719)",
+   "url": "https://www.dipucuenca.es/documents/34525/677c6742-e5d3-5de4-d58b-818c94f036b4"
   },
   {
    "ciudad": "Guadalajara",
    "provincia": "Guadalajara",
    "ccaa": "castilla-la-mancha",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-09-08",
+     "Fiesta local"
+    ],
+    [
+     "2027-09-17",
+     "Fiesta local"
+    ]
+   ],
+   "fuente": "BOP de Guadalajara n.º 221 de 18/11/2026 (Anuncio de 12 de noviembre de 2026, de la Delegación Provincial de Economía, Empresas y Empleo)",
+   "url": "https://boletin.dguadalajara.es/boletin/pdf/pdf2026_3030.pdf"
   },
   {
    "ciudad": "Toledo",
    "provincia": "Toledo",
    "ccaa": "castilla-la-mancha",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-03-19",
+     "Fiesta local"
+    ],
+    [
+     "2027-03-29",
+     "Fiesta local"
+    ]
+   ],
+   "fuente": "BOP de Toledo n.º 203 de 22/10/2026 (Resolución de 16 de octubre de 2026, de la Delegación Provincial de Economía, Empresas y Empleo, anuncio 4840)",
+   "url": "https://bop.diputoledo.es/webEbop/DocGet?bop=203&insert_year=2026&publication_date=22102026&anexo=0"
   },
   {
    "ciudad": "Ávila",
@@ -374,10 +455,19 @@
    "ciudad": "Burgos",
    "provincia": "Burgos",
    "ccaa": "castilla-y-leon",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-06-04",
+     "Curpillos"
+    ],
+    [
+     "2027-06-29",
+     "San Pedro y San Pablo"
+    ]
+   ],
+   "fuente": "BOP de Burgos n.º 202 de 23/10/2026 (Resolución de 13 de octubre de 2026, de la Oficina Territorial de Trabajo de Burgos)",
+   "url": "https://bopbur.diputaciondeburgos.es/sites/default/files/private/publicado/bopbur-2026-202/bopbur-2026-202-anuncio-202604503.pdf"
   },
   {
    "ciudad": "León",
@@ -896,10 +986,19 @@
    "ciudad": "Castellón de la Plana",
    "provincia": "Castellón",
    "ccaa": "valencia",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-03-01",
+     "Lunes de la Magdalena"
+    ],
+    [
+     "2027-06-29",
+     "Festividad de San Pedro"
+    ]
+   ],
+   "fuente": "BOP de Castellón n.º 136 de 10/11/2026 (Resolución de 29 de octubre de 2026, de la Dirección Territorial de Vivienda, Empleo, Juventud e Igualdad de Castellón, anuncio 04772-2026)",
+   "url": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/4NShdAoeCp"
   },
   {
    "ciudad": "Valencia",
