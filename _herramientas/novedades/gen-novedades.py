@@ -63,7 +63,7 @@ quien = lambda d: [k for k, v in FEST.items() if d in v]
 NOMBRE = lambda d: next(v[d] for v in FEST.values() if d in v)
 
 ARTICULOS = [
- dict(slug='elecciones-29n-pensiones-smi-2027', fecha='2026-10-28', actualizado='2026-11-30', tema='Pensiones',
+ dict(slug='elecciones-29n-pensiones-smi-2027', fecha='2026-10-28', actualizado='2026-12-01', tema='Pensiones',
   titulo='Cambio de Gobierno: qué pasa con pensiones, SMI e IRPF 2027',
   desc='Tras las elecciones del 29 de noviembre, qué está aprobado y qué no para 2027: pensiones, salario mínimo, IRPF, funcionarios, permisos y autónomos, con el BOE.',
   h1='Cambio de Gobierno: ¿qué pasa con tu sueldo, tu pensión y tu IRPF en 2027?', sub='Lo aprobado y lo que falta, con el BOE en la mano',
@@ -80,6 +80,7 @@ ARTICULOS = [
 <tr><td><strong>Salario mínimo: {e(1286)} € al mes</strong></td><td><strong>Aprobado.</strong> {boe("BOE-A-2026-24189", "Real Decreto 1013/2026")}. Desde el 1 de enero. <a href="smi-2026">Ver el SMI 2027</a></td></tr>
 <tr><td><strong>El SMI no paga IRPF</strong></td><td><strong>Aprobado y convalidado.</strong> {boe("BOE-A-2026-24120", "Real Decreto-ley 38/2026")}: deducción de 1.033,58 € y sin retención en la nómina</td></tr>
 <tr><td><strong>Funcionarios: hasta un 4,5 %</strong></td><td><strong>Aprobado y convalidado.</strong> {boe("BOE-A-2026-24119", "Real Decreto-ley 37/2026")}. Desde el 1 de enero. <a href="sueldo-funcionario-2026">Ver las tablas</a></td></tr>
+<tr><td><strong>Contratos: sueldo en las ofertas, periodo de prueba y segundo empleo</strong></td><td><strong>En vigor y convalidado.</strong> {boe("BOE-A-2026-24121", "Real Decreto-ley 39/2026")}. <a href="guia-contratos">Ver qué cambia</a></td></tr>
 <tr><td><strong>Alquiler: tope del 2 %</strong></td><td><strong>En vigor y convalidado.</strong> {boe("BOE-A-2026-20823", "Real Decreto-ley 29/2026")}. Hasta el 31/12/2027. <a href="subida-alquiler">Calcula la subida</a></td></tr>
 <tr><td><strong>Pensiones: un {pc(CENTRAL)}</strong></td><td><strong>Anunciado.</strong> Falta la norma que lo aplique. <a href="subida-pensiones-2027">Ver la tabla</a></td></tr>
 <tr><td><strong>Permiso por fallecimiento: 10 días</strong></td><td><strong>En vigor, falta convalidar.</strong> {boe("BOE-A-2026-24700", "Real Decreto-ley 42/2026")}. <a href="guia-permisos">Ver los permisos</a></td></tr>
@@ -94,7 +95,7 @@ ARTICULOS = [
 <p>El SMI de 2027 es de <strong>{e(1286)} € al mes en 14 pagas</strong> ({e(18004)} € al año), un 5,3 % más que los {e(1221)} € de 2026. Además, desde el 1 de enero la empresa <strong>restará hasta 1.033,58 € de la retención</strong> a quien gane hasta {e(18004)} €. Entre esa cifra y 23.171,89 € la rebaja va bajando.</p>
 <h2>🧾 Qué significa para ti</h2>
 <ul>
-<li><strong>Si trabajas:</strong> tu contrato, tu convenio, tu despido y tu paro siguen con las mismas reglas.</li>
+<li><strong>Si trabajas:</strong> el cambio de Gobierno no toca por sí solo tu contrato, tu despido ni tu paro. Lo que sí cambió en noviembre son algunas reglas de los contratos (arriba, en la tabla).</li>
 <li><strong>Si cobras el salario mínimo:</strong> en enero tu nómina tiene que subir.</li>
 <li><strong>Si cobras una pensión:</strong> la subida no se pierde. Si la norma llega tarde, lo normal es que se pague después con efectos desde enero, como en 2020.</li>
 <li><strong>Si tienes el paro reconocido:</strong> lo sigues cobrando igual.</li>
@@ -105,7 +106,7 @@ ARTICULOS = [
         ('¿Subirán las pensiones en 2027 aunque cambie el Gobierno?', f'La ley fija la subida con la media del IPC: un <strong>{pc(CENTRAL)}</strong>, según lo anunciado. Falta la norma que la aplique. En 2020, tras unas elecciones, se aprobó el 14 de enero con efectos desde el día 1.'),
         ('¿El nuevo Gobierno puede quitar la subida del salario mínimo?', f'El SMI de 2027 ({e(1286)} € al mes) está publicado en el BOE y se aplica desde el 1 de enero. Solo dejaría de aplicarse si otra norma lo cambiara.'),
         ('¿Cuándo habrá nuevo Gobierno?', 'Las nuevas Cortes se constituyen el <strong>23 de diciembre de 2026</strong>. Después tiene que haber una votación de investidura en el Congreso, que todavía no tiene fecha.')],
-  fuentes=f'{boe("BOE-A-2026-20742", "Real Decreto 806/2026")}; {boe("BOE-A-2026-24189", "Real Decreto 1013/2026")}; Reales Decretos-ley {boe("BOE-A-2026-20823", "29/2026")} ({boe("BOE-A-2026-23755", "convalidado el 12/11")}), {boe("BOE-A-2026-24119", "37/2026")} ({boe("BOE-A-2026-25020", "convalidado el 26/11")}), {boe("BOE-A-2026-24120", "38/2026")} ({boe("BOE-A-2026-25021", "convalidado el 26/11")}), {boe("BOE-A-2026-24700", "42/2026")} y {boe("BOE-A-2026-24701", "43/2026")}; {boe("BOE-A-1997-25336", "Ley 50/1997 del Gobierno", True)}; <a href="https://www.ine.es/dyngs/Prensa/adIPC1126.htm" target="_blank" rel="noopener">INE: IPC adelantado de noviembre de 2026</a>.',
+  fuentes=f'{boe("BOE-A-2026-20742", "Real Decreto 806/2026")}; {boe("BOE-A-2026-24189", "Real Decreto 1013/2026")}; Reales Decretos-ley {boe("BOE-A-2026-20823", "29/2026")} ({boe("BOE-A-2026-23755", "convalidado el 12/11")}), {boe("BOE-A-2026-24119", "37/2026")} ({boe("BOE-A-2026-25020", "convalidado el 26/11")}), {boe("BOE-A-2026-24120", "38/2026")} ({boe("BOE-A-2026-25021", "convalidado el 26/11")}), {boe("BOE-A-2026-24121", "39/2026")} ({boe("BOE-A-2026-25022", "convalidado el 26/11")}), {boe("BOE-A-2026-24700", "42/2026")} y {boe("BOE-A-2026-24701", "43/2026")}; {boe("BOE-A-1997-25336", "Ley 50/1997 del Gobierno", True)}; <a href="https://www.ine.es/dyngs/Prensa/adIPC1126.htm" target="_blank" rel="noopener">INE: IPC adelantado de noviembre de 2026</a>.',
   kw='cambio de gobierno 2026, nuevo gobierno pensiones, nuevo gobierno salario mínimo, pensiones 2027 nuevo gobierno, irpf 2027 nuevo gobierno, smi 2027'),
  dict(slug='puente-diciembre-2026', fecha='2026-11-04', actualizado='2026-11-04', tema='Calendario',
   titulo='Puente de diciembre 2026: el 7 es festivo en 10 comunidades',

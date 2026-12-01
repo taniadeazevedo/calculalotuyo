@@ -195,8 +195,8 @@
   si se rechazan, deshacer guia-permisos, modelo-permiso-retribuido, guia-nacimiento, que-hacer-si-voy-a-tener-un-hijo, facturas y guia-autonomos.
 - ~15/12: IPC definitivo. 23/12: se constituyen las Cortes. Enero: pensiones en el BOE.
 - 1/1/2027: cambiar el motor de retenciones (art. 85.3 RIRPF, minoración de hasta 1.033,58 €, RDL 38/2026) y el SMI.
-- RDL 39/2026 (cambia el Estatuto: información, igualdad retributiva…) está leído solo en parte; mirar guia-contratos y periodo de prueba.
-- Falta mejorar modelo-plantilla-nomina.
+- HECHO 01/12: RDL 39/2026 leído (salvo auditorías, registro y contratos públicos) y llevado a guia-contratos y modelos.
+- HECHO 01/12: modelo-plantilla-nomina.
 - PUBLICADO 30/11. Search Console: sitemap reenviado (no lo leía desde el 12/11) e indexación pedida de 10: elecciones-29n, subida-pensiones-2027,
   guia-permisos, guia-nacimiento, ipc-actual, sueldo-funcionario-2026, modelo-carta-baja-voluntaria, smi-2026, subida-alquiler y portada.
   Ojo: smi-2026 se rastreó el 25/11 (con el SMI 2027 ya puesto) y Google siguió sin indexarla. Google no conocía guia-permisos ni guia-nacimiento.

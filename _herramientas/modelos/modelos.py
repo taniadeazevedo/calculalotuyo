@@ -290,7 +290,7 @@ CASOS = {
  ('¿Y si me voy porque tengo otro trabajo?', 'Es la misma carta. Ten en cuenta que, si en el trabajo nuevo te echan durante el periodo de prueba, solo tendrás paro si han pasado 3 meses desde que dejaste el anterior.'),
  ('¿Qué pasa con las vacaciones que no he disfrutado?', 'Te las tienen que pagar en el finiquito. También puedes pactar con la empresa disfrutarlas durante el preaviso.')]),
 'baja-periodo-de-prueba': (', cuánto dura el periodo de prueba, irse el primer día de trabajo', [
- ('¿Cuánto dura el periodo de prueba?', 'Lo que diga tu convenio. Si no dice nada, como máximo <strong>6 meses</strong> para técnicos titulados y <strong>2 meses</strong> para el resto (3 en empresas de menos de 25 trabajadores). En contratos temporales de hasta 6 meses, como mucho 1 mes (art. 14.1).'),
+ ('¿Cuánto dura el periodo de prueba?', 'Lo que diga tu convenio. Si no dice nada, como máximo <strong>6 meses</strong> para técnicos titulados y <strong>2 meses</strong> para el resto (3 en empresas de menos de 25 trabajadores). En contratos temporales de 6 meses o más, como mucho <strong>1 mes</strong>; si duran menos, en proporción (art. 14.1, cambiado en noviembre de 2026).'),
  ('¿Puedo irme el primer día?', 'Sí. Durante la prueba puedes terminar el contrato en cualquier momento. Te pagarán el día o los días trabajados.'),
  ('¿Me pueden exigir preaviso en el periodo de prueba?', 'Solo si tu contrato o tu convenio lo dicen expresamente. Si no, la ley no lo exige.')]),
 'factura-autonomo': (', factura sin IVA, factura cliente extranjero, factura sin retención particular', [
@@ -298,7 +298,7 @@ CASOS = {
  ('Factura a un cliente de otro país de la UE', 'Si el cliente es una empresa, normalmente no se cobra IVA español: se indica «inversión del sujeto pasivo» y su NIF-IVA, y los dos tenéis que estar dados de alta en el registro de operaciones intracomunitarias (ROI). No lleva retención de IRPF.'),
  ('Factura a un particular', 'Lleva IVA, pero <strong>no</strong> retención de IRPF. En la plantilla, pon la retención al 0 %.')]),
 'solicitud-reduccion-jornada': (', reducción de jornada para cuidar a mi madre, reducción jornada hijo menor 12 años, me deniegan la reducción de jornada', [
- ('Para cuidar a un padre o una madre', 'Sí puedes, si es un familiar hasta el segundo grado que, por edad, accidente o enfermedad, no puede valerse por sí mismo y no tiene un trabajo pagado. Adjunta un informe médico o de dependencia.'),
+ ('Para cuidar a un padre o una madre', 'Sí puedes, si es un familiar hasta el segundo grado que, por edad, accidente o enfermedad, no puede valerse por sí mismo y no tiene un trabajo pagado, o si necesita cuidados paliativos (Real Decreto-ley 42/2026, pendiente de que el Congreso lo convalide). Adjunta un informe médico o de dependencia.'),
  ('¿Me la pueden denegar?', 'No, es un derecho. Lo que la empresa puede discutir es el horario concreto, y si no hay acuerdo lo decide el Juzgado de lo Social en un procedimiento rápido.'),
  ('¿Cuánto cobraré?', 'Tu sueldo baja en la misma proporción que la jornada. Calcúlalo con la calculadora de reducción de jornada.')]),
 'adaptacion-jornada': (', pedir teletrabajo por conciliación, pedir jornada continua por hijos, cambio de turno conciliación', [
@@ -314,7 +314,7 @@ CASOS = {
  ('Mudanza', '<strong>1 día</strong> por traslado del domicilio habitual. Algunos convenios dan 2.'),
  ('Ir al médico', 'Las visitas médicas propias no están en la lista del Estatuto, pero muchos convenios las incluyen con horas pagadas. Mira el tuyo.')]),
 'excedencia-voluntaria': (', excedencia voluntaria para trabajar en otra empresa, volver antes de la excedencia', [
- ('¿Puedo trabajar en otra empresa durante la excedencia?', 'En general sí, salvo que tu contrato o tu convenio lo prohíban o que sea competencia directa de tu empresa.'),
+ ('¿Puedo trabajar en otra empresa durante la excedencia?', 'En general sí. Desde noviembre de 2026 la empresa no puede prohibirte trabajar para otras, salvo por causas objetivas (confidencialidad, conflicto de intereses…) o si pactasteis plena dedicación con compensación (art. 21.1 del Estatuto). La competencia desleal sigue sin estar permitida.'),
  ('¿Puedo volver antes de que termine?', 'No tienes derecho a volver antes, salvo que lo pactes con la empresa.'),
  ('¿Qué pasa si no hay vacante cuando quiero volver?', 'Tienes que esperar a que haya una de tu categoría o similar. Si la empresa contrata a otra persona para un puesto como el tuyo sin avisarte, puedes reclamar.')]),
 'reclamacion-cantidades': (', finiquito no pagado, nóminas atrasadas, horas extra no pagadas, intereses por retraso en el salario', [
