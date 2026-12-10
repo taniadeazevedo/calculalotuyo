@@ -100,3 +100,33 @@ const DATOS={
     // IPC interanual de diciembre de cada año (INE)
     ipc:{2022:5.7,2023:3.1,2024:2.8,2025:2.9}
 };
+
+// =====================================================================
+// CIFRAS 2027 — solo lo que cambia respecto a 2026 (lo demás se copia de DATOS).
+// Las calculadoras de sueldo neto e IRPF dejan elegir el año; desde el 1/1/2027 eligen 2027 solas.
+// Comprobado en el BOE el 10/12/2026:
+//   · SMI: Real Decreto 1013/2026 (BOE-A-2026-24189)
+//   · Rebaja de la retención hasta 23.171,89 €: Real Decreto-ley 38/2026, art. 6 (nuevo art. 85.3 del Reglamento del IRPF)
+//   · MEI 2027: 1 punto, 0,17 el trabajador y 0,83 la empresa (LGSS, disp. transitoria 43.ª)
+//   · Solidaridad 2027: 1,38 / 1,50 / 1,75 % (LGSS, disp. transitoria 42.ª), con el reparto de las contingencias comunes (4,70/28,30)
+// PROVISIONAL hasta la Orden de cotización de 2027: la base máxima, estimada como la de 2026 + 3,5 % (pensiones) + 1,2 puntos
+// (LGSS, disp. transitoria 38.ª). Solo cambia algo en sueldos de más de unos 61.000 € al año.
+// =====================================================================
+const DATOS_2027=(()=>{
+    const d=JSON.parse(JSON.stringify(DATOS));                // copia de 2026 (Infinity no pasa por JSON: se repone abajo)
+    d.anio=2027;
+    d.smi={mes:1286,dia:42.87,anual:18004};
+    const baseMax=Math.round(5101.20*1.047*100)/100;          // 5.340,96 € (provisional)
+    d.cotizacion.mei=0.0017;
+    d.cotizacion.baseMaximaMes=baseMax;
+    d.cotizacion.baseMaximaProvisional=true;
+    d.cotizacion.solidaridad=[[Math.round(baseMax*1.1*100)/100,0.0023],[Math.round(baseMax*1.5*100)/100,0.0025],[Infinity,0.0029]];
+    d.cotizacion.empresa=0.3073;                              // comunes 23,60 + desempleo 5,50 + FOGASA 0,20 + FP 0,60 + MEI 0,83
+    d.irpf.escala=DATOS.irpf.escala;                          // sin cambios (y con su Infinity)
+    d.irpf.minoracion={importe:1033.58,hasta:18004,limite:23171.89,pendiente:0.2};   // art. 85.3 RIRPF desde el 1/1/2027
+    return d;
+})();
+DATOS.anio=2026;
+// Año que se calcula por defecto: 2027 desde el 1 de enero de 2027
+const ANIO_POR_DEFECTO=new Date()>=new Date(2027,0,1)?2027:2026;
+

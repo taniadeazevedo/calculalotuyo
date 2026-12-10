@@ -5,17 +5,17 @@
 // =====================================================================
 
 // Tipo de cotización del trabajador según el contrato (6,50 % o 6,55 %)
-function tipoCotizacion(contrato){
-    const c=DATOS.cotizacion;
+function tipoCotizacion(contrato,D=DATOS){
+    const c=D.cotizacion;
     const desempleo=contrato==='temporal'?c.desempleoTemporal:c.desempleoIndefinido;
     return c.comunes+desempleo+c.formacion+c.mei;
 }
 
 // Cotización anual del trabajador, con base máxima y cuota de solidaridad
-function cotizacionTrabajador(bruto,contrato){
-    const c=DATOS.cotizacion;
+function cotizacionTrabajador(bruto,contrato,D=DATOS){
+    const c=D.cotizacion;
     const mes=bruto/12;                                   // la base mensual prorratea las pagas extra
-    let cuota=Math.min(mes,c.baseMaximaMes)*tipoCotizacion(contrato);
+    let cuota=Math.min(mes,c.baseMaximaMes)*tipoCotizacion(contrato,D);
     let desde=c.baseMaximaMes;                            // inicio del tramo de solidaridad
     for(const [hasta,tipo] of c.solidaridad){
         if(mes<=desde)break;                              // no llega a este tramo
@@ -26,10 +26,10 @@ function cotizacionTrabajador(bruto,contrato){
 }
 
 // Aplica la escala progresiva a una base y devuelve cuota, marginal y desglose
-function aplicarEscala(base){
+function aplicarEscala(base,D=DATOS){
     let cuota=0,desde=0,marginal=0;
     const tramos=[];
-    for(const [hasta,tipo] of DATOS.irpf.escala){
+    for(const [hasta,tipo] of D.irpf.escala){
         if(base<=desde)break;
         const parte=Math.min(base,hasta)-desde;           // euros que caen en este tramo
         cuota+=parte*tipo;
@@ -51,13 +51,15 @@ function reduccionTrabajo(rendimientoNeto){
 // Cálculo completo de la retención anual.
 // d = { bruto, contrato:'indefinido'|'temporal', situacion:1|2|3, hijos, hijosMenores3,
 //       hijosPorEntero:boolean, edad:'normal'|'65'|'75', discapacidad:0|33|65, ascendientes }
+//       anio: 2026|2027 (si no se indica, 2026)
 function calcularRetencion(d){
+    const D=d.anio===2027?DATOS_2027:DATOS;               // cifras del año elegido
     const bruto=d.bruto;
     const hijos=d.hijos||0;
-    const ss=cotizacionTrabajador(bruto,d.contrato);
+    const ss=cotizacionTrabajador(bruto,d.contrato,D);
 
     // 1. Gastos deducibles: Seguridad Social + 2.000 € generales (+ trabajador activo con discapacidad)
-    const f=DATOS.irpf;
+    const f=D.irpf;
     let gastos=f.gastos;
     if(d.discapacidad===33)gastos+=3500;
     if(d.discapacidad===65)gastos+=7750;
@@ -82,9 +84,19 @@ function calcularRetencion(d){
     const minimo=minimoPersonal+minimoHijos+minimoAscendientes+minimoDiscapacidad;
 
     // 4. Cuota = escala sobre la base - escala sobre el mínimo (el mínimo NO se resta de la base)
-    const escalaBase=aplicarEscala(base);
-    const escalaMinimo=aplicarEscala(Math.min(minimo,base));
+    const escalaBase=aplicarEscala(base,D);
+    const escalaMinimo=aplicarEscala(Math.min(minimo,base),D);
     let cuota=Math.max(0,escalaBase.cuota-escalaMinimo.cuota);
+
+    // 4 bis. Desde 2027: rebaja de la cuota para sueldos de menos de 23.171,89 € (art. 85.3 RIRPF, RDL 38/2026).
+    // Va antes del tope del 43 %, que pasa a ser el apartado 4 del mismo artículo. Nunca deja la cuota en negativo.
+    let minoracion=0;
+    const m=f.minoracion;
+    if(m&&bruto<m.limite){
+        minoracion=bruto<=m.hasta?m.importe:m.importe-m.pendiente*(bruto-m.hasta);
+        minoracion=Math.min(cuota,Math.max(0,minoracion));
+        cuota-=minoracion;
+    }
 
     // 5. Límites: por debajo del umbral no se retiene y hasta 35.200 € la cuota tiene tope del 43 %
     const situacion=(d.situacion===1&&hijos===0)?3:d.situacion;
@@ -98,13 +110,14 @@ function calcularRetencion(d){
     // 6. Tipo de retención con mínimo del 2 % en contratos de menos de un año.
     // Hacienda trunca el tipo al segundo decimal (no redondea); el 1e-9 evita que 16,42 se quede en 16,41
     let tipo=bruto>0?Math.floor(cuota/bruto*10000+1e-9)/100:0;
-    const minimoTemporal=d.contrato==='temporal'&&tipo<2;
+    // (con la rebaja de 2027, si la cuota queda en 0 no se aplica el 2 %: PENDIENTE de comprobar con el algoritmo 2027 de la Agencia Tributaria)
+    const minimoTemporal=d.contrato==='temporal'&&tipo<2&&!(minoracion>0&&cuota===0);
     if(minimoTemporal)tipo=2;
     const irpf=bruto*tipo/100;
 
-    return {bruto,ss,tipoSS:tipoCotizacion(d.contrato),gastos,rendimientoNeto,reduccion,base,
+    return {anio:D.anio,minoracion,bruto,ss,tipoSS:tipoCotizacion(d.contrato,D),gastos,rendimientoNeto,reduccion,base,
         minimo,minimoPersonal,minimoHijos,cuotaBase:escalaBase.cuota,cuotaMinimo:escalaMinimo.cuota,
         tramos:escalaBase.tramos,marginal:exento?0:escalaBase.marginal,limite,exento,limite43,minimoTemporal,
         tipo,irpf,neto:bruto-ss-irpf,
-        costeEmpresa:bruto+Math.min(bruto,DATOS.cotizacion.baseMaximaMes*12)*DATOS.cotizacion.empresa};
+        costeEmpresa:bruto+Math.min(bruto,D.cotizacion.baseMaximaMes*12)*D.cotizacion.empresa};
 }

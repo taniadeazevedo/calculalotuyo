@@ -5,13 +5,13 @@
     <meta name="robots" content="max-image-preview:large">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-4853214655991551">
-    <meta name="description" content="Calculadora de IRPF 2026 con el algoritmo de Hacienda: calcula tu retención en 1 minuto. Con 30.000 € brutos, un 16,42 %. Con hijos y tabla por sueldo.">
+    <meta name="description" content="Calculadora de IRPF 2026 y 2027 con el algoritmo de Hacienda. Con 30.000 € brutos, un 16,42 %. En 2027, con el salario mínimo ya no te retienen nada.">
     <meta name="keywords" content="IRPF 2026, calculadora IRPF, tramos IRPF, tipo efectivo, retención nómina, declaración renta">
-    <title>Calcular IRPF 2026: calculadora de retención como Hacienda</title>
+    <title>Calcular IRPF 2026 y 2027: retención como Hacienda</title>
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://calculalotuyo.es/irpf">
-    <meta property="og:title" content="Calcular IRPF 2026: calculadora de retención como Hacienda">
-    <meta property="og:description" content="Calculadora de IRPF 2026 con el algoritmo de Hacienda: calcula tu retención en 1 minuto. Con 30.000 € brutos, un 16,42 %. Con hijos y tabla por sueldo.">
+    <meta property="og:title" content="Calcular IRPF 2026 y 2027: retención como Hacienda">
+    <meta property="og:description" content="Calculadora de IRPF 2026 y 2027 con el algoritmo de Hacienda. Con 30.000 € brutos, un 16,42 %. En 2027, con el salario mínimo ya no te retienen nada.">
     <meta property="og:site_name" content="CalculaLoTuyo">
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary_large_image">
@@ -63,6 +63,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Depende del sueldo. Con 30.000 € brutos y dos hijos (el mínimo por hijos a medias con tu pareja), la retención baja al 14,80 %, frente al 16,42 % sin hijos. Con tres hijos, al 12,93 %."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto me retienen de IRPF en 2027?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Desde el 1 de enero de 2027 la retención baja para sueldos de menos de 23.171,89 € al año: la cuota se rebaja hasta 1.033,58 € (Real Decreto-ley 38/2026). Con el salario mínimo de 2027, 18.004 € al año, ya no te retienen nada; con 20.000 €, la retención pasa del 8,86 % al 7,03 % (sin hijos). Por encima de 23.172 € casi no cambia."
    }
   },
   {
@@ -163,9 +171,9 @@
 {
  "@context": "https://schema.org",
  "@type": "WebApplication",
- "name": "Calcular IRPF 2026: calculadora de retención como Hacienda",
+ "name": "Calcular IRPF 2026 y 2027: retención como Hacienda",
  "url": "https://calculalotuyo.es/irpf",
- "description": "Calculadora de IRPF 2026 con el algoritmo de Hacienda: calcula tu retención en 1 minuto. Con 30.000 € brutos, un 16,42 %. Con hijos y tabla por sueldo.",
+ "description": "Calculadora de IRPF 2026 y 2027 con el algoritmo de Hacienda. Con 30.000 € brutos, un 16,42 %. En 2027, con el salario mínimo ya no te retienen nada.",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Cualquiera (navegador web)",
  "inLanguage": "es-ES",
@@ -252,7 +260,7 @@
         <div class="container">
             <nav class="breadcrumb" aria-label="Estás en"><a href="./">Inicio</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">IRPF</span></nav>
             <div class="hero-badge"><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-file-text"/></svg> Tramos 2026</div>
-            <h1>Calculadora de IRPF 2026<br><span class="highlight">¿qué retención te corresponde?</span></h1>
+            <h1>Calculadora de IRPF 2026 y 2027<br><span class="highlight">¿qué retención te corresponde?</span></h1>
             <p>Calcula la retención de tu nómina con los tramos 2026, tu situación familiar y tus hijos.</p>
             <p class="respuesta-corta"><span><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-zap"/></svg> Respuesta rápida</span>Con <strong>30.000 € brutos al año la retención es del 16,42 %</strong> (2026, sin hijos). Con el salario mínimo es muy baja, y baja más con cada hijo o con una discapacidad.</p>
             <p class="hero-meta"><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-calendar"/></svg> Revisado el 15 de octubre de 2026 · <svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-pen-line"/></svg> <a href="sobre-el-proyecto">Tania de Azevedo</a> · <a href="como-calculamos">Cómo calculamos</a></p>
@@ -287,6 +295,13 @@
                                 <option value="2">2 hijos</option>
                                 <option value="3">3 hijos</option>
                                 <option value="4">4 o más hijos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="anio">¿De qué año?</label>
+                            <select class="form-select" id="anio">
+                                <option value="2026">2026</option>
+                                <option value="2027">2027 (nóminas desde enero)</option>
                             </select>
                         </div>
 
@@ -631,6 +646,8 @@
                         <p><strong>Consejo:</strong> Aunque no estés obligado, puede interesarte hacerla si te retuvieron de más (te devolverán dinero) o tienes deducciones que aplicar.</p>
                     </div>
                 </div>
+<h3 class="faq-grupo">Otras preguntas</h3>
+<div class="faq-item"><button class="faq-q"><span>¿Cuánto me retienen de IRPF en 2027?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><p>Desde el 1 de enero de 2027 la retención <strong>baja para sueldos de menos de 23.171,89 € al año</strong>: la cuota se rebaja hasta 1.033,58 € (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24120" target="_blank" rel="noopener">Real Decreto-ley 38/2026</a>). Con el salario mínimo de 2027, <strong>18.004 € al año, ya no te retienen nada</strong>; con 20.000 €, la retención pasa del 8,86 % al 7,03 % (sin hijos). Por encima de 23.172 € casi no cambia.</p></div></div>
 
 
             </div>
@@ -777,8 +794,8 @@
 </footer>
 
 <script src="site.js?v=20261103a"></script>
-<script src="datos-2026.js?v=20261020b"></script>
-<script src="irpf-2026.js"></script>
+<script src="datos-2026.js?v=20261210a"></script>
+<script src="irpf-2026.js?v=20261210a"></script>
 <script>
 const fmtPct=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
 
@@ -790,7 +807,9 @@ document.getElementById('calc').onsubmit=function(e){
     const situacion=document.getElementById('situacion').value;
     if(!ingresos||ingresos<=0){mostrarError('Introduce tus ingresos brutos anuales');return}
     
+    const anio=+document.getElementById('anio').value;
     const r=calcularRetencion({
+        anio,
         bruto:ingresos,
         contrato:'indefinido',
         situacion:situacion==='monoparental'?1:situacion==='casado1'?2:3,
@@ -807,7 +826,7 @@ document.getElementById('calc').onsubmit=function(e){
     document.getElementById('total').textContent=fmt(irpfTotal);
     document.getElementById('resultSub').textContent=r.exento
         ?'Por debajo de '+fmt(r.limite)+' no se retiene IRPF'
-        :'Retención del '+fmtPct(r.tipo)+' sobre tu bruto';
+        :'Retención del '+fmtPct(r.tipo)+' sobre tu bruto en '+anio;
     document.getElementById('tipoMarginal').textContent=fmtPct(r.marginal*100);
     document.getElementById('tipoEfectivo').textContent=fmtPct(r.tipo);
     document.getElementById('netoAnual').textContent=fmt(r.neto);
@@ -832,20 +851,23 @@ document.getElementById('calc').onsubmit=function(e){
         fiscalHTML+=`<div class="fiscal-row"><span>${fmt(t.desde)} - ${fmt(t.hasta)} (${fmtPct(t.tipo*100)})</span><span>${fmt(t.cuota)}</span></div>`;
     }
     fiscalHTML+=`<div class="fiscal-row"><span>(-) Mínimo personal y familiar (${fmt(r.minimo)} al tipo de la escala)</span><span>-${fmt(r.cuotaMinimo)}</span></div>`;
+    if(r.minoracion>0)fiscalHTML+=`<div class="fiscal-row"><span>(-) Rebaja de 2027 para sueldos de menos de 23.171,89 € (Real Decreto-ley 38/2026)</span><span>-${fmt(r.minoracion)}</span></div>`;
     if(r.limite43)fiscalHTML+=`<div class="fiscal-row"><span>Límite del 43 % para salarios bajos</span><span>aplicado</span></div>`;
     fiscalHTML+=`<div class="fiscal-row highlight"><span><strong>IRPF Total</strong></span><span><strong>${fmt(irpfTotal)}</strong></span></div>`;
     document.getElementById('fiscalContent').innerHTML=fiscalHTML;
 
     // WhatsApp
-    const waText=`📑 Mi IRPF 2026:\n\n💰 Ingresos: ${fmt(ingresos)}\n🧾 IRPF anual: ${fmt(irpfTotal)}\n✅ Retención: ${fmtPct(r.tipo)}\n💵 Neto anual: ${fmt(r.neto)}\n\nhttps://calculalotuyo.es/irpf`;
+    const waText=`📑 Mi IRPF ${anio}:\n\n💰 Ingresos: ${fmt(ingresos)}\n🧾 IRPF anual: ${fmt(irpfTotal)}\n✅ Retención: ${fmtPct(r.tipo)}\n💵 Neto anual: ${fmt(r.neto)}\n\nhttps://calculalotuyo.es/irpf`;
     document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(waText);
 
     document.getElementById('result').classList.add('visible');
     document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
 };
 
+document.getElementById('anio').value=ANIO_POR_DEFECTO;   // desde el 1/1/2027 sale 2027 elegido
 document.getElementById('reset').onclick=function(){
     document.getElementById('calc').reset();
+    document.getElementById('anio').value=ANIO_POR_DEFECTO;
     document.getElementById('result').classList.remove('visible');
     window.scrollTo({top:0,behavior:'smooth'});
 };

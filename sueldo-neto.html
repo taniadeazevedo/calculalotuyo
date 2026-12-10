@@ -5,12 +5,12 @@
     <meta name="robots" content="max-image-preview:large">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-4853214655991551">
-    <meta name="description" content="Calcula tu sueldo neto mensual en 2026 a partir del bruto anual: IRPF con el algoritmo oficial, Seguridad Social, 12 o 14 pagas e hijos.">
-    <title>Calculadora Sueldo Neto 2026: de bruto a neto</title>
+    <meta name="description" content="Tu sueldo neto en 2026 o 2027 a partir del bruto: IRPF con el algoritmo oficial y la rebaja de 2027, Seguridad Social, 12 o 14 pagas e hijos.">
+    <title>Calculadora sueldo neto 2026 y 2027: de bruto a neto</title>
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://calculalotuyo.es/sueldo-neto">
-    <meta property="og:title" content="Calculadora Sueldo Neto 2026: de bruto a neto">
-    <meta property="og:description" content="Calcula tu sueldo neto mensual en 2026 a partir del bruto anual: IRPF con el algoritmo oficial, Seguridad Social, 12 o 14 pagas e hijos.">
+    <meta property="og:title" content="Calculadora sueldo neto 2026 y 2027: de bruto a neto">
+    <meta property="og:description" content="Tu sueldo neto en 2026 o 2027 a partir del bruto: IRPF con el algoritmo oficial y la rebaja de 2027, Seguridad Social, 12 o 14 pagas e hijos.">
     <meta property="og:site_name" content="CalculaLoTuyo">
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary_large_image">
@@ -32,6 +32,7 @@
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
+  {"@type": "Question", "name": "¿Cuánto cobraré neto en 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Con 30.000 € brutos, casi lo mismo que en 2026 (unos 3 € menos al año, porque la cotización del MEI sube del 0,15 % al 0,17 %). Con 20.000 €, unos 362 € más al año por la rebaja de la retención. Y con el salario mínimo de 2027 (18.004 €) no te retienen IRPF: unos 16.830 € netos al año, 1.202 € en cada una de las 14 pagas."}},
   {
    "@type": "Question",
    "name": "¿Por qué mi IRPF es diferente al de mi compañero?",
@@ -82,9 +83,9 @@
 {
  "@context": "https://schema.org",
  "@type": "WebApplication",
- "name": "Calculadora Sueldo Neto 2026: de bruto a neto",
+ "name": "Calculadora sueldo neto 2026 y 2027: de bruto a neto",
  "url": "https://calculalotuyo.es/sueldo-neto",
- "description": "Calcula tu sueldo neto mensual en 2026 a partir del bruto anual: IRPF con el algoritmo oficial, Seguridad Social, 12 o 14 pagas e hijos.",
+ "description": "Tu sueldo neto en 2026 o 2027 a partir del bruto: IRPF con el algoritmo oficial y la rebaja de 2027, Seguridad Social, 12 o 14 pagas e hijos.",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Cualquiera (navegador web)",
  "inLanguage": "es-ES",
@@ -170,7 +171,7 @@
         <div class="container">
             <nav class="breadcrumb" aria-label="Estás en"><a href="./">Inicio</a> <span class="breadcrumb-sep">›</span> <span aria-current="page">Sueldo neto</span></nav>
             <div class="hero-badge"><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-wallet"/></svg> Nómina 2026</div>
-            <h1>Calculadora de sueldo neto 2026<br><span class="highlight">descubre cuánto llegará a tu banco</span></h1>
+            <h1>Calculadora de sueldo neto 2026 y 2027<br><span class="highlight">descubre cuánto llegará a tu banco</span></h1>
             <p>Calcula tu sueldo neto real con IRPF actualizado y deducciones por hijos.</p>
             <p class="respuesta-corta"><span><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-zap"/></svg> Respuesta rápida</span>Con <strong>30.000 € brutos al año cobras unos 1.927 € netos al mes</strong> en 12 pagas (2026, sin hijos, contrato indefinido). Con 20.000 €, unos 1.411 €; con 40.000 €, unos 2.471 €.</p>
             <p class="hero-meta"><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-calendar"/></svg> Revisado el 15 de octubre de 2026 · <svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-pen-line"/></svg> <a href="sobre-el-proyecto">Tania de Azevedo</a> · <a href="como-calculamos">Cómo calculamos</a></p>
@@ -185,6 +186,13 @@
         <div class="form-group">
             <label class="form-label" for="bruto">Sueldo bruto al año</label>
             <input type="number" class="form-input" id="bruto" placeholder="30000" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="anio">¿De qué año?</label>
+            <select class="form-select" id="anio">
+                <option value="2026">2026</option>
+                <option value="2027">2027 (nóminas desde enero)</option>
+            </select>
         </div>
         <div class="form-group">
             <label class="form-label" for="pagas">¿Cuántas pagas al año?</label>
@@ -212,16 +220,15 @@
                 <option value="4">4 hijos</option>
             </select>
         </div>
-        
-        
-    </div>
-                    <details class="mas-opciones"><summary>Más opciones (si no las tocas, usamos lo habitual)</summary><div class="form-grid"><div class="form-group">
+        <div class="form-group">
             <label class="form-label" for="contrato">Tipo de contrato</label>
             <select class="form-select" id="contrato">
                 <option value="indefinido">Indefinido</option>
                 <option value="temporal">Temporal (menos de 1 año)</option>
             </select>
-        </div><div class="form-group">
+        </div>
+    </div>
+                    <details class="mas-opciones"><summary>Más opciones (si no las tocas, usamos lo habitual)</summary><div class="form-grid"><div class="form-group">
             <label class="form-label" for="edad">Edad</label>
             <select class="form-select" id="edad">
                 <option value="normal">Menor de 65 años</option>
@@ -341,7 +348,8 @@
     </div>
     <div class="container"><div class="ad"></div></div>
     <div class="container">
-        <section class="faq"><h2><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-circle-help"/></svg> Preguntas frecuentes</h2><div class="faq-item"><button class="faq-q">¿Por qué mi IRPF es diferente al de mi compañero?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">La retención depende de situación personal: hijos, estado civil, tipo de contrato. Dos sueldos iguales pueden tener retenciones muy diferentes.</div></div><div class="faq-item"><button class="faq-q">¿Puedo pedir que me retengan más?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Sí, puedes solicitar mayor retención para evitar sustos en la declaración de la renta.</div></div><div class="faq-item"><button class="faq-q">¿12 o 14 pagas?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">El neto anual es igual. Con 14 pagas cobras menos cada mes pero recibes 2 pagas extra.</div></div></section>
+        <section class="faq"><h2><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-circle-help"/></svg> Preguntas frecuentes</h2><div class="faq-item"><button class="faq-q"><span>¿Cuánto cobraré neto en 2027?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><p>Con <strong>30.000 € brutos, casi lo mismo que en 2026</strong> (unos 3 € menos al año, porque la cotización del MEI sube del 0,15 % al 0,17 %). Con <strong>20.000 €, unos 362 € más al año</strong> por la rebaja de la retención. Y con el salario mínimo de 2027 (18.004 €) <strong>no te retienen IRPF</strong>: unos 16.830 € netos al año, 1.202 € en cada una de las 14 pagas.</p></div></div>
+<div class="faq-item"><button class="faq-q">¿Por qué mi IRPF es diferente al de mi compañero?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">La retención depende de situación personal: hijos, estado civil, tipo de contrato. Dos sueldos iguales pueden tener retenciones muy diferentes.</div></div><div class="faq-item"><button class="faq-q">¿Puedo pedir que me retengan más?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Sí, puedes solicitar mayor retención para evitar sustos en la declaración de la renta.</div></div><div class="faq-item"><button class="faq-q">¿12 o 14 pagas?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">El neto anual es igual. Con 14 pagas cobras menos cada mes pero recibes 2 pagas extra.</div></div></section>
         <section class="related"><h2><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-smartphone"/></svg> Calculadoras relacionadas</h2><div class="related-grid"><a href="neto-a-bruto" class="related-card"><h3><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-repeat"/></svg> Neto a Bruto</h3><p>Qué bruto pedir para un neto</p></a><a href="irpf" class="related-card"><h3><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-file-text"/></svg> IRPF 2026</h3><p>Calcula tu retención por tramos</p></a><a href="pagas-extra" class="related-card"><h3><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-gift"/></svg> Pagas Extra</h3><p>Importe de tus pagas extraordinarias</p></a></div></section>
     </div>
     <section class="section"><div class="container"><article class="seo-section"><h2><svg class="ico" aria-hidden="true"><use href="/iconos.svg#i-euro"/></svg> Sueldos más buscados en neto</h2>
@@ -442,8 +450,8 @@
     </div>
 </footer>
 <script src="site.js?v=20261103a"></script>
-<script src="datos-2026.js?v=20261020b"></script>
-<script src="irpf-2026.js"></script>
+<script src="datos-2026.js?v=20261210a"></script>
+<script src="irpf-2026.js?v=20261210a"></script>
 <script>
 document.getElementById('calc').onsubmit=function(e){
     e.preventDefault();
@@ -453,7 +461,9 @@ document.getElementById('calc').onsubmit=function(e){
     if(!bruto||bruto<=0){mostrarError('Introduce tu salario bruto anual');return}
     
     // Toda la fórmula vive en irpf-2026.js (la comparte la calculadora de IRPF)
+    const anio=+document.getElementById('anio').value;
     const r=calcularRetencion({
+        anio,
         bruto,
         contrato:document.getElementById('contrato').value,
         situacion:sit==='monoparental'?1:sit==='casado1'?2:3,   // situación a efectos de retención
@@ -471,10 +481,10 @@ document.getElementById('calc').onsubmit=function(e){
         const normal=paga-r.ss/12-paga*r.tipo/100;        // nómina normal: sueldo − Seguridad Social − IRPF
         const extra=paga-paga*r.tipo/100;                 // paga extra: solo IRPF
         document.getElementById('total').textContent=fmt(netoMes)+'/paga';
-        document.getElementById('resultSub').textContent='Cada mes ≈ '+fmt(normal)+' y 2 pagas extra de ≈ '+fmt(extra)+' · neto anual: '+fmt(r.neto);
+        document.getElementById('resultSub').textContent='En '+anio+': cada mes ≈ '+fmt(normal)+' y 2 pagas extra de ≈ '+fmt(extra)+' · neto anual: '+fmt(r.neto);
     }else{
         document.getElementById('total').textContent=fmt(netoMes)+'/mes';
-        document.getElementById('resultSub').textContent='Neto anual: '+fmt(r.neto)+' en 12 pagas';
+        document.getElementById('resultSub').textContent='En '+anio+': neto anual de '+fmt(r.neto)+' en 12 pagas';
     }
     document.getElementById('details').innerHTML=
         '<div class="result-item"><p class="result-item-label">Bruto anual</p><p class="result-item-value">'+fmt(bruto)+'</p></div>'+
@@ -484,6 +494,8 @@ document.getElementById('calc').onsubmit=function(e){
     let nota='';
     if(r.exento&&!r.minimoTemporal)nota='<div class="fiscal-row"><span>Por debajo de '+fmt(r.limite)+' no se retiene IRPF</span><span></span></div>';
     if(r.minimoTemporal)nota='<div class="fiscal-row"><span>Retención mínima del 2 % por contrato inferior a un año</span><span></span></div>';
+    if(r.minoracion>0)nota+='<div class="fiscal-row"><span>Incluye la rebaja de la retención de 2027 para sueldos de menos de 23.171,89 € ('+fmt(r.minoracion)+' menos al año)</span><span></span></div>';
+    if(anio===2027&&bruto>DATOS_2027.cotizacion.baseMaximaMes*12)nota+='<div class="fiscal-row"><span>La base máxima de cotización de 2027 es una estimación hasta que se publique la Orden de cotización</span><span></span></div>';
     document.getElementById('fiscalContent').innerHTML=
         '<div class="fiscal-row"><span>Salario bruto</span><span>'+fmt(bruto)+'</span></div>'+
         '<div class="fiscal-row"><span>(-) Seguridad Social ('+pct(r.tipoSS*100)+')</span><span>-'+fmt(r.ss)+'</span></div>'+
@@ -491,9 +503,10 @@ document.getElementById('calc').onsubmit=function(e){
         '<div class="fiscal-row highlight"><span>Neto anual</span><span>'+fmt(r.neto)+'</span></div>'+
         '<div class="fiscal-row"><span>Coste empresa (aprox.)</span><span>'+fmt(r.costeEmpresa)+'</span></div>';
     document.getElementById('result').classList.add('visible');
-    document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Mi sueldo neto: '+fmt(netoMes)+'/mes\nhttps://calculalotuyo.es/sueldo-neto');
+    document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Mi sueldo neto en '+anio+': '+fmt(netoMes)+'/mes\nhttps://calculalotuyo.es/sueldo-neto');
 };
-document.getElementById('reset').onclick=function(){document.getElementById('calc').reset();document.getElementById('result').classList.remove('visible')};
+document.getElementById('reset').onclick=function(){document.getElementById('calc').reset();document.getElementById('anio').value=ANIO_POR_DEFECTO;document.getElementById('result').classList.remove('visible')};
+document.getElementById('anio').value=ANIO_POR_DEFECTO;   // desde el 1/1/2027 sale 2027 elegido
 </script>
 </body>
 </html>

@@ -55,7 +55,7 @@ f = os.path.join(RAIZ, 'irpf.html'); s = open(f, encoding='utf-8').read()
 t30 = D['30000']['base']['tipo']
 s = cabecera(s, 'Calculadora IRPF 2026: calcula la retención de tu nómina',
     f'Calcula qué IRPF te corresponde en 2026 con el mismo algoritmo que Hacienda. Con 30.000 € brutos, un {pc(t30)}. Tabla de retención por sueldo e hijos.',
-    '<h1>Calculadora de IRPF 2026<br><span class="highlight">¿qué retención te corresponde?</span></h1>')
+    '<h1>Calculadora de IRPF 2026 y 2027<br><span class="highlight">¿qué retención te corresponde?</span></h1>')
 tc = lambda b, k: pc(D[str(b)][k]["tipo"])                          # tipo de retención de un sueldo y un caso
 filas = ''.join(f'<tr><td>{e(b)} €{" (SMI)" if b == SMI else ""}</td><td><strong>{tc(b, "base")}</strong></td><td>{tc(b, "hijo1")}</td><td>{tc(b, "hijos2")}</td><td>{tc(b, "hijos3")}</td><td>{tc(b, "mono1")}</td><td>{e(D[str(b)]["base"]["irpf"] / 12)} €</td></tr>' for b in SUELDOS)
 # Tres casos reales (mismo motor que la calculadora): quién, sueldo, caso del motor y explicación

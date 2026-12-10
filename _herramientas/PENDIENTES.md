@@ -213,3 +213,11 @@
 - [x] (10/12) 52 calendarios de ciudades con `<meta name="googlebot" content="noindex, follow">` y fuera del sitemap (`calendario/solo-bing.py`); siguen en Bing con anuncios y firma. Sitemap 167 → 115 URLs.
 - [ ] 🤖 ~10/1/2027: ¿suben las páginas indexadas o las impresiones diarias en Google? Si no, valorar más poda (modelos casi iguales, artículos cortos).
 - [ ] 👩 Entrar en Bing Webmaster para poder revisar qué páginas traen visitas.
+
+## Sueldo neto e IRPF con 2027 (10/12/2026)
+- [x] Selector «¿De qué año?» en sueldo-neto e irpf. Desde el 1/1/2027 sale 2027 elegido solo (`ANIO_POR_DEFECTO` en datos-2026.js).
+- Cifras 2027 en `DATOS_2027` (datos-2026.js), comprobadas en el BOE: SMI 18.004 €; rebaja de la retención de hasta 1.033,58 € (RDL 38/2026, art. 85.3 RIRPF); MEI 0,17 %; solidaridad 0,23/0,25/0,29 %.
+- [ ] 🤖 ~15/12: IPC definitivo de noviembre. Si la subida de pensiones no es 3,5 %, cambiar el 1.047 de la base máxima estimada.
+- [ ] 🤖 Finales de diciembre o enero: comprobar con el algoritmo de retenciones 2027 de la Agencia Tributaria (1) el orden rebaja → tope del 43 % y (2) si los temporales con cuota 0 tras la rebaja llevan el 2 % mínimo (ahora NO).
+- [ ] 🤖 Orden de cotización 2027: base máxima real (`baseMaximaMes`, quitar `baseMaximaProvisional`).
+- [ ] 🤖 1/1/2027: las pruebas mostrarán ⚠️ en sueldo-neto e irpf (pasan a calcular 2027): revisar y `node _herramientas/pruebas/pruebas.js --foto`. Pasar también neto-a-bruto, coste-trabajador, sueldo-por-horas y reducción de jornada a 2027.
