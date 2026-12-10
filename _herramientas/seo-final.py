@@ -34,8 +34,9 @@ for f in glob.glob('*.html'):
         s = re.sub(r'(\n(\s*)<link rel="icon" type="image/png" sizes="32x32" href="(/?)favicon-32\.png[^"]*">)',
                    lambda m: m.group(1) + f'\n{m.group(2)}<link rel="icon" type="image/png" sizes="48x48" href="{m.group(3)}favicon-48.png">\n{m.group(2)}<link rel="icon" type="image/png" sizes="96x96" href="{m.group(3)}favicon-96.png">\n{m.group(2)}<link rel="icon" href="{m.group(3)}favicon.ico" sizes="any">', s, count=1)
     s = re.sub(r'(favicon\.svg|favicon-32\.png|favicon-48\.png|favicon-96\.png|favicon\.ico|apple-touch-icon\.png)(?:\?v=\d+)?"', rf'\1?v={VERSION_OG}"', s)   # el logo de la pestaña, del móvil y de la cabecera: que no se quede el antiguo guardado
+    fuera = re.search(r'name="robots" content="[^"]*noindex', s)   # noindex para todos (el de solo Google no cuenta: esas páginas siguen en Bing)
     # Autora con nombre (28/10/2026, aprobado por Tania): firma visible y, para Google, una persona en vez de una organización
-    if 'noindex' not in s:
+    if not fuera:
         s = s.replace('Por <a href="sobre-el-proyecto">CalculaLoTuyo</a>', 'Por <a href="sobre-el-proyecto">Tania de Azevedo</a>')            # guías
         s = re.sub(r'(<p class="hero-meta">.*?<a href="sobre-el-proyecto">)CalculaLoTuyo(</a>)', r'\1Tania de Azevedo\2', s, count=1, flags=re.S)   # «Revisado el… · ✍️»
         s = s.replace('<strong><a href="sobre-el-proyecto">CalculaLoTuyo</a></strong><br>Publicado', '<strong><a href="sobre-el-proyecto">Tania de Azevedo</a></strong><br>Publicado')   # artículos
@@ -46,7 +47,7 @@ for f in glob.glob('*.html'):
     EN_CABECERA = True
     ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4853214655991551" crossorigin="anonymous"></script>'
     s = re.sub(r'\n\s*<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-\d+" crossorigin="anonymous"></script>', '', s)
-    if EN_CABECERA and 'noindex' not in s and '</head>' in s:
+    if EN_CABECERA and not fuera and '</head>' in s:
         s = s.replace('</head>', '    ' + ADS + '\n</head>', 1)
     if 'name="robots"' not in s:                       # imágenes grandes en Google Discover y en las búsquedas
         s = s.replace('<meta name="viewport"', '<meta name="robots" content="max-image-preview:large">\n    <meta name="viewport"', 1)

@@ -206,3 +206,10 @@
 - 01/12: plantilla-nomina con el modelo oficial (modelos/gen-nomina-oficial.py: Excel con fórmulas y PDF) y tope de base en el Excel antiguo.
   Partía de 47 impresiones y 5 clics en Bing. En enero: cambiar TIPOS y BASE_MAX, y el tope del Excel sencillo (gen-modelos.py).
 - 01/12: factura (3 versiones), registro de jornada (2027 y tiempo parcial; corregido el turno de noche) y vacaciones (3 cartas). Excel con modelos/gen-plantillas-extra.py (cada año: ANO). Sin datos previos en Bing.
+
+## Google: caída del 25/10 y calendarios solo para Bing (10/12/2026)
+- Search Console: de ~300 impresiones al día hasta el 24/10 a 0–2 desde el 25/10 (justo tras publicar unas 150 páginas de plantilla). Sin acción manual. 17 indexadas, 122 «rastreada sin indexar».
+- Las 633 impresiones de la calculadora de IRPF (posición ~55) son todas de antes del 25/10.
+- [x] (10/12) 52 calendarios de ciudades con `<meta name="googlebot" content="noindex, follow">` y fuera del sitemap (`calendario/solo-bing.py`); siguen en Bing con anuncios y firma. Sitemap 167 → 115 URLs.
+- [ ] 🤖 ~10/1/2027: ¿suben las páginas indexadas o las impresiones diarias en Google? Si no, valorar más poda (modelos casi iguales, artículos cortos).
+- [ ] 👩 Entrar en Bing Webmaster para poder revisar qué páginas traen visitas.
