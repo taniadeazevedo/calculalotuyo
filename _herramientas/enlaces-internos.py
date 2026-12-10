@@ -30,9 +30,9 @@ TAMBIEN = {
     'coste-trabajador': [('sueldo-por-horas', 'Sueldo por horas'), ('sueldo-neto', 'Sueldo neto'), ('calculadora-iva', 'Calculadora de IVA')],
     'subida-alquiler': [('consumo-radiador-electrico', 'Cuánto te cuesta la calefacción con un radiador'), ('deduccion-alquiler-renta', 'Deducción del alquiler en la renta'), ('ipc-actual', 'IPC actual')],
     'paro': [('iprem-2026', 'IPREM 2026: 600 € al mes'), ('tabla-paro-2026', 'Tabla del paro 2026'), ('paro-maximo-minimo-2026', 'Paro máximo y mínimo 2026')],
-    'vacaciones': [('puente-diciembre-2026', 'Puente de diciembre 2026: ¿es festivo el 7?'), ('puentes-2027', 'Los mejores puentes de 2027')],
-    'dias-laborables': [('puente-diciembre-2026', 'Puente de diciembre 2026: ¿es festivo el 7?'), ('calendario-laboral-2027', 'Calendario laboral 2027')],
-    'calendario-laboral-2027': [('puente-diciembre-2026', 'Puente de diciembre 2026: dónde es festivo el lunes 7'), ('puentes-2027', 'Los mejores puentes de 2027')],
+    'vacaciones': [('festivos-2027', 'Festivos de 2027 en España'), ('puentes-2027', 'Los mejores puentes de 2027')],
+    'dias-laborables': [('festivos-2027', 'Festivos de 2027 en España'), ('calendario-laboral-2027', 'Calendario laboral 2027')],
+    'calendario-laboral-2027': [('festivos-2027', 'Festivos de 2027 en España'), ('puentes-2027', 'Los mejores puentes de 2027')],
     'sueldo-neto': [('sueldo-por-horas', 'Tu sueldo por horas'), ('coste-trabajador', 'Lo que le cuestas a tu empresa'), ('subida-ipc', 'Cuánto debería subir tu sueldo con el IPC'), ('sueldo-funcionario-2026', 'Sueldo de un funcionario 2026'), ('reduccion-jornada', 'Reducción de jornada: cuánto cobras')],
     'finiquito': [('tabla-indemnizacion-despido', 'Tabla de indemnización por despido'), ('indemnizacion-despido-7-anos', 'Despido con 7 años'), ('indemnizacion-despido-10-anos', 'Despido con 10 años')],
 }

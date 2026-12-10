@@ -128,7 +128,7 @@
 - [ ] 🤖 Cada mes (a mediados): IRAV nuevo del INE en `alquiler/gen-alquiler.py` (IRAV, PUBLICADO_IRAV, SIGUIENTE_IRAV) e IPC en su lista. Si el Congreso NO convalida el RDL 29/2026, quitar el tope del 2 % de la calculadora del alquiler y de `respuestas.py`.
 - [ ] 👩 **AdSense (5.º rechazo, 05/11/2026):** NO reenviar hasta el 5–10/12/2026. Hasta entonces, ninguna página nueva; solo mejorar las que tienen visitas. Hecho para la revisión: 35 calendarios de ciudades con noindex (`calendario/noindex-ciudades.py`) y 36 páginas de traslado cambiadas por 301 (`_redirects`, lo escribe `consolidar.py`). Cuando aprueben: quitar `noindex-ciudades.py` de regenerar.sh.
 - [ ] 👩🤖 Hacia el 20/12/2026: ¿tiene impresiones `consumo-radiador-electrico` en Search Console? Si sí, seguir con la familia «Hogar» (lavadora, aire acondicionado, coche eléctrico); si no, dejarla. Revisar también coste-trabajador, sueldo-por-horas y calculadora-iva.
-- [ ] 🤖 9/12/2026: quitar el puente de diciembre de los enlaces de `enlaces-internos.py` (ya habrá pasado).
+- [x] (10/12) 🤖 9/12/2026: quitado (sustituido por festivos-2027) el puente de diciembre de los enlaces de `enlaces-internos.py` (ya habrá pasado).
 - [x] **Mudanza a Netlify (hecha el 04/11/2026):** web en Netlify (proyecto calculalotuyo), DNS en Strato: A 75.2.60.5, CNAME www → calculalotuyo.netlify.app, sin AAAA. GitHub Pages desactivado. Cada push a main publica solo.
 
 ## Revisión «como Google» antes de volver a pedir AdSense (5/11/2026)
