@@ -221,3 +221,7 @@
 - [ ] 🤖 Finales de diciembre o enero: comprobar con el algoritmo de retenciones 2027 de la Agencia Tributaria (1) el orden rebaja → tope del 43 % y (2) si los temporales con cuota 0 tras la rebaja llevan el 2 % mínimo (ahora NO).
 - [ ] 🤖 Orden de cotización 2027: base máxima real (`baseMaximaMes`, quitar `baseMaximaProvisional`).
 - [ ] 🤖 1/1/2027: las pruebas mostrarán ⚠️ en sueldo-neto e irpf (pasan a calcular 2027): revisar y `node _herramientas/pruebas/pruebas.js --foto`. Pasar también neto-a-bruto, coste-trabajador, sueldo-por-horas y reducción de jornada a 2027.
+
+## Bing (10/12/2026, datos hasta el 8/12): 109 clics y 4.000 apariciones; de 2–3 clics al día a 10–14 desde el 1/12
+- Carta de baja voluntaria: 67 clics (posición 4). Plantilla de nómina: 13. Calendarios de ciudades (Oviedo, A Coruña, Gijón, Valencia, Vigo…): sí traen visitas.
+- Títulos cambiados por CTR bajo: iprem-2026 (590 apariciones, 2 clics) y subida-pensiones-2027 (274, 5 clics). [ ] Revisar ~24/12.

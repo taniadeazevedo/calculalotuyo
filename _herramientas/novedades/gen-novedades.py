@@ -181,7 +181,7 @@ ARTICULOS = [
   kw='festivos 2027, calendario laboral 2027, festivos nacionales 2027, puentes 2027, semana santa 2027'),
  dict(slug='subida-pensiones-2027', fecha='2026-10-22', actualizado='2026-11-30',   # «Última hora»: cambiar fecha y texto con cada dato nuevo del INE
   tema='Pensiones',
-  titulo=f'Subida de las pensiones 2027 con el IPC: un {pc(CENTRAL)} y tabla',   # con la cifra y «tabla»: así se busca (Search Console, 05/11/2026)
+  titulo=f'Tabla de subida de pensiones 2027: un {pc(CENTRAL)} con el IPC',   # Bing 10/12/2026: «tabla de aumento de pensiones 2027»,   # con la cifra y «tabla»: así se busca (Search Console, 05/11/2026)
   desc=f'Las pensiones contributivas subirán un {pc(CENTRAL)} en enero de 2027, según lo anunciado: con 1.200 € al mes, {e(1200 * CENTRAL / 100, 0)} € más. Tabla de pensiones 2027, mínimas y máxima.',
   h1='¿Cuánto subirán las pensiones en 2027?', sub=f'Un {pc(CENTRAL)}, con el IPC de noviembre',
   img=['Pensiones 2027', f'subirán un {pc(CENTRAL)}'],

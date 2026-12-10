@@ -27,8 +27,8 @@ TITULOS = {
              'Calculadora de IRPF 2026 y 2027 con el algoritmo de Hacienda. Con 30.000 € brutos, un 16,42 %. En 2027, con el salario mínimo ya no te retienen nada.'),
     'sueldo-neto': ('Calculadora sueldo neto 2026 y 2027: de bruto a neto',
                     'Tu sueldo neto en 2026 o 2027 a partir del bruto: IRPF con el algoritmo oficial y la rebaja de 2027, Seguridad Social, 12 o 14 pagas e hijos.'),
-    'iprem-2026': ('IPREM 2026: 600 € al mes, 8.400 € al año y para qué sirve',   # posición 24 en Google (04/11/2026): con las cifras que se buscan
-                   'IPREM 2026: 600 € al mes, 20 € al día y 7.200 € al año (8.400 € con pagas extra). Para qué se usa: paro, subsidios, justicia gratuita y ayudas.'),
+    'iprem-2026': ('IPREM 2026 y 2027: 600 € al mes, tabla y para qué sirve',   # Bing 10/12/2026: 590 apariciones en posición 6 y solo 2 clics
+                   'El IPREM está en 600 € al mes: 20 € al día, 7.200 € al año y 8.400 € con pagas extra. Qué pasa en 2027 y para qué sirve: paro, subsidios y ayudas.'),
     'guia-despido-disciplinario': ('Despido disciplinario 2026: ¿tiene paro? Causas y plazos',   # Trends 05/11/2026: «despido disciplinario tiene paro» +300 %
                                    'Sí, el despido disciplinario da derecho a paro si has cotizado 360 días. Causas, carta, audiencia previa, 20 días para reclamar y si hay indemnización.'),
     'vacaciones': ('Calculadora de vacaciones 2026: días que te corresponden',
