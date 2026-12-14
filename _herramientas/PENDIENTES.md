@@ -225,3 +225,5 @@
 ## Bing (10/12/2026, datos hasta el 8/12): 109 clics y 4.000 apariciones; de 2–3 clics al día a 10–14 desde el 1/12
 - Carta de baja voluntaria: 67 clics (posición 4). Plantilla de nómina: 13. Calendarios de ciudades (Oviedo, A Coruña, Gijón, Valencia, Vigo…): sí traen visitas.
 - Títulos cambiados por CTR bajo: iprem-2026 (590 apariciones, 2 clics) y subida-pensiones-2027 (274, 5 clics). [ ] Revisar ~24/12.
+- [x] (14/12) Sueldo neto e IRPF: 2027 marcado como «provisional» (selector, desglose, descripción y pregunta).
+- [ ] 🤖 Cuando se compruebe con el algoritmo 2027 de la Agencia Tributaria y la Orden de cotización: quitar «provisional» de irpf.html, sueldo-neto.html y titulos.py.
