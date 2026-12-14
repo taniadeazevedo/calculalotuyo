@@ -227,3 +227,7 @@
 - Títulos cambiados por CTR bajo: iprem-2026 (590 apariciones, 2 clics) y subida-pensiones-2027 (274, 5 clics). [ ] Revisar ~24/12.
 - [x] (14/12) Sueldo neto e IRPF: 2027 marcado como «provisional» (selector, desglose, descripción y pregunta).
 - [ ] 🤖 Cuando se compruebe con el algoritmo 2027 de la Agencia Tributaria y la Orden de cotización: quitar «provisional» de irpf.html, sueldo-neto.html y titulos.py.
+
+## BOE, revisión del 14/12/2026
+- Sin convalidar todavía: RDL 42/2026 (permisos) y RDL 43/2026 (autónomos y Verifactu; la prensa lo llama «prórroga del impuesto a la banca»). La Diputación Permanente los vota el 22/12 (prensa, 14/12), junto con el decreto de pensiones que el Consejo de Ministros prevé aprobar el 15/12.
+- [ ] 🤖 22-23/12: mirar el resultado. Si se convalidan, quitar «pendiente de convalidar» (guia-permisos, guia-nacimiento, facturas, guia-autonomos, modelo-permiso-retribuido, modelo-solicitud-reduccion-jornada, que-hacer-si-voy-a-tener-un-hijo, elecciones-29n). Si se rechazan, volver a las reglas anteriores en esas mismas páginas.
