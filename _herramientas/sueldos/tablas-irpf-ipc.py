@@ -100,9 +100,9 @@ ipc_txt = f'{IPC:g}'.replace('.', ',') + ' %'                       # «2,9 %»
 factor = f'{1 + IPC / 100:.3f}'.replace('.', ',')                   # «1,029»
 # Último IPC mensual publicado por el INE: es lo que busca la gente ahora («IPC actual»). Cambiarlo cada mes
 # (el adelantado sale a final de mes y el definitivo a mediados del siguiente). Ojo: también en novedades/gen-novedades.py (IPC).
-MES_ULTIMO, IPC_ULTIMO, NOTA_ULTIMO = 'noviembre de 2026', 4.1, 'dato adelantado del INE del 27 de noviembre de 2026'
+MES_ULTIMO, IPC_ULTIMO, NOTA_ULTIMO = 'noviembre de 2026', 4.0, 'dato definitivo del INE del 15 de diciembre de 2026'
 ya = lambda b: b * (1 + IPC_ULTIMO / 100)                            # sueldo si sube lo que el último IPC
-ult_txt = f'{IPC_ULTIMO:g}'.replace('.', ',') + ' %'                # «4,9 %»
+ult_txt = f'{IPC_ULTIMO:.1f}'.replace('.', ',') + ' %'              # «4,0 %» (siempre con un decimal)
 s = cabecera(s, f'Subida salarial IPC: calcula tu nómina (IPC actual {ult_txt})',
     f'Calcula cuánto debe subir tu sueldo con el IPC: con el {ult_txt} de {MES_ULTIMO.split(" de ")[0]}, 28.000 € pasan a {e(ya(28000))} €; con el {ipc_txt} de {ANIO_IPC}, a {e(nuevo(28000))} €. Tabla por sueldo.',
     f'<h1>Calcula la subida del IPC en tu nómina<br><span class="highlight">¿cuánto debería subir tu sueldo en {ANIO_IPC + 1}?</span></h1>')

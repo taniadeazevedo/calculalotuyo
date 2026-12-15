@@ -194,6 +194,10 @@
   RDL 29, 37 y 38/2026 convalidados; permisos (RDL 42/2026) y Verifactu (RDL 43/2026) PENDIENTES DE CONVALIDAR: revisar el BOE cada semana y,
   si se rechazan, deshacer guia-permisos, modelo-permiso-retribuido, guia-nacimiento, que-hacer-si-voy-a-tener-un-hijo, facturas y guia-autonomos.
 - ~15/12: IPC definitivo. 23/12: se constituyen las Cortes. Enero: pensiones en el BOE.
+- HECHO 15/12 (tarea automática, EN LOCAL, sin publicar): IPC definitivo de noviembre 4,0 % (adelantado 4,1 %; subyacente 2,6 %).
+  Media dic–nov 3,517 % → pensiones siguen en 3,5 % (SUBIDA y datos-2026.js sin tocar). IRAV de noviembre 2,32 %.
+  Cambian: ipc-actual, subida-pensiones-2027, elecciones-29n, subida-ipc, subida-alquiler, novedades, llms.txt, feed, sitemap, buscar.json.
+  Falta: su OK para push + IndexNow.
 - 1/1/2027: cambiar el motor de retenciones (art. 85.3 RIRPF, minoración de hasta 1.033,58 €, RDL 38/2026) y el SMI.
 - HECHO 01/12: RDL 39/2026 leído (salvo auditorías, registro y contratos públicos) y llevado a guia-contratos y modelos.
 - HECHO 01/12: modelo-plantilla-nomina.

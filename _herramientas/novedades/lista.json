@@ -28,7 +28,7 @@
   "titulo": "Tabla de subida de pensiones 2027: un 3,5 % con el IPC",
   "desc": "Las pensiones contributivas subirán un 3,5 % en enero de 2027, según lo anunciado: con 1.200 € al mes, 42 € más. Tabla de pensiones 2027, mínimas y máxima.",
   "fecha": "2026-10-22",
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-15",
   "tema": "Pensiones"
  },
  {
@@ -41,10 +41,10 @@
  },
  {
   "slug": "ipc-actual",
-  "titulo": "IPC de noviembre 2026: 4,1 % (dato del INE)",
-  "desc": "El IPC de noviembre de 2026 es del 4,1 % (adelantado del INE). Qué significa para tu sueldo, los convenios y las pensiones.",
+  "titulo": "IPC de noviembre 2026: 4,0 % (dato del INE)",
+  "desc": "El IPC de noviembre de 2026 es del 4,0 % (definitivo del INE). Qué significa para tu sueldo, los convenios y las pensiones.",
   "fecha": "2026-10-22",
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-15",
   "tema": "Sueldo"
  }
 ]

@@ -17,12 +17,12 @@ from plantilla import pagina, e, AD, REVISADO, RAIZ
 IRAV = {'2025-01': 2.19, '2025-02': 2.08, '2025-03': 1.98, '2025-04': 2.09, '2025-05': 1.99, '2025-06': 2.10, '2025-07': 2.15,
         '2025-08': 2.19, '2025-09': 2.22, '2025-10': 2.25, '2025-11': 2.29, '2025-12': 2.32,
         '2026-01': 2.14, '2026-02': 2.16, '2026-03': 2.47, '2026-04': 2.40, '2026-05': 2.48, '2026-06': 2.44, '2026-07': 2.49,
-        '2026-08': 2.47, '2026-09': 2.54, '2026-10': 2.57}
-# IPC general: variación anual (%), INE (octubre de 2026: dato adelantado)
+        '2026-08': 2.47, '2026-09': 2.54, '2026-10': 2.57, '2026-11': 2.32}   # noviembre: INE, 15/12/2026
+# IPC general: variación anual (%), INE (noviembre de 2026: dato definitivo del 15/12/2026)
 IPC = {'2025-10': 3.1, '2025-11': 3.0, '2025-12': 2.9, '2026-01': 2.3, '2026-02': 2.3, '2026-03': 3.4, '2026-04': 3.2, '2026-05': 3.2,
-       '2026-06': 3.2, '2026-07': 3.6, '2026-08': 4.3, '2026-09': 4.9, '2026-10': 4.9, '2026-11': 4.1}
-PUBLICADO_IRAV = 'noviembre de 2026'          # fecha en que el INE publicó el último IRAV
-SIGUIENTE_IRAV = 'mediados de diciembre de 2026'  # cuándo sale el siguiente
+       '2026-06': 3.2, '2026-07': 3.6, '2026-08': 4.3, '2026-09': 4.9, '2026-10': 4.9, '2026-11': 4.0}
+PUBLICADO_IRAV = 'diciembre de 2026'          # fecha en que el INE publicó el último IRAV
+SIGUIENTE_IRAV = 'mediados de enero de 2027'  # cuándo sale el siguiente
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 nombre_mes = lambda k: f'{MESES[int(k[5:]) - 1]} de {k[:4]}'               # «2026-09» → «septiembre de 2026»
 pc = lambda x: f'{x:.2f}'.replace('.', ',') + ' %'
@@ -142,7 +142,7 @@ document.getElementById('reset').onclick=function(){{document.getElementById('ca
 faqs = [
     ('¿Cuánto me pueden subir el alquiler en 2026?', f'Si el año de contrato se cumple <strong>desde el 8 de octubre de 2026</strong>, como mucho un <strong>2 %</strong>, salvo que pactéis otra cosa (Real Decreto-ley 29/2026). Antes de esa fecha, lo que diga tu contrato, con el IRAV como límite en los firmados desde el 26/05/2023.'),
     ('¿Cuál es el último IRAV?', f'El de <strong>{nombre_mes(ULTIMO)}: {pc(U)}</strong>, publicado por el INE en {PUBLICADO_IRAV}. El siguiente sale a {SIGUIENTE_IRAV}.'),
-    ('¿Me pueden subir el alquiler con el IPC?', f'Solo si lo dice tu contrato, y con límites: hasta el 31/12/2027, como mucho un 2 % (si no pactáis otra cosa). El IPC de noviembre de 2026 es del 4,1 %, así que se aplicaría el 2 %.'),
+    ('¿Me pueden subir el alquiler con el IPC?', f'Solo si lo dice tu contrato, y con límites: hasta el 31/12/2027, como mucho un 2 % (si no pactáis otra cosa). El IPC de noviembre de 2026 es del 4,0 %, así que se aplicaría el 2 %.'),
     ('¿Qué pasa si mi contrato no dice nada de la subida?', 'Que <strong>no te pueden subir la renta</strong> durante el contrato: la actualización solo se aplica si está pactada (art. 18 de la Ley de Arrendamientos Urbanos).'),
     ('¿Qué es el IRAV?', 'El <strong>Índice de Referencia para la Actualización de Arrendamientos de Vivienda</strong>. Lo calcula el INE desde 2025 para que las subidas del alquiler no sigan al IPC cuando la inflación se dispara.'),
 ]
@@ -157,6 +157,6 @@ pagina('subida-alquiler', 'Calculadora subida alquiler 2026: IPC, IRAV y tope de
 # Sitemap: si falta, se añade (sitemap.py pone luego la fecha buena)
 _sm = os.path.join(RAIZ, 'sitemap.xml'); _s = open(_sm, encoding='utf-8').read()
 if '/subida-alquiler<' not in _s:
-    _s = _s.replace('</urlset>', '    <url><loc>https://calculalotuyo.es/subida-alquiler</loc><lastmod>2026-11-05</lastmod><priority>0.9</priority></url>\n</urlset>')
+    _s = _s.replace('</urlset>', '    <url><loc>https://calculalotuyo.es/subida-alquiler</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>\n</urlset>')
     open(_sm, 'w', encoding='utf-8').write(_s)
 print(f'subida-alquiler · último IRAV {ULTIMO}: {pc(U)}')
