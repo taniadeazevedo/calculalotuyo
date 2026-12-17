@@ -62,7 +62,50 @@ COMUNES = [d for d in sorted({d for v in FEST.values() for d in v}) if all(d in 
 quien = lambda d: [k for k, v in FEST.items() if d in v]
 NOMBRE = lambda d: next(v[d] for v in FEST.values() if d in v)
 
+# Pensiones mínimas 2027, euros al año: Real Decreto-ley 46/2026 (BOE-A-2026-26373), anexo I
+MIN_JUB = [('Sin cónyuge (vives solo)', (14266.00, 13347.60)),             # con 65 años, menor de 65 años
+           ('Con cónyuge a cargo', (20088.60, 20088.60)),
+           ('Con cónyuge no a cargo', (13542.20, 12615.40))]
+MIN_OTRAS = [('Viudedad con cargas familiares', 20088.60), ('Viudedad con 65 años o discapacidad del 65 %', 14266.00),
+             ('Viudedad entre 60 y 64 años', 13347.60), ('Viudedad con menos de 60 años', 10810.80),
+             ('Orfandad, por beneficiario', 4366.60)]
+
 ARTICULOS = [
+ dict(slug='pensiones-minimas-2027', fecha='2026-12-17', actualizado='2026-12-17', tema='Pensiones',   # RDL 46/2026 (BOE del 16/12/2026)
+  titulo='Pensiones mínimas 2027: tabla oficial del BOE',
+  desc='El BOE publica las pensiones mínimas de 2027: 1.019 € al mes la de jubilación sin cónyuge y 717,50 € la no contributiva. Tabla completa, máxima y subida del 3,5 %.',
+  h1='Pensiones mínimas 2027: la tabla oficial', sub='Lo que publica el BOE del 16 de diciembre',
+  img=['Pensiones mínimas 2027', 'la tabla oficial del BOE'],
+  resumen=['El <strong>Real Decreto-ley 46/2026</strong> (BOE del 16 de diciembre) fija las pensiones de 2027: las contributivas suben un <strong>3,5 %</strong> desde el 1 de enero.',
+           f'La <strong>mínima de jubilación</strong> (65 años, sin cónyuge) queda en <strong>{e(14266 / 14, 2)} € al mes</strong> y la <strong>no contributiva</strong> en <strong>{e(10045 / 14, 2)} €</strong> (14 pagas).',
+           'La <strong>pensión máxima</strong> de 2027 es de <strong>3.481 € al mes</strong>. Está en vigor, pero el Congreso tiene que convalidarlo.'],
+  calculadoras=[('jubilacion', '🌅 Calcula tu jubilación'), ('obligado-a-declarar-renta', '🧾 Con pensión, ¿tienes que hacer la renta?')],
+  cuerpo=lambda: f'''
+<h2>📌 Qué ha pasado</h2>
+<p>El 16 de diciembre de 2026 el BOE publicó el {boe("BOE-A-2026-26373", "Real Decreto-ley 46/2026, de 15 de diciembre")}, para la revalorización de las pensiones. Confirma la subida del <strong>3,5 %</strong> de las pensiones contributivas, que sale de la media del IPC de diciembre de 2025 a noviembre de 2026 (lo explicamos en <a href="subida-pensiones-2027">cuánto subirán las pensiones en 2027</a>), y fija las cuantías mínimas.</p>
+<h2>📋 Pensiones mínimas de jubilación 2027</h2>
+<p>Al mes, en 14 pagas:</p>
+<div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Tu situación</th><th>Con 65 años</th><th>Menor de 65</th></tr></thead><tbody>{''.join(f'<tr><td>{t}</td>' + ''.join(f'<td><strong>{e(v / 14, 2)} €</strong></td>' for v in fila) + '</tr>' for t, fila in MIN_JUB)}</tbody></table></div>
+<p class="nota-corta">«Sin cónyuge» es quien vive solo o sin pareja (unidad económica unipersonal). «Cónyuge a cargo» es la pareja que no tiene ingresos o los tiene por debajo del límite de la ley. Si la jubilación procede de una gran incapacidad, la mínima con 65 años sube a {e(21399 / 14, 2)} € sin cónyuge y {e(30128 / 14, 2)} € con cónyuge a cargo.</p>
+<h2>👨‍👩‍👧 Viudedad y orfandad</h2>
+<div class="tabla-wrap"><table class="tabla-festivos tabla-corta"><thead><tr><th>Pensión mínima</th><th>Al mes</th></tr></thead><tbody>{''.join(f'<tr><td>{t}</td><td><strong>{e(v / 14, 2)} €</strong></td></tr>' for t, v in MIN_OTRAS)}</tbody></table></div>
+<h2>🤝 Pensión no contributiva 2027</h2>
+<p>Las pensiones <strong>no contributivas</strong> de jubilación e invalidez (para quien no cotizó lo suficiente) serán de <strong>{e(10045, 2)} € al año</strong>: <strong>{e(10045 / 14, 2)} € al mes</strong> en 14 pagas.</p>
+<h2>📈 Pensión máxima y otras cifras</h2>
+<ul>
+<li><strong>Pensión máxima</strong> de las pensiones que empiecen en 2027: <strong>3.481 € al mes</strong> (48.734 € al año).</li>
+<li><strong>Complemento por brecha de género</strong> (por hijo): <strong>38,20 € al mes</strong>.</li>
+<li><strong>Límite de ingresos</strong> para cobrar el complemento a mínimos: <strong>9.773 € al año</strong> sin cónyuge a cargo y <strong>11.399 €</strong> con cónyuge a cargo.</li>
+<li><strong>Tarifa plana</strong> de los nuevos autónomos: sigue en <strong>80 € al mes</strong>.</li>
+</ul>
+<h2>⏳ Qué falta</h2>
+<p>El decreto ya está <strong>en vigor</strong>, con efectos desde el 1 de enero de 2027, pero el Congreso tiene que <strong>convalidarlo</strong> en un plazo de 30 días hábiles. Está previsto que la Diputación Permanente lo vote el 22 de diciembre (lo contamos en <a href="elecciones-29n-pensiones-smi-2027">qué pasa con pensiones, SMI e IRPF tras el cambio de Gobierno</a>). Actualizaremos este artículo con el resultado.</p>''',
+  faqs=[('¿Cuál es la pensión mínima de jubilación en 2027?', f'Con 65 años, <strong>{e(14266 / 14, 2)} € al mes</strong> sin cónyuge, <strong>{e(20088.60 / 14, 2)} €</strong> con cónyuge a cargo y <strong>{e(13542.20 / 14, 2)} €</strong> con cónyuge no a cargo, en 14 pagas (Real Decreto-ley 46/2026).'),
+        ('¿Cuánto es la pensión no contributiva en 2027?', f'<strong>{e(10045, 2)} € al año</strong>: <strong>{e(10045 / 14, 2)} € al mes</strong> en 14 pagas.'),
+        ('¿Cuál es la pensión máxima en 2027?', '<strong>3.481 € al mes</strong> (48.734 € al año) para las pensiones que empiecen en 2027.'),
+        ('¿Cuánto suben las pensiones contributivas en 2027?', 'Un <strong>3,5 %</strong> desde el 1 de enero de 2027, sobre lo que se cobraba a 31 de diciembre de 2026.')],
+  fuentes=f'{boe("BOE-A-2026-26373", "Real Decreto-ley 46/2026, de 15 de diciembre, para la revalorización de las pensiones públicas")} (BOE núm. 311, de 16 de diciembre de 2026): artículos 1 a 3 y anexo I.',
+  kw='pensiones mínimas 2027, pensión mínima jubilación 2027, pensión no contributiva 2027, pensión máxima 2027, tabla pensiones mínimas 2027, pensión viudedad mínima 2027'),
  dict(slug='elecciones-29n-pensiones-smi-2027', fecha='2026-10-28', actualizado='2026-12-14', tema='Pensiones',
   titulo='Cambio de Gobierno: qué pasa con pensiones, SMI e IRPF 2027',
   desc='Tras las elecciones del 29 de noviembre, qué está aprobado y qué no para 2027: pensiones, salario mínimo, IRPF, funcionarios, permisos y autónomos, con el BOE.',
@@ -291,6 +334,7 @@ FLECHA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="cu
 
 # Portada de cada artículo: cifra o idea clave grande, icono y color por tema (también es su imagen para compartir y Discover)
 PORTADAS = {
+    'pensiones-minimas-2027': dict(cifra='1.019 €', texto='Pensión mínima de jubilación en 2027, al mes', icono='piggy-bank', color=('#312E81', '#6D28D9'), alt='Una pareja mayor de espaldas, apoyada en la barandilla de un puente sobre un río'),
     'puente-diciembre-2026': dict(cifra='7 y 8 dic.', texto='Puente de diciembre: dónde es festivo el lunes 7', icono='calendar-days', color=('#0F766E', '#115E59'), alt='La Plaza de España de Sevilla reflejada en el agua del canal'),
     'subida-pensiones-2027': dict(cifra='3,5 %', texto='Lo que subirán las pensiones en enero de 2027', icono='piggy-bank', color=('#312E81', '#6D28D9'), alt='Dos mujeres mayores sentadas de espaldas en un banco, delante de una puerta antigua'),
     'deduccion-alquiler-renta': dict(cifra='10 %', texto='Del alquiler de tu casa, deducible en la renta', icono='house', color=('#0F766E', '#4F46E5'), alt='Edificios de viviendas con miradores junto a la ría de Bilbao'),
