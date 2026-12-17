@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01",
+ "actualizado": "2026-12-15",
  "ciudades": [
   {
    "ciudad": "Almería",
@@ -887,10 +887,19 @@
    "ciudad": "Pamplona",
    "provincia": "Navarra",
    "ccaa": "navarra",
-   "estado": "pendiente",
-   "fiestas": [],
-   "fuente": "",
-   "url": ""
+   "estado": "publicado",
+   "fiestas": [
+    [
+     "2027-11-29",
+     "Fiesta local"
+    ],
+    [
+     "2027-12-03",
+     "San Francisco Javier, Día de Navarra"
+    ]
+   ],
+   "fuente": "BON n.º 243 de 4/12/2026 (Resolución 584/2026, de 19 de noviembre, del director general de Economía Social y Trabajo) y BON n.º 103 de 28/5/2026 (Resolución 232/2026, de 13 de mayo, el 3 de diciembre común a toda Navarra)",
+   "url": "https://bon.navarra.es/es/anuncio/-/texto/2026/243/20"
   },
   {
    "ciudad": "Vitoria-Gasteiz",
