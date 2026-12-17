@@ -9,6 +9,12 @@ from plantilla import pagina, e, RAIZ
 
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 larga = lambda f: f'{int(f[8:])} de {MESES[int(f[5:7]) - 1]} de {f[:4]}'            # «2026-10-22» → «22 de octubre de 2026»
+def hora_es(d):
+    """«2026-12-17» → «2026-12-17T09:00:00+01:00»: hora peninsular con el cambio de verano/invierno."""
+    f = dt.date.fromisoformat(d)
+    ultimo_domingo = lambda mes: max(dt.date(f.year, mes, x) for x in range(25, 32) if dt.date(f.year, mes, x).weekday() == 6)   # marzo y octubre tienen 31 días
+    return f'{d}T09:00:00' + ('+02:00' if ultimo_domingo(3) <= f < ultimo_domingo(10) else '+01:00')
+
 pc = lambda x, d=1: f'{x:.{d}f}'.replace('.', ',') + ' %'
 boe = lambda id_, txt, act=False: f'<a href="https://www.boe.es/{"buscar/act" if act else "diario_boe/txt"}.php?id={id_}" target="_blank" rel="noopener">{txt}</a>'
 ine = lambda mes, txt: f'<a href="https://www.ine.es/dyngs/Prensa/IPC{mes}26.htm" target="_blank" rel="noopener">{txt}</a>'
@@ -106,7 +112,7 @@ ARTICULOS = [
         ('¿Cuánto suben las pensiones contributivas en 2027?', 'Un <strong>3,5 %</strong> desde el 1 de enero de 2027, sobre lo que se cobraba a 31 de diciembre de 2026.')],
   fuentes=f'{boe("BOE-A-2026-26373", "Real Decreto-ley 46/2026, de 15 de diciembre, para la revalorización de las pensiones públicas")} (BOE núm. 311, de 16 de diciembre de 2026): artículos 1 a 3 y anexo I.',
   kw='pensiones mínimas 2027, pensión mínima jubilación 2027, pensión no contributiva 2027, pensión máxima 2027, tabla pensiones mínimas 2027, pensión viudedad mínima 2027'),
- dict(slug='elecciones-29n-pensiones-smi-2027', fecha='2026-10-28', actualizado='2026-12-14', tema='Pensiones',
+ dict(slug='elecciones-29n-pensiones-smi-2027', fecha='2026-10-28', actualizado='2026-12-17', tema='Pensiones',
   titulo='Cambio de Gobierno: qué pasa con pensiones, SMI e IRPF 2027',
   desc='Tras las elecciones del 29 de noviembre, qué está aprobado y qué no para 2027: pensiones, salario mínimo, IRPF, funcionarios, permisos y autónomos, con el BOE.',
   h1='Cambio de Gobierno: ¿qué pasa con tu sueldo, tu pensión y tu IRPF en 2027?', sub='Lo aprobado y lo que falta, con el BOE en la mano',
@@ -119,13 +125,13 @@ ARTICULOS = [
 <h2>📌 En qué punto estamos</h2>
 <p>Las elecciones generales se celebraron el <strong>29 de noviembre de 2026</strong>. Según el escrutinio provisional, el Partido Popular ha sido el más votado. A 14 de diciembre <strong>no hay investidura ni nuevo Gobierno</strong>: el actual sigue en funciones. Las nuevas Cortes se constituyen el <strong>23 de diciembre</strong> ({boe("BOE-A-2026-20742", "Real Decreto 806/2026")}).</p>
 <h2>📋 Qué está aprobado para 2027 y qué no</h2>
-<div class="tabla-wrap"><table class="tabla-festivos tabla-texto"><thead><tr><th>Medida</th><th>Cómo está a 14 de diciembre</th></tr></thead><tbody>
+<div class="tabla-wrap"><table class="tabla-festivos tabla-texto"><thead><tr><th>Medida</th><th>Cómo está a 17 de diciembre</th></tr></thead><tbody>
 <tr><td><strong>Salario mínimo: {e(1286)} € al mes</strong></td><td><strong>Aprobado.</strong> {boe("BOE-A-2026-24189", "Real Decreto 1013/2026")}. Desde el 1 de enero. <a href="smi-2026">Ver el SMI 2027</a></td></tr>
 <tr><td><strong>El SMI no paga IRPF</strong></td><td><strong>Aprobado y convalidado.</strong> {boe("BOE-A-2026-24120", "Real Decreto-ley 38/2026")}: deducción de 1.033,58 € y sin retención en la nómina</td></tr>
 <tr><td><strong>Funcionarios: hasta un 4,5 %</strong></td><td><strong>Aprobado y convalidado.</strong> {boe("BOE-A-2026-24119", "Real Decreto-ley 37/2026")}. Desde el 1 de enero. <a href="sueldo-funcionario-2026">Ver las tablas</a></td></tr>
 <tr><td><strong>Contratos: sueldo en las ofertas, periodo de prueba y segundo empleo</strong></td><td><strong>En vigor y convalidado.</strong> {boe("BOE-A-2026-24121", "Real Decreto-ley 39/2026")}. <a href="guia-contratos">Ver qué cambia</a></td></tr>
 <tr><td><strong>Alquiler: tope del 2 %</strong></td><td><strong>En vigor y convalidado.</strong> {boe("BOE-A-2026-20823", "Real Decreto-ley 29/2026")}. Hasta el 31/12/2027. <a href="subida-alquiler">Calcula la subida</a></td></tr>
-<tr><td><strong>Pensiones: un {pc(CENTRAL)}</strong></td><td><strong>Anunciado.</strong> Falta el decreto que lo aplique: está previsto que el Congreso lo vote el 22 de diciembre. <a href="subida-pensiones-2027">Ver la tabla</a></td></tr>
+<tr><td><strong>Pensiones: un {pc(CENTRAL)}</strong></td><td><strong>En vigor, falta convalidar</strong> (Real Decreto-ley 46/2026, BOE del 16 de diciembre; votación prevista el 22 de diciembre). <a href="subida-pensiones-2027">Ver la tabla</a></td></tr>
 <tr><td><strong>Permiso por fallecimiento: 10 días</strong></td><td><strong>En vigor, falta convalidar</strong> (votación prevista el 22 de diciembre). {boe("BOE-A-2026-24700", "Real Decreto-ley 42/2026")}. <a href="guia-permisos">Ver los permisos</a></td></tr>
 <tr><td><strong>Permiso por nacimiento: 20 semanas</strong></td><td><strong>En vigor, falta convalidar</strong> (votación prevista el 22 de diciembre). Mismo decreto. <a href="guia-nacimiento">Ver el permiso</a></td></tr>
 <tr><td><strong>Autónomos: más gastos deducibles en 2026 y Verifactu aplazado</strong></td><td><strong>En vigor, falta convalidar</strong> (votación prevista el 22 de diciembre). {boe("BOE-A-2026-24701", "Real Decreto-ley 43/2026")}. <a href="facturas">Ver Verifactu</a></td></tr>
@@ -133,20 +139,20 @@ ARTICULOS = [
 <p class="nota-corta">«Falta convalidar» quiere decir que ya se aplica, pero el Congreso tiene que votarlo. La votación está prevista para el <strong>22 de diciembre</strong>, en la Diputación Permanente, que sustituye al Pleno hasta que se constituyan las nuevas Cortes. Si rechaza un decreto, deja de estar en vigor.</p>
 <h2>👵 Las pensiones</h2>
 <p>Suben cada enero con la <strong>media del IPC de diciembre a noviembre</strong> ({boe("BOE-A-2015-11724", "artículo 58 de la Ley General de la Seguridad Social", True)}). Con el IPC definitivo de noviembre ({pc(IPC[-1][1])}, publicado el 15 de diciembre), la media es del {pc(MEDIA, 2)}: el <strong>{pc(CENTRAL)}</strong> que anunció el Ministerio.</p>
-<p>El porcentaje sale de la ley, pero hace falta una norma para aplicarlo, y un Gobierno en funciones se limita al «despacho ordinario de los asuntos públicos» salvo urgencia o interés general ({boe("BOE-A-1997-25336", "artículo 21 de la Ley del Gobierno", True)}). <strong>Ya pasó en 2020</strong>: la subida se aprobó el 14 de enero ({boe("BOE-A-2020-501", "Real Decreto-ley 1/2020")}) con efectos desde el día 1.</p>
+<p>El porcentaje sale de la ley, pero hace falta una norma para aplicarlo, y un Gobierno en funciones se limita al «despacho ordinario de los asuntos públicos» salvo urgencia o interés general ({boe("BOE-A-1997-25336", "artículo 21 de la Ley del Gobierno", True)}). <strong>Ya pasó en 2020</strong>: la subida se aprobó el 14 de enero ({boe("BOE-A-2020-501", "Real Decreto-ley 1/2020")}) con efectos desde el día 1. Esta vez el Gobierno en funciones la aprobó el 15 de diciembre: el {boe("BOE-A-2026-26373", "Real Decreto-ley 46/2026")} (BOE del 16) aplica el {pc(CENTRAL)} desde el 1 de enero y fija las <a href="pensiones-minimas-2027">pensiones mínimas de 2027</a>.</p>
 <h2>💶 El salario mínimo y el IRPF</h2>
 <p>El SMI de 2027 es de <strong>{e(1286)} € al mes en 14 pagas</strong> ({e(18004)} € al año), un 5,3 % más que los {e(1221)} € de 2026. Además, desde el 1 de enero la empresa <strong>restará hasta 1.033,58 € de la retención</strong> a quien gane hasta {e(18004)} €. Entre esa cifra y 23.171,89 € la rebaja va bajando.</p>
 <h2>🧾 Qué significa para ti</h2>
 <ul>
 <li><strong>Si trabajas:</strong> el cambio de Gobierno no toca por sí solo tu contrato, tu despido ni tu paro. Lo que sí cambió en noviembre son algunas reglas de los contratos (arriba, en la tabla).</li>
 <li><strong>Si cobras el salario mínimo:</strong> en enero tu nómina tiene que subir.</li>
-<li><strong>Si cobras una pensión:</strong> la subida no se pierde. Si la norma llega tarde, lo normal es que se pague después con efectos desde enero, como en 2020.</li>
+<li><strong>Si cobras una pensión:</strong> sube un {pc(CENTRAL)} en la nómina de enero (Real Decreto-ley 46/2026).</li>
 <li><strong>Si tienes el paro reconocido:</strong> lo sigues cobrando igual.</li>
 </ul>
 <h2>⏳ Qué falta por saber</h2>
-<ul><li>Cuándo y cómo se aprueba la subida de las pensiones.</li><li>Si el Congreso convalida los decretos de permisos y autónomos, el <strong>22 de diciembre</strong>.</li><li>Qué medidas toma el próximo Gobierno. Aquí no contamos promesas: <strong>solo lo que se publica en el BOE</strong>.</li></ul>""",
+<ul><li>Si el Congreso convalida los decretos de pensiones, permisos y autónomos, el <strong>22 de diciembre</strong>.</li><li>Qué medidas toma el próximo Gobierno. Aquí no contamos promesas: <strong>solo lo que se publica en el BOE</strong>.</li></ul>""",
   faqs=[('¿Qué cambia en mi nómina con el nuevo Gobierno?', 'De momento, <strong>nada</strong>. Todavía no hay nuevo Gobierno y las normas aprobadas siguen en vigor hasta que otra norma las cambie. En enero de 2027 entran el nuevo salario mínimo y la rebaja de la retención del IRPF para los sueldos más bajos.'),
-        ('¿Subirán las pensiones en 2027 aunque cambie el Gobierno?', f'La ley fija la subida con la media del IPC: un <strong>{pc(CENTRAL)}</strong>, según lo anunciado. Falta la norma que la aplique. En 2020, tras unas elecciones, se aprobó el 14 de enero con efectos desde el día 1.'),
+        ('¿Subirán las pensiones en 2027 aunque cambie el Gobierno?', f'La ley fija la subida con la media del IPC: un <strong>{pc(CENTRAL)}</strong>. El Gobierno en funciones la aprobó en el Real Decreto-ley 46/2026 (BOE del 16 de diciembre), con efectos desde el 1 de enero; falta que el Congreso lo convalide.'),
         ('¿El nuevo Gobierno puede quitar la subida del salario mínimo?', f'El SMI de 2027 ({e(1286)} € al mes) está publicado en el BOE y se aplica desde el 1 de enero. Solo dejaría de aplicarse si otra norma lo cambiara.'),
         ('¿Cuándo habrá nuevo Gobierno?', 'Las nuevas Cortes se constituyen el <strong>23 de diciembre de 2026</strong>. Después tiene que haber una votación de investidura en el Congreso, que todavía no tiene fecha.')],
   fuentes=f'{boe("BOE-A-2026-20742", "Real Decreto 806/2026")}; {boe("BOE-A-2026-24189", "Real Decreto 1013/2026")}; Reales Decretos-ley {boe("BOE-A-2026-20823", "29/2026")} ({boe("BOE-A-2026-23755", "convalidado el 12/11")}), {boe("BOE-A-2026-24119", "37/2026")} ({boe("BOE-A-2026-25020", "convalidado el 26/11")}), {boe("BOE-A-2026-24120", "38/2026")} ({boe("BOE-A-2026-25021", "convalidado el 26/11")}), {boe("BOE-A-2026-24121", "39/2026")} ({boe("BOE-A-2026-25022", "convalidado el 26/11")}), {boe("BOE-A-2026-24700", "42/2026")} y {boe("BOE-A-2026-24701", "43/2026")}; {boe("BOE-A-1997-25336", "Ley 50/1997 del Gobierno", True)}; <a href="https://www.ine.es/dyngs/Prensa/IPC1126.htm" target="_blank" rel="noopener">INE: IPC de noviembre de 2026</a>; fecha de la votación: <a href="https://www.democrata.es/politica/congreso-y-senado/la-diputacion-permanente-votara-el-dia-22-la-subida-de-pensiones-y-otros-cuatro-decretos/" target="_blank" rel="noopener">Demócrata, 14 de diciembre de 2026</a>.',
@@ -222,15 +228,15 @@ ARTICULOS = [
         ('¿Cuándo es Semana Santa en 2027?', 'El <strong>Jueves Santo es el 25 de marzo</strong> y el <strong>Viernes Santo el 26</strong>. El Lunes de Pascua (29 de marzo) es festivo solo en algunas comunidades.')],
   fuentes=f'{boe("BOE-A-2026-21254", "Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo")} (BOE núm. 254, de 13 de octubre de 2026).',
   kw='festivos 2027, calendario laboral 2027, festivos nacionales 2027, puentes 2027, semana santa 2027'),
- dict(slug='subida-pensiones-2027', fecha='2026-10-22', actualizado='2026-12-15',   # «Última hora»: cambiar fecha y texto con cada dato nuevo del INE
+ dict(slug='subida-pensiones-2027', fecha='2026-10-22', actualizado='2026-12-17',   # «Última hora»: cambiar fecha y texto con cada dato nuevo del INE
   tema='Pensiones',
   titulo=f'Tabla de subida de pensiones 2027: un {pc(CENTRAL)} con el IPC',   # Bing 10/12/2026: «tabla de aumento de pensiones 2027»,   # con la cifra y «tabla»: así se busca (Search Console, 05/11/2026)
-  desc=f'Las pensiones contributivas subirán un {pc(CENTRAL)} en enero de 2027, según lo anunciado: con 1.200 € al mes, {e(1200 * CENTRAL / 100, 0)} € más. Tabla de pensiones 2027, mínimas y máxima.',
+  desc=f'Las pensiones contributivas subirán un {pc(CENTRAL)} en enero de 2027, según el BOE: con 1.200 € al mes, {e(1200 * CENTRAL / 100, 0)} € más. Tabla de pensiones 2027, mínimas y máxima.',
   h1='¿Cuánto subirán las pensiones en 2027?', sub=f'Un {pc(CENTRAL)}, con el IPC de noviembre',
   img=['Pensiones 2027', f'subirán un {pc(CENTRAL)}'],
   resumen=[f'<strong>Última hora (15 de diciembre):</strong> el IPC definitivo de noviembre ({pc(IPC[-1][1])}) confirma la subida del <strong>{pc(CENTRAL)}</strong> que anunció el Ministerio el 27 de noviembre para las pensiones contributivas en 2027.',
-           'Las <strong>mínimas y no contributivas</strong> subirían entre un 8,8 % y un 14,2 %, según el mismo anuncio.',
-           'Falta la <strong>norma que aplique la subida</strong>. El Gobierno está en funciones tras las <a href="elecciones-29n-pensiones-smi-2027">elecciones del 29 de noviembre</a>.'],
+           'El <strong>Real Decreto-ley 46/2026</strong> (BOE del 16 de diciembre) ya aplica la subida y fija las <a href="pensiones-minimas-2027">pensiones mínimas de 2027</a>: 1.019 € al mes la de jubilación sin cónyuge y 717,50 € la no contributiva.',
+           'Está en vigor, pero el Congreso tiene que convalidarlo. El Gobierno está en funciones tras las <a href="elecciones-29n-pensiones-smi-2027">elecciones del 29 de noviembre</a>.'],
   calculadoras=[('jubilacion', '🌅 Calcula tu jubilación'), ('obligado-a-declarar-renta', '🧾 Con pensión, ¿tienes que hacer la renta?')],
   cuerpo=lambda: f'''
 <h2>📌 Qué dice la ley</h2>
@@ -239,20 +245,19 @@ ARTICULOS = [
 <div class="tabla-wrap"><table class="tabla-festivos tabla-corta"><thead><tr><th>Mes</th><th>IPC anual</th></tr></thead><tbody>{''.join(f'<tr><td>{m}</td><td><span class="barra-celda" style="--v:{v / 5.5 * 100:.0f}%"></span>{pc(v)}</td></tr>' for m, v in IPC)}</tbody></table></div>
 <p>La media de los 12 meses es del <strong>{pc(MEDIA, 2)}</strong>, que con un decimal da el <strong>{pc(CENTRAL)}</strong>. El dato de noviembre es el definitivo del INE (15 de diciembre).</p>
 <h2>📈 La pensión máxima en 2027</h2>
-<p>La pensión máxima de las nuevas pensiones sube el mismo porcentaje <strong>más 0,115 puntos</strong> cada año ({boe("BOE-A-2015-11724", "disposición transitoria 39.ª de la Ley General de la Seguridad Social", True)}). Con un {pc(CENTRAL)}, pasaría de {e(PENSION_MAX, 2)} € a unos <strong>{e(PENSION_MAX * (1 + MAX27 / 100), 2)} € al mes</strong> (14 pagas).</p>
+<p>El Real Decreto-ley 46/2026 la fija en <strong>3.481 € al mes</strong> (48.734 € al año) para las pensiones que empiecen en 2027. Sale de subir los {e(PENSION_MAX, 2)} € de 2026 el mismo porcentaje <strong>más 0,115 puntos</strong> ({boe("BOE-A-2015-11724", "disposición transitoria 39.ª de la Ley General de la Seguridad Social", True)}).</p>
 <h2>📋 Tabla de pensiones 2027: cuánto cobrarás</h2>
 <p>Busca tu pensión de 2026 (bruta, al mes) y mira cuánto cobrarías desde enero de 2027 con una subida del {pc(CENTRAL)}:</p>
 <div class="tabla-wrap"><table class="tabla-festivos"><thead><tr><th>Pensión en 2026</th><th>Pensión en 2027</th><th>Al mes</th><th>Al año (14 pagas)</th></tr></thead><tbody>{''.join(f'<tr><td>{e(p, 2 if p % 1 else 0)} €{" (máxima)" if p == PENSION_MAX else ""}</td><td><strong>{e(p * (1 + CENTRAL / 100), 2)} €</strong></td><td>+{e(p * CENTRAL / 100, 2)} €</td><td>+{e(p * CENTRAL / 100 * 14)} €</td></tr>' for p in (600, 700, 800, 900, 1000, 1100, 1200, 1300, 1500, 1800, 2000, 2500, 3000))}</tbody></table></div>
 <p class="nota-corta">Pensiones contributivas (jubilación, viudedad, incapacidad…), en bruto. Si te retienen IRPF, la subida neta es algo menor. Las no contributivas y las mínimas se fijan aparte.</p>
 <h2>⏳ Qué falta por saber</h2>
-<ul><li>La <strong>norma</strong> que aplique la subida en la nómina de <strong>enero de 2027</strong>. Si llega tarde, podría pagarse después, como en 2020.</li><li>Las pensiones <strong>no contributivas</strong> y las mínimas pueden tener subidas distintas: se fijan aparte.</li></ul>
-<p>Actualizaremos este artículo con cada dato nuevo del INE.</p>''',
-  faqs=[('¿Cuánto subirán las pensiones en 2027?', f'Un <strong>{pc(CENTRAL)}</strong> las contributivas, según lo anunciado el 27 de noviembre y confirmado por el IPC definitivo. Falta la norma que lo aplique.'),
+<p>La subida ya está en el BOE (Real Decreto-ley 46/2026, en vigor desde el 16 de diciembre). Falta que el Congreso lo <strong>convalide</strong>: está previsto que la Diputación Permanente lo vote el 22 de diciembre. Las cuantías mínimas y la no contributiva están en <a href="pensiones-minimas-2027">pensiones mínimas 2027</a>.</p>''',
+  faqs=[('¿Cuánto subirán las pensiones en 2027?', f'Un <strong>{pc(CENTRAL)}</strong> las contributivas, según el Real Decreto-ley 46/2026 (BOE del 16 de diciembre), que falta convalidar en el Congreso.'),
         ('¿Qué IPC se usa para subir las pensiones en 2027?', f'La <strong>media del IPC de diciembre de 2025 a noviembre de 2026</strong>: un {pc(MEDIA, 2)} con el dato definitivo de noviembre ({pc(IPC[-1][1])}).'),
-        ('¿Cuánto será la pensión máxima en 2027?', f'Unos <strong>{e(PENSION_MAX * (1 + MAX27 / 100), 2)} € al mes</strong> (14 pagas) para las nuevas pensiones, desde los {e(PENSION_MAX, 2)} € de 2026. Falta confirmarlo en el BOE.'),
-        ('¿Cuánto subirán las pensiones mínimas y no contributivas en 2027?', 'Entre un <strong>8,8 % y un 14,2 %</strong>, según el tipo, de acuerdo con el anuncio del Ministerio. Las cuantías exactas saldrán en el BOE.'),
-        ('¿Cuándo se cobra la subida de las pensiones de 2027?', 'Corresponde desde el 1 de enero de 2027. Si la norma se aprueba más tarde, la diferencia se pagaría después, como pasó en 2020.')],
-  fuentes=f'{boe("BOE-A-2015-11724", "Ley General de la Seguridad Social, art. 58", True)}; <a href="https://www.ine.es/dyngs/Prensa/IPC1126.htm" target="_blank" rel="noopener">INE: IPC de noviembre de 2026</a> y notas de enero a octubre; anuncio del Ministerio de Inclusión del 27/11/2026, recogido por <a href="https://www.ultimahora.es/noticias/nacional/2026/11/27/2758755/pensiones-contributivas-subiran-2027-minimas-contributivas-entre.html" target="_blank" rel="noopener">Última Hora</a>; pensión máxima de 2026: {boe("BOE-A-2026-2548", "Real Decreto-ley 3/2026")}.',
+        ('¿Cuánto será la pensión máxima en 2027?', f'<strong>3.481 € al mes</strong> (14 pagas) para las nuevas pensiones, desde los {e(PENSION_MAX, 2)} € de 2026 (Real Decreto-ley 46/2026).'),
+        ('¿Cuánto subirán las pensiones mínimas y no contributivas en 2027?', 'La mínima de jubilación con 65 años y sin cónyuge pasa a <strong>1.019 € al mes</strong> y la no contributiva a <strong>717,50 €</strong> (14 pagas), según el Real Decreto-ley 46/2026.'),
+        ('¿Cuándo se cobra la subida de las pensiones de 2027?', 'Desde la nómina de <strong>enero de 2027</strong>: el Real Decreto-ley 46/2026 la aplica con efectos del 1 de enero.')],
+  fuentes=f'{boe("BOE-A-2015-11724", "Ley General de la Seguridad Social, art. 58", True)}; <a href="https://www.ine.es/dyngs/Prensa/IPC1126.htm" target="_blank" rel="noopener">INE: IPC de noviembre de 2026</a> y notas de enero a octubre; anuncio del Ministerio de Inclusión del 27/11/2026, recogido por <a href="https://www.ultimahora.es/noticias/nacional/2026/11/27/2758755/pensiones-contributivas-subiran-2027-minimas-contributivas-entre.html" target="_blank" rel="noopener">Última Hora</a>; pensión máxima de 2026: {boe("BOE-A-2026-2548", "Real Decreto-ley 3/2026")}; subida y pensión máxima de 2027: {boe("BOE-A-2026-26373", "Real Decreto-ley 46/2026")}.',
   kw='subida pensiones 2027, subida pensiones 2027 última hora, tabla pensiones 2027, ipc pensiones 2027, cuánto suben las pensiones 2027, revalorización pensiones 2027, pensión máxima 2027'),
 
  dict(slug='deduccion-alquiler-renta', fecha='2026-10-22', actualizado='2026-11-30', tema='Impuestos',
@@ -425,7 +430,7 @@ body{{background:linear-gradient(135deg,{p["color"][0]},{p["color"][1]});color:#
 
 def marcado(a, img):
     return json.dumps({'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': a['titulo'], 'description': a['desc'],
-        'image': [img], 'datePublished': a['fecha'] + 'T09:00:00+02:00', 'dateModified': a['actualizado'] + 'T09:00:00+02:00',
+        'image': [img], 'datePublished': hora_es(a['fecha']), 'dateModified': hora_es(a['actualizado']),
         'mainEntityOfPage': f'https://calculalotuyo.es/{a["slug"]}', 'inLanguage': 'es-ES', 'articleSection': a['tema'],
         'author': {'@type': 'Organization', 'name': 'CalculaLoTuyo', 'url': 'https://calculalotuyo.es/sobre-el-proyecto'},
         'publisher': {'@type': 'Organization', 'name': 'CalculaLoTuyo', 'logo': {'@type': 'ImageObject', 'url': 'https://calculalotuyo.es/logo-512.png'}}},
@@ -433,8 +438,8 @@ def marcado(a, img):
 
 def cabeza_extra(s, a, img):
     """Marcado de noticia, imagen grande para Discover y enlace al RSS (se añaden al <head> de la página generada)."""
-    extra = (f'    <meta name="robots" content="max-image-preview:large">\n    <meta property="article:published_time" content="{a["fecha"]}T09:00:00+02:00">\n'
-             f'    <meta property="article:modified_time" content="{a["actualizado"]}T09:00:00+02:00">\n'
+    extra = (f'    <meta name="robots" content="max-image-preview:large">\n    <meta property="article:published_time" content="{hora_es(a["fecha"])}">\n'
+             f'    <meta property="article:modified_time" content="{hora_es(a["actualizado"])}">\n'
              f'    <link rel="alternate" type="application/rss+xml" title="Novedades de CalculaLoTuyo" href="https://calculalotuyo.es/feed.xml">\n'
              f'    <script type="application/ld+json">\n{marcado(a, img)}\n    </script>\n')
     s = s.replace('</head>', extra + '</head>', 1)
